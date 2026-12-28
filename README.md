@@ -1,14 +1,18 @@
 # Plenum: das Spiel
 
+**[Jetzt spielen](https://kolkrabeofdoom.github.io/Plenum/)**, direkt im Browser, auch auf dem Handy.
+
 Ein satirisches Wischkartenspiel über die letzte Nacht in einem besetzten Haus. Um 19 Uhr beginnt das Plenum, um 6 Uhr kommt die Räumung. Dazwischen liegen Thorstens kurze Verständnisfrage, ein Schimmel mit Stimmrecht und der Putzplan, der seit 1997 hier hängt.
 
 Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft auch am Rechner.
 
 ![Startbild, Dieter und der Putzplan](bilder/plenum.png)
 
+> **Zu den Grafiken:** Das sind erst mal Platzhalter. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade in einem Häuschen am Meer. Richtige Bilder sind vertagt. Kommen wieder.
+
 ## Spielen
 
-`index.html` herunterladen und im Browser öffnen. Das ganze Spiel steckt in dieser einen Datei. Es lädt nichts nach und braucht weder Installation noch Netz.
+Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder `index.html` herunterladen und im Browser öffnen: Das ganze Spiel steckt in dieser einen Datei. Es lädt nichts nach und braucht weder Installation noch Netz.
 
 - **Links oder rechts wischen:** antworten. Knöpfe und Pfeiltasten gehen auch.
 - **Nach oben wischen:** vertagen. Kostet Schlaf, und zwar jedes Mal mehr.

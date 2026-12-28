@@ -1,0 +1,11 @@
+{
+  "name": "plenum-das-spiel",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "Satirisches Wischkartenspiel über eine Nacht im Plenum eines besetzten Hauses",
+  "scripts": {
+    "test": "node tests/daten.js && node tests/fuzz.js",
+    "enden": "node tests/enden.js",
+    "balance": "node tests/balance.js"
+  }
+}

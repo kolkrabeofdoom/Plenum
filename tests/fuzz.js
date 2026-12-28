@@ -1,0 +1,45 @@
+// Tausende Zufallspartien, nach jedem Zug werden Invarianten geprüft
+const lade=require('./kern.js');const pfad=process.argv[2]||require('path').join(__dirname,'../index.html'),N=+(process.argv[3]||6000);
+let std=20;class D extends Date{constructor(...a){a.length?super(...a):super(2026,11,28,std,7)}}
+const k=lade(pfad,{Date:D});const {K,F,E,STUFEN,NACHT}=k;const fehler={};
+const NAME={th:/Thorsten/,jo:/Jonas|JONAS/,ma:/Maja/,ul:/Ulla/,le:/\bLea\b/,wi:/Wischnewski/,hu:/\bHund\b|Bakunin/,ka:/\bKatze\b|Foucault/,sc:/Schimmel/,di:/Dieter/};
+const f=(art,info)=>{(fehler[art]||={n:0,bsp:new Set()}).n++;if(fehler[art].bsp.size<6)fehler[art].bsp.add(info)};
+const enden={},gesehen={},laengen=[];
+for(let g=0;g<N;g++){
+  k.saat(g+1);std=g%5===0?3:20;const st=Object.keys(STUFEN)[g%4];
+  const alle=Object.keys(E);k.M.runden=g%7?3:0;k.M.letzt=g%7?alle[g%17]:null;k.M.haus={strom:g%3===0,laminiert:g%4===1};k.M.gesehen={};
+  k.neu(st);let zuege=0;
+  while(true){
+    const S=k.S;
+    if(S.aus)break;
+    if(++zuege>120){f('Partie endet nicht',st);break}
+    const c=K[S.cur];gesehen[S.cur]=1;
+    if(!c){f('Karte fehlt',String(S.cur));break}
+    // Gestrichene dürfen nicht mehr sprechen (außer Putzplan-Finale) und nirgends lesbar sein
+    if(S.raus.includes(c[0])&&!/^b\d/.test(S.cur))f('Gestrichene spricht noch',S.cur+' ('+c[0]+')');
+    if(S.raus.length){const t=[['Name',k.zens(F[c[0]].n)],['Text',k.zens(c[1])],['links',k.zens(c[2][0])],['rechts',k.zens(c[3][0])],...S.log.map(l=>['Protokoll',k.zeile(l)])];
+      for(const w of S.raus)if(NAME[w])for(const[o,x]of t)if(NAME[w].test(x))f('Name nicht geschwärzt',w+' '+o+': '+x.slice(0,95));
+      for(const[o,x]of t)if(/█[a-zäöüß]/.test(x)&&!/█(s|chen)\b/.test(x))f('Schwärzung mitten im Wort',o+': '+x.slice(0,95))}
+    // Werte
+    for(const a of 'keswm')if(!Number.isFinite(S[a])||S[a]<0||S[a]>100)f('Wert ungültig',a+'='+S[a]);
+    if(S.n>NACHT+6)f('Zeit nach 06:00',S.cur+' n='+S.n);
+    // Speicher: Zustand muss reines JSON sein
+    if(JSON.stringify(JSON.parse(JSON.stringify(S)))!==JSON.stringify(S))f('Kein reines JSON',S.cur);
+    const vorher=JSON.parse(JSON.stringify(S));
+    const darfV=S.n<NACHT&&!['suppe','rettung'].includes(S.cur)||(S.cur==='suppe'&&c[0]==='ul'&&S.n<NACHT);
+    const r=Math.random(),d=darfV&&r<.12?2:r<.56?0:1;
+    k.tu(d);const T=k.S;
+    if(d===2&&!T.aus){const l=T.log.map(x=>x[1]).filter(x=>/vertagt/.test(x)).at(-1);if(/Kommt wieder/.test(l)&&vorher.n+4>=NACHT)f('„Kommt wieder“ stimmt nicht mehr','bei n='+vorher.n)}
+    // Suppe rettet und direkt danach Schluss ohne eigenes Zutun
+    if(/^(suppe|rettung)$/.test(vorher.cur)&&K[vorher.cur][0]==='wi'&&T.aus)f('Ende direkt nach der Suppe',T.aus);
+    const bes=vorher.cur&&K[vorher.cur][2+(d<2?d:0)]?.[3]||{};
+    if(d<2&&bes.dann&&T.raus.includes(K[bes.dann][0])&&T.q.some(q=>q.id===bes.dann))f('Kette führt zu Gestrichenem',vorher.cur+' → '+bes.dann);
+    if(T.aus&&!k.skript.includes("S.log.at(-1)[0]+' Uhr'")&&T.log.at(-1)[0]!==k.zeit(T.n-1))f('Endzeit weicht vom Protokoll ab',`${T.log.at(-1)[0]} statt ${k.zeit(T.n-1)} (${vorher.cur})`);
+  }
+  const S=k.S;if(S.aus){if(!E[S.aus])f('Unbekanntes Ende',S.aus);enden[S.aus]=(enden[S.aus]||0)+1;laengen.push(S.zuege);
+    const t=k.zens(E[S.aus][1]);for(const w of S.raus)if(NAME[w]&&NAME[w].test(t))f('Endtext nicht geschwärzt',S.aus+': '+w)}
+}
+console.log(N+' Partien, Züge min/mittel/max',Math.min(...laengen),(laengen.reduce((a,b)=>a+b)/laengen.length).toFixed(1),Math.max(...laengen));
+console.log('Nie gezeigt:',Object.keys(K).filter(i=>!gesehen[i]).join(', ')||'keine');
+if(!Object.keys(fehler).length)console.log('Keine Verstöße');else process.exitCode=1;
+for(const[a,x]of Object.entries(fehler))console.log('\n✗ '+a+' ('+x.n+'×)\n   '+[...x.bsp].join('\n   '));

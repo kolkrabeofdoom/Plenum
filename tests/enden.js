@@ -15,6 +15,7 @@ const ziel={
   rein:nurSchritt((o,d)=>gefahr(o)-(ex(d).raus?300:0)),
   liste:nurSchritt((o,d)=>gefahr(o)-(ex(d).rang?300:0)),
   m1:nurSchritt((o,d)=>gefahr(o,'m')-o.m*1.2),
+  frueh:()=>0,
   diff:()=>{const S=k.S,p=6+3*S.vz;if(S.n<NACHT&&!seltsam(S.cur)&&(S.s>p+4||S.vz>=7))return 2;const w=(o)=>gefahr(o,'s')*.8+(o.s>=100?1000:o.s<=0?1000:0)-o.s*1.3;return w(nach(0))<=w(nach(1))?0:1},
   'diff (nur Vertagen drücken)':()=>k.S.n<NACHT&&!seltsam(k.S.cur)?2:0,
 };
@@ -22,5 +23,5 @@ for(const a of 'kesw')for(const e of[0,1])ziel[a+e]=nurSchritt(o=>gefahr(o,a)+(e
 const stufen=Object.keys(STUFEN);
 console.log('Ziel'.padEnd(30)+stufen.map(s=>s.padStart(9)).join(''));
 for(const [z,p] of Object.entries(ziel)){const e=z.split(' ')[0];
-  console.log(z.padEnd(30)+stufen.map((st,i)=>{if(['balkon','rein','liste'].includes(e)&&!STUFEN[st].liste)return '–'.padStart(9);let t=0;for(let g=0;g<N;g++){k.saat(g*7+i+1);k.M.runden=2;k.M.letzt=null;k.M.haus={};k.M.gesehen={};k.neu(st);let c=0;while(!k.S.aus&&c++<120)k.tu(p());if(k.S.aus===e)t++}return ((100*t/N).toFixed(1)+' %').padStart(9)}).join(''));
+  console.log(z.padEnd(30)+stufen.map((st,i)=>{if(['balkon','rein','liste'].includes(e)&&!STUFEN[st].liste)return '–'.padStart(9);let t=0;for(let g=0;g<N;g++){k.saat(g*7+i+1);k.M.runden=2;k.M.letzt=null;k.M.haus={};k.M.gesehen={};k.M.enden=e==='frueh'?Object.keys(E).filter(i=>i!=='frueh'):[];k.neu(st);let c=0;while(!k.S.aus&&c++<120)k.tu(p());if(k.S.aus===e)t++}return ((100*t/N).toFixed(1)+' %').padStart(9)}).join(''));
 }

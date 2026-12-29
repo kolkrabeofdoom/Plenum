@@ -6,13 +6,13 @@ Ein satirisches Wischkartenspiel über die letzte Nacht in einem besetzten Haus.
 
 Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft auch am Rechner.
 
-![Startbild, Dieter und der Putzplan](bilder/plenum.png)
+![Startbild, Kropotkin und der Putzplan](bilder/plenum.png)
 
 > **Zu den Grafiken:** Alles Platzhalter, vor allem die Figuren. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade am IJsselmeer. Richtige Bilder sind vertagt. Kommen wieder.
 
 ## Spielen
 
-Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder `index.html` herunterladen und im Browser öffnen: Das ganze Spiel steckt in dieser einen Datei. Es lädt nichts nach und braucht weder Installation noch Netz.
+Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder `index.html` herunterladen und im Browser öffnen: Das ganze Spiel steckt in dieser einen Datei und braucht weder Installation noch Netz. Für den Song muss [`das-plenum.mp3`](das-plenum.mp3) im selben Ordner liegen. Fehlt er, tagt das Plenum still, was es sonst nie tut.
 
 - **Links oder rechts wischen:** antworten. Knöpfe und Pfeiltasten gehen auch.
 - **Antwort länger halten oder Karte ein Stück ziehen:** nur gucken. Punkte zeigen, was sich bewegen würde, aber nicht, wohin.
@@ -50,6 +50,7 @@ Wie sie gerade aussehen, ist vorläufig, siehe oben. Am IJsselmeer gibt es viel 
 ### Möbel mit Meinung
 
 - **Der Putzplan** hängt hier seit 1997. Endgegner.
+- **Kropotkin**, der Saugroboter, glaubt an gegenseitige Hilfe, außer bei Teppichfransen. Er hat den Putzplan als Erster gelesen. Seitdem ist es kompliziert.
 - **Der Moderationsstuhl** ist nur ein Stuhl. Behauptet er.
 - **Der Kühlschrank** ist im Prinzip vergesellschaftet.
 - **Der Spiegel im Flur** zeigt ein Ich, ohne Gewähr.
@@ -69,15 +70,19 @@ Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutli
 
 ## Was drinsteckt
 
-- 178 Karten, 24 Figuren und 17 Enden. Fünf Enden sind sogar schön.
+- 193 Karten, 25 Figuren und 18 Enden. Sechs Enden sind sogar schön, eins davon ist verdächtig schön.
 - vier Härtegrade: Lesekreis, Plenum, Kronstadt und Dieters Liste
 - jede Nacht drei von sechs Geschichten in Fortsetzungen
 - ein Haus, das sich an die letzte Nacht erinnert
 - ein Protokoll zum Kopieren, je nach Schriftführer im Polizeideutsch
+- ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
+- ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Ausreden, und die Band fragt, bevor sie spielt
+- ein eigener Song in Dauerschleife, 4:55 Minuten Ska-Punk mit Verständnisfrage. Der Lautsprecher unten rechts stellt ihn ab.
+- Spielregeln, in die nach ein paar Nächten jemand reinkritzelt
 
 ## Datenschutz
 
-Keine Cookies, keine Statistik, kein Konto. Die Seite verbietet sich per Content Security Policy selbst jede Verbindung nach draußen. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Vertrauen ist gut, sagt Dieter und holt die Liste.
+Keine Cookies, keine Statistik, kein Konto. Die Seite verbietet sich per Content Security Policy selbst jede Verbindung nach draußen, nachgeladen wird nur der eigene Song. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Dieter fragt für seine Liste nach deinem Namen. Der bleibt ebenfalls im Browser, und wer schweigt, steht als „verweigert die Aussage“ drauf. Vertrauen ist gut, sagt Dieter und holt den Stift.
 
 ## Tests
 
@@ -97,4 +102,4 @@ Eingebettet sind [Londrina Solid](https://github.com/marcelommp/Londrina-Typefac
 
 Das Spiel steht unter der [GNU Affero General Public License, Version 3](LICENSE). Du darfst es nutzen, verändern und weitergeben, auch als Angebot im Netz. Wer eine veränderte Fassung weitergibt oder online anbietet, muss deren Quelltext unter derselben Lizenz offenlegen. Eigentum bleibt also möglich, es muss nur alle reinlassen.
 
-Die Schriften behalten ihre eigene Lizenz, siehe oben.
+Die Schriften behalten ihre eigene Lizenz, siehe oben. Der Song „Das Plenum“ ist von der AGPL ausgenommen.

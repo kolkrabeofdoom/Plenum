@@ -2,13 +2,13 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<!-- Die Seite verbietet sich selbst jede Verbindung nach draußen: nichts nachladen, nichts verschicken -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<!-- Die Seite verbietet sich selbst jede Verbindung nach draußen. Erlaubt ist nur der eigene Song -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2317131a'/%3E%3Ccircle cx='19' cy='21' r='14' fill='%23ffe04a'/%3E%3Cg fill='%2317131a'%3E%3Ccircle cx='32' cy='10' r='7'/%3E%3Ccircle cx='14' cy='16' r='2.4'/%3E%3Ccircle cx='22' cy='15' r='2'/%3E%3Ccircle cx='18' cy='24' r='2.6'/%3E%3Ccircle cx='26' cy='24' r='2.2'/%3E%3Ccircle cx='13' cy='28' r='1.9'/%3E%3Ccircle cx='21' cy='31' r='1.8'/%3E%3C/g%3E%3C/svg%3E">
 <title>Plenum: das Spiel</title>
-<meta name="description" content="Satirisches Wischkarten-Spiel auf Deutsch über eine Nacht im Plenum eines besetzten Hauses. Man moderiert, wischt Karten nach links, rechts oder oben (vertagen) und hält Konsens, Kekse, Schlaf, Revolution und die eigene Macht im Griff, bis der Putzplan als Endgegner kommt. Vier Härtegrade, siebzehn Enden, und das Haus erinnert sich an die letzte Nacht. Mit Regelseite. Bunte Flugblatt-Optik mit gezeichneten Figuren. Genre: Entscheidungsspiel, Kartenspiel, Mobile Game, ähnlich wie Reigns.">
+<meta name="description" content="Satirisches Wischkarten-Spiel auf Deutsch über eine Nacht im Plenum eines besetzten Hauses. Man moderiert, wischt Karten nach links, rechts oder oben (vertagen) und hält Konsens, Kekse, Schlaf, Revolution und die eigene Macht im Griff, bis der Putzplan als Endgegner kommt. Vier Härtegrade, achtzehn Enden, und das Haus erinnert sich an die letzte Nacht. Mit Regelseite und eigenem Song in Dauerschleife. Bunte Flugblatt-Optik mit gezeichneten Figuren. Genre: Entscheidungsspiel, Kartenspiel, Mobile Game, ähnlich wie Reigns.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Alles steckt in dieser Datei, es wird nichts nachgeladen. Die Schriften stehen als Datenblock ganz am Ende. -->
+<!-- Alles steckt in dieser Datei, nur der Song liegt daneben (das-plenum.mp3). Fehlt er, läuft das Spiel ohne Musik. Die Schriften stehen als Datenblock ganz am Ende. -->
 <style>
 /* Flugblatt auf buntem Kopierpapier, schwarzer Toner, Resopaltisch in Orange, Küchenwand in Petrol */
 :root{color-scheme:light;--ink:#17131a;--wall:#12636a;--deep:#0b444c;--table:#f0663c;--paper:#ffe04a;--red:#e5352b;--head:"Londrina Solid",Impact,"Arial Narrow",sans-serif}
@@ -26,14 +26,35 @@ h1,h2,h3,p{margin:0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #start{flex-direction:column;background:linear-gradient(#0a3743,#1b7a7c 80%);overflow:hidden}
 #start svg.haus{flex:1;min-height:0;width:100%;overflow:visible;display:block;touch-action:none}
-#hund{cursor:pointer;outline:none}#hund:focus-visible{outline:9px solid #fff}
+#hund,#rabe,#gitarre{cursor:pointer;outline:none}#hund:focus-visible{outline:9px solid #fff}#rabe:focus-visible,#gitarre:focus-visible{outline:4px solid #fff}
+#rabe.krah .kopfr{animation:krah .18s ease-in-out 4 alternate;transform-origin:22px 20px}
+@keyframes krah{to{transform:rotate(-16deg)}}
+.haus.rockt #gitarre g{animation:schrammel .085s linear infinite alternate}
+@keyframes schrammel{from{transform:translate(-1px,1px)}to{transform:translate(2px,-1px)}}
+.haus.rockt .fenster [data-wer]>g{animation:nicken .34s ease-in-out infinite alternate}
+@keyframes nicken{from{transform:translateY(5px)}to{transform:translateY(-6px)}}
+/* Silvester */
+#feuer{display:none}.haus.feier #feuer{display:block}
+#feuer path{animation:bumm 2.6s ease-out infinite;transform-box:fill-box;transform-origin:center}#feuer path:nth-child(2){animation-delay:.9s}#feuer path:nth-child(3){animation-delay:1.7s}
+@keyframes bumm{0%{transform:scale(.1);opacity:0}15%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+/* Einvernehmlich Laut fragt vorher */
+#gitarre .koffer,.zu #gitarre>g:not(.koffer){display:none}.zu #gitarre .koffer{display:inline}
+#band{position:absolute;z-index:4;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-1deg);width:min(330px,90%);background:#ffe04a;color:var(--ink);border:4px solid var(--ink);box-shadow:5px 6px 0 #0006;padding:14px 14px 16px;font-size:17px;line-height:1.38}
+#band div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#band .go{flex:1;font-size:21px;min-height:46px;padding:9px 12px;white-space:nowrap}
+#band button[hidden]{display:none}
+/* Während des Auftritts rückt der Kasten aufs Dach, damit man das Publikum sieht */
+#band.live{top:13%;width:auto;white-space:nowrap}#band.live div{display:none}
+/* Dieters Frage */
+#s-name{display:grid;gap:5px;justify-items:center;font-size:15px;line-height:1.3;width:100%}#s-name[hidden]{display:none}
+#s-name input{width:min(270px,100%);min-height:44px;padding:4px 10px;border:3px solid var(--ink);border-radius:5px;background:#fff;color:var(--ink);font:400 19px/1.2 var(--head);text-align:center;-webkit-user-select:text;user-select:text}
+#s-name input::placeholder{color:#17131a99;opacity:1}
 #hund .schwanz{transform-origin:150px 160px}
 #hund.wedel .schwanz{animation:wedel .16s ease-in-out 8 alternate}
 @keyframes wedel{from{transform:rotate(-16deg)}to{transform:rotate(30deg)}}
 #blase{position:absolute;z-index:3;background:#fff;color:var(--ink);font-size:16px;line-height:1.3;padding:9px 13px;border-radius:5px;max-width:250px;box-shadow:0 4px 0 #0004;pointer-events:none}
 #start .fuss{position:relative;background:var(--table);color:var(--ink);padding:16px max(16px,5vw) 20px;display:grid;gap:12px;justify-items:center;text-align:center}
 #start .fuss p{max-width:46ch;font-size:16px}
-#start .fuss div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+#start .fuss>div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 #start .fuss>div:last-child{width:100%;max-width:400px}#start #b-los{flex:1 1 100%}
 #start .go.alt{font-size:21px;padding:10px 16px;min-height:48px;flex:1;white-space:nowrap}
 #start .fuss #stufe{gap:0;flex-wrap:nowrap;border:3px solid var(--ink);border-radius:5px;overflow:hidden;width:100%;max-width:400px}
@@ -44,7 +65,8 @@ h1,h2,h3,p{margin:0}
 #start .fuss #s-t{font-size:15px;line-height:1.35;min-height:2.7em}
 #b-vorn{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px 6px;margin:-10px 0}
 @media(max-height:700px){#start .fuss{gap:8px;padding-block:10px 12px}#start .go{min-height:46px;font-size:22px;padding:8px 14px}#start .go.alt{min-height:44px;font-size:clamp(17px,5.2vw,19px);padding:8px 6px}}
-@media(orientation:landscape) and (max-height:480px){#start{flex-direction:row}#start svg.haus{flex:1 1 42%;height:100%}#start .fuss{flex:1 1 58%;align-content:center;padding-inline:16px}}
+/* Quer. Unter 440px Breite ist es kein Querformat, sondern eine offene Tastatur */
+@media(orientation:landscape) and (max-height:480px) and (min-width:440px){#band{top:50%}#start{flex-direction:row}#start.liste #s-satz{display:none}#stufe button{font-size:clamp(13px,2.7vw,18px)}#start svg.haus{flex:1 1 42%;height:100%}#start .fuss{flex:1 1 58%;align-content:safe center;grid-auto-rows:max-content;overflow-y:auto;padding-inline:16px}}
 #spiel{flex-direction:column;align-items:center;overflow:hidden;background:var(--wall)}
 #spiel .deko{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #spiel .tisch{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--table);border-top:7px solid #b63f1d}
@@ -73,7 +95,8 @@ h1,h2,h3,p{margin:0}
 .zettel.frage{transform:rotate(3deg)}
 .unten{grid-column:1/3;width:100%;max-width:370px;display:grid;grid-template-columns:88px minmax(0,1fr) 88px;align-items:center;justify-items:center}
 #b-haus{justify-self:start}.unten span{display:flex}
-#b-ton,#b-haus,#b-hilfe{width:44px;height:44px;flex:none;padding:9px}
+#b-ton,#b-ton2,#b-haus,#b-hilfe{width:44px;height:44px;flex:none;padding:9px}
+#b-ton2{position:absolute;top:10px;right:10px;background:#fff;border-radius:50%}
 .unten svg{display:block;width:26px;height:26px}
 .lage{position:relative;width:100%;max-width:460px;padding:8px 16px 0}
 .lage div{display:flex;justify-content:space-between;gap:12px;font:400 19px/1.15 var(--head)}
@@ -136,6 +159,17 @@ h1,h2,h3,p{margin:0}
 @media(max-height:350px){#karte .rede,#karte .rede.lang{font-size:14px;line-height:1.2}#karte h2{font-size:19px}#karte h2+p{display:none}#karte .text{padding-block:2px}#karte .rede.lang{font-size:13px}}
 #ende,#samml,#regeln{--fokus:var(--ink)}
 #ende .inh,#regeln .inh{-webkit-user-select:text;user-select:text}
+/* Bekennerschreiben: ausgeschnittene Buchstaben, wie es sich gehört */
+#brief{background:#fff;border:4px solid var(--ink);padding:18px 16px 20px;margin-top:22px;transform:rotate(.5deg);box-shadow:5px 6px 0 #17131a40}
+#brief .schnipsel,#brief .schnipsel b{display:flex;flex-wrap:wrap;gap:3px 4px;margin:0 0 4px}#brief .schnipsel b{flex-wrap:nowrap}
+#brief .schnipsel span{padding:3px 5px 1px;font-size:clamp(20px,6.2vw,32px);line-height:1.05;border:1px solid #17131a33}
+#b-text p{overflow-wrap:anywhere;font-size:17px;line-height:1.45;margin-top:10px;white-space:pre-line}
+/* Redezeit */
+#e-r{margin:12px 0 0;display:grid;gap:7px}
+#e-r div{display:grid;grid-template-columns:minmax(0,8.4em) 1fr 3em;gap:8px;align-items:center;font-size:16px}
+#e-r dt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#e-r dd{margin:0}#e-r .bal{height:16px;background:#17131a24}#e-r .bal i{display:block;height:100%;background:var(--ink)}
+#e-r .du .bal i{background:var(--red)}#e-r .pz{text-align:right;font-weight:700}
 #ende,#samml{flex-direction:column;overflow-y:auto;background:var(--paper);color:var(--ink);-webkit-overflow-scrolling:touch}
 #ende .kunst{flex:none;height:clamp(170px,36vh,330px);background:radial-gradient(circle at 2px 2px,#17131a26 1.5px,transparent 1.7px) 0 0/9px 9px;border-bottom:6px solid var(--ink)}
 #ende .kunst svg{width:100%;height:100%;display:block}
@@ -165,6 +199,12 @@ h1,h2,h3,p{margin:0}
 #regeln h3{margin-top:34px}
 #regeln .inh>p,#regeln dd,#regeln li{font-size:17px;line-height:1.45}
 #regeln .inh>p{max-width:62ch}
+/* Randnotizen: Nach ein paar Nächten haben die anderen hier auch gelesen */
+#regeln .inh>.rand{font:400 22px/1.2 var(--head);color:#1d2f8f;transform:rotate(-1.3deg);margin:10px 0 0 12px}#regeln .inh>.rand.zwei{color:#0c5a2e;transform:rotate(1deg);margin:3px 0 0 44px}
+#regeln .inh>.rand.lila{color:#6a1b8a;margin-top:16px}#regeln .inh>.rand.rot{color:#9d0f2b;transform:rotate(1.2deg)}#regeln .inh>.rand.blei{color:#33414f;transform:none;font-size:18px}
+#regeln .inh>.rand.gelb{color:var(--ink);background:var(--paper);display:inline-block;padding:8px 12px 6px;margin:16px 0 0;box-shadow:3px 4px 0 #17131a33}
+#regeln .rand svg{width:24px;height:20px;vertical-align:-3px}#regeln .inh>[data-ab][hidden]{display:none!important}
+#regeln.krit #r-u{text-decoration:underline wavy #6a1b8a 3px;text-underline-offset:4px;text-decoration-skip-ink:none}#regeln .inh>.fuss1{font-size:15px;border-top:2px solid currentColor;padding-top:8px;margin-top:22px}
 #r-wisch{display:block;width:100%;max-width:440px;margin:14px auto 4px;overflow:visible}
 #regeln dl{margin:12px 0 0;border-top:3px solid var(--ink)}
 #regeln dl>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 12px;padding:10px 0;border-bottom:1.5px solid #17131a66}
@@ -190,10 +230,12 @@ h1,h2,h3,p{margin:0}
   <h1 class="sr">Plenum: das Spiel</h1>
   <svg class="haus" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Ein besetztes Haus bei Nacht. In den Fenstern stehen die Leute vom Plenum, quer davor hängt ein Bettlaken mit der Aufschrift Plenum."></svg>
   <div id="blase" role="status" hidden></div>
+  <div id="band" role="group" aria-label="Einvernehmlich Laut" hidden><p id="band-t" role="status"></p><div><button type="button" class="go" id="band-1"></button><button type="button" class="go alt" id="band-2"></button></div></div>
   <div class="fuss">
-    <p>Um sechs kommt die Räumung. Bis dahin musst du nur noch das Plenum überleben.</p>
+    <p id="s-satz"></p>
     <div id="stufe" role="group" aria-label="Härtegrad"></div>
     <p id="s-t" aria-live="polite"></p>
+    <label id="s-name" hidden><span>Dieter fragt, wie du heißt. Nur für die Liste.</span><input id="b-name" type="text" maxlength="14" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="verweigert die Aussage"></label>
     <div>
       <button type="button" class="go" id="b-los">Plenum eröffnen</button>
       <button type="button" class="go alt" id="b-regeln">Spielregeln</button>
@@ -230,6 +272,7 @@ h1,h2,h3,p{margin:0}
 
 <section id="ende" class="view" tabindex="-1" aria-labelledby="e-t">
   <div class="kunst"></div>
+  <button type="button" id="b-ton2" aria-label="Ton"></button>
   <div class="inh">
     <h2 id="e-t">Ende</h2>
     <p id="e-x"></p>
@@ -237,10 +280,19 @@ h1,h2,h3,p{margin:0}
     <p id="e-z"></p>
     <div class="kn">
       <button type="button" class="go" id="b-neu">Nächstes Plenum</button>
+      <button type="button" class="go alt" id="b-brief" aria-expanded="false" aria-controls="brief">Bekennerschreiben</button>
       <button type="button" class="go alt" id="b-kopie">Protokoll kopieren</button>
       <button type="button" class="go alt" id="b-samml2">Enden ansehen</button>
       <button type="button" class="go alt" id="b-stufe">Härtegrad ändern</button>
     </div>
+    <section id="brief" aria-label="Bekennerschreiben" hidden>
+      <p class="schnipsel" aria-hidden="true"></p>
+      <div id="b-text"></div>
+      <div class="kn"><button type="button" class="go" id="b-bkopie">Schreiben kopieren</button><button type="button" class="go alt" id="b-teilen" hidden>Weitergeben</button></div>
+    </section>
+    <h3>Redezeit</h3>
+    <dl id="e-r"></dl>
+    <p id="e-rs"></p>
     <h3>Protokoll der Nacht</h3>
     <ol id="liste"></ol>
   </div>
@@ -257,7 +309,8 @@ h1,h2,h3,p{margin:0}
 
 <section id="regeln" class="view" tabindex="-1" aria-label="Spielregeln">
   <div class="inh">
-    <h2>Spielregeln</h2>
+    <h2>Spiel<span id="r-u">regeln</span></h2>
+    <p class="rand lila" data-ab="2">Dörte: Regeln? Von WEM?</p>
     <p>Du moderierst die letzte Nacht im besetzten Haus. Um 19 Uhr geht es los, um 6 Uhr kommt die Räumung. Halte bis dahin durch, dann ist das Haus gerettet. Das sind gut 30 Karten, also ungefähr ein kurzes Statement von Thorsten.</p>
     <div class="kn"><button type="button" class="go zu-regeln">Zurück</button></div>
 
@@ -267,28 +320,38 @@ h1,h2,h3,p{margin:0}
 
     <h3>Vier Werte im Gleichgewicht</h3>
     <p>Sie starten etwa halb voll. Läuft einer ganz leer oder ganz voll, ist das Plenum sofort vorbei. Von allein bröckeln Konsens und Revolution mit jeder Karte ein wenig, der Schlaf erholt sich etwas.</p>
+    <p class="rand" data-ab="3">Jonas: Zum Begriff „Wert“ siehe Fußnote&nbsp;1.</p>
     <dl id="r-werte"></dl>
+    <p class="rand blei" data-ab="4">Ulla: Das mit den Keksen ist nicht bewiesen.</p>
 
     <h3>Und einer, der nur stört</h3>
     <dl id="r-macht"></dl>
+    <p class="rand rot" data-ab="5">Dieter: Und was genau ist daran jetzt schlecht?</p>
 
     <h3>Was die Anzeigen verraten</h3>
     <div class="punkte"><span><i></i>bewegt sich etwas</span><span><i class="g"></i>bewegt sich stark</span><span><i class="r"></i>kurz vorm Kippen</span><span id="r-auf"></span><span id="r-ab"></span></div>
     <p>Die Punkte erscheinen über den Symbolen, solange du eine Karte ziehst oder einen Knopf länger hältst. Das ist nur Gucken, erst ein kurzer Tipp antwortet. Mit der Maus reicht es, über einer Antwort zu stehen. Ob es rauf oder runter geht, sagen sie nicht. Das musst du dir aus der Antwort denken, wie im echten Plenum.</p>
     <p>Hinterher zeigen Pfeile, was gestiegen und was gesunken ist, zwei Pfeile heißen stark. Im Protokoll steht es zum Nachlesen. Tipp auf ein Symbol, dann erfährst du, was ihm hilft und was ihm schadet.</p>
+    <p class="rand" data-ab="6">Arthur: Hier fehlt ein Komma.</p>
+    <p class="rand zwei" data-ab="6">Anna: Dir fehlt auch was. <svg viewBox="0 0 24 20" aria-label="ein durchgestrichenes Herz" role="img"><path d="M12 18C2 11 1 7 4 4s7-1 8 3c1-4 5-6 8-3s2 7-8 14Z" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M1 17L23 3M2 9l20 5" stroke="currentColor" stroke-width="2.500"/></svg></p>
     <div class="kn"><button type="button" class="go alt" id="b-frag">Thorsten soll noch mal alles fragen</button></div>
 
     <h3>Vertagen</h3>
     <p>Kostet Schlaf, und mit jedem weiteren Mal in derselben Nacht mehr. Dafür sinkt deine Macht ein wenig. Die Karte kommt ein paar Runden später zurück, nur kurz vor dem Putzplan ist sie dann einfach weg. Beim achten Mal in einer Nacht ist alles vertagt, auch das Ende. Ebenso, wenn dir beim Vertagen der Schlaf ausgeht. Beim Putzplan und bei der Räumung hilft Vertagen nicht mehr.</p>
+    <p class="rand" data-ab="7">Thorsten: Kurze Frage, kann ich diese Notiz auch vertagen?</p>
 
     <h3>So läuft die Nacht</h3>
     <ol id="r-nacht"></ol>
 
     <h3>Härtegrade</h3>
     <dl id="r-stufen"></dl>
+    <p class="rand rot" data-ab="3">Dieter: Lüge!</p>
+    <p class="rand blei" data-ab="8">Micha: Das hab ich nicht gelesen. Und erst recht nicht abfotografiert.</p>
 
     <h3>Das Haus vergisst nichts</h3>
     <p>Wie eine Nacht ausging, bekommst du in der nächsten zu hören. Manche Entscheidungen auch. Und es lohnt sich, nett zu Frau Wischnewski zu sein. Du kannst jederzeit aufhören und später weiter tagen. Gespeichert wird nur in diesem Browser, eine Akte über dich führen schon andere.</p>
+    <p class="rand gelb" data-ab="10">Der Putzplan: WER HAT HIER ALLES REINGESCHMIERT? DAS WISCHT IHR WEG.</p>
+    <p class="fuss1" data-ab="3">1 Zum Begriff „Fußnote“ siehe Fußnote 1. (Jonas)</p>
     <div class="kn"><button type="button" class="go zu-regeln">Zurück</button></div>
   </div>
 </section>
@@ -303,6 +366,7 @@ const svg=(id,a='')=>`<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMax m
 const bust=(c,x='')=>`<path d="M18 176C22 130 64 124 100 124s78 6 82 52Z" fill="${c}"/>${x}<path d="M84 104h32v24c-8 9-24 9-32 0Z" fill="${W}"/><path d="M62 62c0-46 76-46 76 0v24c0 26-20 40-38 40S62 112 62 86Z" fill="${W}"/><path d="M122 32c22 14 20 70-10 92 18-5 26-20 26-38V62c0-14-6-24-16-30Z" fill="${I}" opacity=".17" stroke="none"/>`;
 const eye=(y=74,r=4.5,d=17)=>`<g fill="${I}" stroke="none"><circle cx="${100-d}" cy="${y}" r="${r}"/><circle cx="${100+d}" cy="${y}" r="${r}"/></g>`;
 const nase='<path d="M100 78l-6 15h9"/>';
+const putzplan=gesicht=>`<path d="M30 118c-16 0-22-18-16-34M170 118c14-2 18-14 16-26" stroke-width="8"/><path d="M186 100V26" stroke="#b4532a" stroke-width="8"/><path d="M172 30h28V8h-28Z" fill="#8ccdf2"/><g transform="rotate(-3 100 90)"><path d="M32 12h136v154l-14-8-12 9-14-9-14 9-14-9-14 9-14-9-14 9-14-9-12 8Z" fill="#ffe04a"/><path d="M32 40h136M32 122h136M32 142h136M66 122v36M100 122v36M134 122v36" stroke-width="3"/><path d="M42 27h50M112 27h40" stroke-width="6"/>${gesicht}</g><circle cx="100" cy="12" r="7" fill="#e5352b"/>`;
 const F={
 th:{n:'Thorsten',s:'hat nur eine kurze Verständnisfrage',c:'#ffe04a',b:bust('#3b8fd6','<path d="M52 130v44M76 126v48M126 126v48M150 130v44M26 150h150" stroke-width="3"/>')
  +`<path d="M60 70c-10-4-10-24 2-28M140 70c10-4 10-24-2-28" stroke-width="9"/>${nase}<path d="M62 84c4 16 14 12 22 8 10-6 22-6 32 0 8 4 18 8 22-8 4 38-16 62-38 62S58 122 62 84Z" fill="#c4562a"/><path d="M88 106q12 9 24 0" stroke-width="4"/><circle cx="82" cy="73" r="14" fill="#fff"/><circle cx="118" cy="73" r="14" fill="#fff"/><path d="M96 72h8"/>${eye(74,4,18)}<path d="M70 54q10-8 20-3M110 50q12-4 20 5"/><path d="M160 172v-42c-4-10 4-16 8-14V74c0-9 13-9 13 0v40c10 2 12 8 12 16v42Z" fill="#fff"/><path d="M168 130h24M170 146h22" stroke-width="3"/>`},
@@ -323,7 +387,7 @@ be:{n:'Behrens',s:'Einsatzleiter, mit Megafon',c:'#fff',b:bust('#24457c','<path 
 in:{n:'Dr. von Hoheneck',s:'Urban Living Invest GmbH',c:'#b6e35a',b:bust('#9aa5b8','<path d="M74 126l26 48 26-48Z" fill="#fff"/><path d="M94 138h12l6 36H88Z" fill="#e5352b"/>')
  +`<path d="M60 64c-8-54 40-52 62-44 20 4 22 24 18 44-6-18-10-24-20-28-20 8-46 6-60 28Z" fill="#ffd23c"/><path d="M76 30q20-8 44 0M70 40q14-10 34-8" stroke-width="3"/>${eye(74,4)}<path d="M74 63l16 3M126 63l-16 3"/>${nase}<path d="M74 98h52c0 22-52 22-52 0Z" fill="#fff"/><path d="M84 99v14M96 99v16M108 99v15M118 99v11" stroke-width="2.500"/><path d="M150 90l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z" fill="#fff" stroke-width="3"/>`},
 sc:{n:'Der Schimmel',s:'Badezimmer, dezentral organisiert',c:'#8ccdf2',b:`<path d="M8 40h184M8 86h184M8 132h184M40 0v172M100 0v172M160 0v172" stroke="#fff" stroke-width="4"/><path d="M36 128c-22-6-20-34 2-36-6-26 24-40 40-22 6-26 42-28 50-4 22-10 42 12 30 32 24 6 24 38 0 42 0 24-32 32-44 14-12 22-44 18-46-2-18 8-36-6-32-24Z" fill="#6fae3c"/><g fill="#a8d873" stroke="none"><circle cx="62" cy="86" r="9"/><circle cx="142" cy="132" r="10"/><circle cx="60" cy="134" r="7"/></g><g fill="#fff" stroke-width="4"><circle cx="84" cy="96" r="15"/><circle cx="118" cy="88" r="11"/><circle cx="140" cy="106" r="8"/><circle cx="54" cy="110" r="8"/><circle cx="104" cy="118" r="8"/><circle cx="180" cy="36" r="6"/></g><g fill="${I}" stroke="none"><circle cx="87" cy="99" r="6"/><circle cx="119" cy="91" r="4.500"/><circle cx="141" cy="108" r="3.500"/><circle cx="55" cy="112" r="3.500"/><circle cx="105" cy="120" r="3.500"/></g><path d="M78 138q22 14 44-2"/><g fill="#6fae3c" stroke-width="4"><circle cx="22" cy="56" r="8"/><circle cx="178" cy="58" r="11"/><circle cx="20" cy="150" r="6"/></g>`},
-pu:{n:'Der Putzplan',s:'hängt hier seit 1997',c:'#fff',b:`<path d="M30 118c-16 0-22-18-16-34M170 118c14-2 18-14 16-26" stroke-width="8"/><path d="M186 100V26" stroke="#b4532a" stroke-width="8"/><path d="M172 30h28V8h-28Z" fill="#8ccdf2"/><g transform="rotate(-3 100 90)"><path d="M32 12h136v154l-14-8-12 9-14-9-14 9-14-9-14 9-14-9-14 9-14-9-12 8Z" fill="#ffe04a"/><path d="M32 40h136M32 122h136M32 142h136M66 122v36M100 122v36M134 122v36" stroke-width="3"/><path d="M42 27h50M112 27h40" stroke-width="6"/><path d="M52 54l36 14M148 54l-36 14" stroke-width="8"/><circle cx="74" cy="74" r="10" fill="#fff"/><circle cx="126" cy="74" r="10" fill="#fff"/><circle cx="76" cy="76" r="4" fill="#e5352b" stroke="none"/><circle cx="124" cy="76" r="4" fill="#e5352b" stroke="none"/><path d="M58 96h84c0 22-84 22-84 0Z" fill="${I}"/><path d="M64 97l7 9 8-9 8 10 9-10 8 10 9-10 8 9 8-9" fill="#fff" stroke-width="2"/></g><circle cx="100" cy="12" r="7" fill="#e5352b"/>`},
+pu:{n:'Der Putzplan',s:'hängt hier seit 1997',c:'#fff',b:putzplan(`<path d="M52 54l36 14M148 54l-36 14" stroke-width="8"/><circle cx="74" cy="74" r="10" fill="#fff"/><circle cx="126" cy="74" r="10" fill="#fff"/><circle cx="76" cy="76" r="4" fill="#e5352b" stroke="none"/><circle cx="124" cy="76" r="4" fill="#e5352b" stroke="none"/><path d="M58 96h84c0 22-84 22-84 0Z" fill="${I}"/><path d="M64 97l7 9 8-9 8 10 9-10 8 10 9-10 8 9 8-9" fill="#fff" stroke-width="2"/>`)},
 ge:{n:'Ein Gespenst',s:'fixe Idee, spukt im Kopf',c:'#c9b3ff',b:`<path d="M46 172c-6-60-14-154 54-154s60 94 54 154l-18-14-18 14-18-14-18 14-18-14Z" fill="#fff"/><path d="M124 26c30 24 20 100 20 134l10 12c6-60 12-126-30-146Z" fill="${I}" opacity=".17" stroke="none"/><path d="M46 104c-20 0-26-14-22-26M154 104c20 0 26-14 22-26" stroke-width="7"/><ellipse cx="82" cy="66" rx="9" ry="13" fill="${I}"/><ellipse cx="118" cy="66" rx="9" ry="13" fill="${I}"/><ellipse cx="100" cy="102" rx="12" ry="16" fill="${I}"/><path d="M96 112q6-6 10 2" stroke="#ff6f86" stroke-width="4"/><path d="M66 46q8-10 18-6M116 40q12-3 18 7"/>`},
 ku:{n:'Der Kühlschrank',s:'im Prinzip vergesellschaftet',c:'#ffa04d',b:`<path d="M46 176V26c0-10 6-14 14-14h80c8 0 14 4 14 14v150Z" fill="#fff"/><path d="M136 14c8 0 18 2 18 12v150h-18Z" fill="${I}" opacity=".17" stroke="none"/><path d="M46 72h108"/><path d="M60 36v22M60 86v34" stroke-width="8"/><circle cx="100" cy="42" r="13" fill="#e5352b"/><path d="M94 49l6-15 6 15M91 44h18" stroke="#fff" stroke-width="3"/><g transform="rotate(-7 110 104)"><path d="M82 84h56v38H82Z" fill="#ffe04a" stroke-width="4"/><path d="M90 96h40M90 105h40M90 114h22" stroke-width="3"/></g><path d="M84 142h30v22H84Z" fill="#8ccdf2" stroke-width="4" transform="rotate(5 99 153)"/><path d="M168 176c-6-14 8-20 0-34s8-18 2-30M30 176c6-14-8-20 0-34" stroke="#6fae3c"/>`}
 };
@@ -633,7 +697,7 @@ rettung:['wi','So. Alle hinsetzen, es gibt Suppe. Aufgelöst wird sich hier mit 
   ['Danke, Frau Wischnewski',{k:3,s:3},'Suppe gegessen. Der Untergang wurde auf nach dem Abwasch verschoben.',{zurueck:1}],['Gibt es Nachschlag?',{e:4},'Zwei Teller Suppe. Der Untergang wartete so lange im Flur.',{zurueck:1}]],
 spaet:['ma','Es ist {uhr} Uhr. Also in echt, bei dir. Ist das noch Widerstand oder schon eine Schlafstörung?',
   ['Widerstand!',{w:8,s:-7},'Widerstand, sagt die Moderation und gähnt solidarisch.'],['Schlafstörung',{s:8,w:-6},'Ehrlichkeit gelobt. Maja empfiehlt Kamillentee und Systemwechsel.']],
-l_0:['di','Ich hab mir erlaubt, eine Liste zu machen. Nur Namen. Nur für später. Du stehst auch drauf, aber weit unten.',
+l_0:['di','Ich hab mir erlaubt, eine Liste zu machen. Nur Namen. Nur für später. {du}, aber weit unten.',
   ['Was für eine Liste?',{k:6,s:-5},'Dieter sagt, es sei nur eine Liste. Listen seien neutral.'],['Wie weit unten?',{k:-5,w:4,m:5},'Platz fünf. Dieter sagt, da sei noch Luft.']],
 l_th:['di','Thorsten. Vergehen: Rückfragen. In einem besonders schweren Fall mit Anhang.',
   ['Streichen',{k:-7,s:7,m:9},'Thorsten gestrichen. Zum ersten Mal hat niemand mehr Fragen.',{raus:'th'}],['Thorsten bleibt',{k:7,s:-7,m:-6},'Thorsten bleibt. Er wollte wissen, worum es ging.',{rang:1}],'th'],
@@ -667,8 +731,8 @@ r_balkon:['di','Ich mache keine Listen mehr. Das hier ist nur der Einkauf. Hafer
   ['Jonas?',{w:7,s:-7},'Dieter sagt, das sei ein Tippfehler. Jonas schläft heute woanders.'],['Guter Dieter',{k:8,w:-7},'Dieter gelobt. Er hat es in ein Heft geschrieben, nicht in eine Liste.']]
 });
 F.fo={n:'Das Gruppenfoto',s:'leicht überarbeitet',c:'#8ccdf2',b:''};
-const LISTE=['th','jo','ma','ul','le','wi','hu','ka','sc','us','do','an','ar'];
-const NAMEN={th:/Thorstens?/g,jo:/Jonas|JONAS/g,ma:/Majas?/g,ul:/Ullas?/g,le:/\bLeas?\b/g,wi:/Frau Wischnewskis?/g,hu:/\bHund\b|Bakunins?/g,ka:/\bKatze\b|Foucaults?/g,sc:/Schimmels?/g,us:/Usagis?/g,do:/Dörtes?/g,an:/(?:Hamas-)?\bAnnas?\b/g,ar:/\bArthurs?\b/g,di:/Dieter(?:chen|s)?/g,du:/Moderation(?:sstuhl)?/g};
+const LISTE=['th','jo','ma','ul','le','wi','hu','ka','sc','us','do','an','ar','ro'];
+const NAMEN={th:/Thorstens?/g,jo:/Jonas|JONAS/g,ma:/Majas?/g,ul:/Ullas?/g,le:/\bLeas?\b/g,wi:/Frau Wischnewskis?/g,hu:/\bHund\b|Bakunins?/g,ka:/\bKatze\b|Foucaults?/g,sc:/Schimmels?/g,us:/Usagis?/g,do:/Dörtes?/g,an:/(?:Hamas-)?\bAnnas?\b/g,ar:/\bArthurs?\b/g,ro:/Kropotkins?|\b(?:Saugr|R)oboters?\b/g,di:/Dieter(?:chen|s)?/g,du:/Moderation(?:sstuhl)?/g};
 /* Wer gestrichen ist, wird überall geschwärzt, auch rückwirkend */
 const zens=t=>(S?.raus||[]).reduce((x,i)=>x.replace(NAMEN[i],m=>'█'.repeat(Math.min(m.length,8))),t);
 function foto(raus){
@@ -677,7 +741,7 @@ function foto(raus){
   return `<svg viewBox="0 0 440 184" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${[1,3,0,4,2].map(p).join('')}</svg>`;
 }
 /* Führt Micha das Protokoll, rutscht es Eintrag für Eintrag ins Polizeideutsch */
-const AMT=[[/Thorsten(s?)\b/g,'T.','männlich, Vollbart'],[/Jonas()\b/g,'J.','Mütze, rot'],[/Maja(s?)\b/g,'M.','Wortführerin'],[/Ulla(s?)\b/g,'U.','amtsbekannt seit 1981'],[/Lea(s?)\b/g,'L.','Haare blau'],[/Dieter(s?)\b/g,'D.','Selbstanzeige liegt vor'],[/Frau Wischnewski(s?)\b/g,'Frau W.','bewaffnet mit Suppe'],[/Bakunin(s?)\b/g,'B.','unangeleint'],[/Foucault(s?)\b/g,'F.','verweigert die Aussage'],[/Usagi(s?)\b/g,'Us.','Haare wie Ohren'],[/Dörte(s?)\b/g,'Dö.','erstattet Anzeige gegen Flyer'],[/(?:Hamas-)?\bAnna(s?)\b/g,'A.','laut eigener Angabe Studentin'],[/\bArthur(s?)\b/g,'Ar.','führt Bleistift mit sich'],[/\bNoa()\b/g,'N.','unbeteiligt'],[/\bKarim(s?)\b/g,'K.','unbeteiligt'],[/Micha(s?)\b/g,'Kollege M.',''],[/Behrens()\b/g,'Chef','']];
+const AMT=[[/Thorsten(s?)\b/g,'T.','männlich, Vollbart'],[/Jonas()\b/g,'J.','Mütze, rot'],[/Maja(s?)\b/g,'M.','Wortführerin'],[/Ulla(s?)\b/g,'U.','amtsbekannt seit 1981'],[/Lea(s?)\b/g,'L.','Haare blau'],[/Dieter(s?)\b/g,'D.','Selbstanzeige liegt vor'],[/Frau Wischnewski(s?)\b/g,'Frau W.','bewaffnet mit Suppe'],[/Bakunin(s?)\b/g,'B.','unangeleint'],[/Foucault(s?)\b/g,'F.','verweigert die Aussage'],[/Usagi(s?)\b/g,'Us.','Haare wie Ohren'],[/Dörte(s?)\b/g,'Dö.','erstattet Anzeige gegen Flyer'],[/(?:Hamas-)?\bAnna(s?)\b/g,'A.','laut eigener Angabe Studentin'],[/\bArthur(s?)\b/g,'Ar.','führt Bleistift mit sich'],[/Kropotkin(s?)\b/g,'Kr.','fahrendes Gerät'],[/\bNoa()\b/g,'N.','unbeteiligt'],[/\bKarim(s?)\b/g,'K.','unbeteiligt'],[/Micha(s?)\b/g,'Kollege M.',''],[/Behrens()\b/g,'Chef','']];
 const FLOSKEL=[['',''],['',' Keine besonderen Vorkommnisse.'],['Sodann: ',''],['',' Widerstand wurde nicht geleistet.'],['',' Dem Verfasser wurde ein Keks angeboten. Der Keks wurde sichergestellt.'],['Eigene Wahrnehmung: ',''],['',' Der Verfasser musste lachen (dienstlich).'],['',' Rädelsführer: unklar. Vermutlich die Katze.'],['Lage: ',' Verstärkung nicht erforderlich.'],['',' Anmerkung: Es ist eigentlich sehr schön hier.'],['Sodann: ',' Der sichergestellte Keks ist aufgegessen.'],['',' Bitte diesen Bericht nicht dem Chef zeigen.']];
 function amtlich(t,i){
   if(!i)return t;
@@ -778,9 +842,49 @@ F.an={n:'Hamas-Anna',s:'studiert Soziologie, rein theoretisch',c:'#c9b3ff',b:`<p
 F.ar={n:'Arthur',s:'antideutsch und immer pünktlich',c:'#ffe04a',b:bust('#8a2f4f','<path d="M100 134v40"/><circle cx="108" cy="150" r="2.500" fill="#17131a" stroke="none"/><circle cx="108" cy="163" r="2.500" fill="#17131a" stroke="none"/>')
  +`<path d="M84 114l16 22-15 15-20-24ZM116 114l-16 22 15 15 20-24Z" fill="#8a2f4f"/><path d="M73 128l13 15M127 128l-13 15" stroke="#8ccdf2" stroke-width="3.500"/><path d="M58 68C49 20 76 13 103 14c30 0 43 18 39 54-5-7-7-14-8-21-15 2-34-1-46-12-5 11-13 17-22 19-2 5-4 9-8 14Z" fill="#ffd98a"/><path d="M95 23c10 6 24 8 36 7M92 30c12 8 26 11 40 10" stroke-width="3"/><path d="M68 60q11-6 21-1M109 58q12-7 23 1" stroke-width="4"/><path d="M64 70h30v16c-4 5-26 5-30 0ZM106 70h30v16c-4 5-26 5-30 0Z" fill="#fff"/><path d="M63 70h32M105 70h32" stroke-width="8"/><path d="M94 74h12"/><g fill="${I}" stroke="none"><circle cx="76" cy="80" r="4.500"/><circle cx="117" cy="80" r="4.500"/></g><g fill="#ff8fb6" stroke="none"><ellipse cx="74" cy="97" rx="7" ry="4.500"/><ellipse cx="128" cy="97" rx="7" ry="4.500"/></g><path d="M99 84l-5 11h7"/><path d="M88 100q12-4 24 0M91 117q9 3 18 0" stroke-width="4"/><g transform="rotate(-5 100 108)" stroke-width="4"><path d="M68 103h50v10H68Z" fill="#ffa04d"/><path d="M118 103l15 5-15 5Z" fill="#fff"/><path d="M56 103h12v10H56Z" fill="#ff8fb6"/></g><g transform="translate(2 12) rotate(-6 30 142)"><path d="M49 112h8v66h-8Z" fill="#fff"/><g stroke-width="3"><path d="M55 118h10v8H55Z" fill="#b6e35a"/><path d="M55 133h13v8H55Z" fill="#ff8fb6"/><path d="M55 148h9v8h-9Z" fill="#8ccdf2"/></g><path d="M3 108h48v72H3Z" fill="${I}"/><path d="M8 117h38v20H8Z" fill="#fff" stroke="none"/><text x="27" y="132" text-anchor="middle" textLength="32" lengthAdjust="spacingAndGlyphs" font-family="Londrina Solid,Impact,sans-serif" font-size="14" fill="${I}" stroke="none">Adorno</text></g><path d="M150 174V72"/><path d="M150 74h45v32h-45Z" fill="#fff"/><path d="M154 81h38M154 99h38" stroke="#3b8fd6" stroke-width="4" stroke-linecap="butt"/><path d="M173 85l4.500 7.800h-9ZM173 95.200l4.500-7.800h-9Z" stroke="#3b8fd6" stroke-width="1.600"/>`};
 
+/* ---------- Kropotkin, der Saugroboter ---------- */
+karten({
+robo1:['ro','(Jemand hat einen Saugroboter vor die Tür gestellt. Er heißt Kropotkin. Er ist der Erste, der den Putzplan gelesen hat.)',
+  ['Willkommen, Genosse',{k:8,w:-6},'Kropotkin ist aufgenommen. Er hat in vierzig Minuten mehr geputzt als die Putz-AG seit 1997.',{setz:'robo'}],['Wer hat den bestellt?',{w:8,s:-6},'Niemand. Er hat sich selbst organisiert.',{setz:'robo'}]],
+robo2:['ul','Der Saugroboter hat Nachtschicht, keinen Vertrag und schläft im Stehen an der Steckdose. Den organisier ich jetzt.',
+  ['Streik!',{w:9,k:-7},'Kropotkin streikt. Er fährt nur noch im Kreis, mit Transparent.',{setz:'robo'}],['Er macht das doch gern',{s:9,w:-8},'Ulla notiert den Satz. Sie kennt ihn schon, von ihrem Chef, 1974.',{setz:'robo'}]],
+robo3:['ro','(Kropotkin hat sich an den Teppichfransen verschluckt. Er blinkt rot und bittet um gegenseitige Hilfe.)',
+  ['Fransen rausziehen',{k:9,s:-7},'Drei ziehen, einer leuchtet, der Hund feuert an. So war das mit der gegenseitigen Hilfe gemeint.',{setz:'robo'}],['Teppich abschaffen',{e:8,k:-7},'Unter dem Teppich lagen 1200 Krümel. Ulla sieht aus dem Fenster.',{setz:'robo'}]],
+robo4:['ro','(Bakunin bellt Kropotkin an. Historisch sind sich die beiden nie begegnet. Jetzt weiß man, warum.)',
+  ['Lass sie das klären',{k:8,s:-6},'Der Hund haart, der Roboter saugt. Zusammen sind sie eine Ökonomie.',{setz:'robo'}],['Wer hat denn recht?',{w:8,k:-7},'Beide, in getrennten Zimmern. So steht es auch in jeder Geschichte des Anarchismus.',{setz:'robo'}]],
+robo5:['ro','(Kropotkin hat das ganze Haus vermessen. Die Karte liegt in einer Cloud in Virginia.)',
+  ['Cloud kappen',{w:8,s:-6},'Kropotkin ist offline. Er fährt jetzt nach Gefühl, also immer gegen Jonas.',{setz:'robo'}],['Wie praktisch',{s:9,w:-8},'Behrens bedankt sich für den Grundriss. Besonders gut gefällt ihm der Fluchtweg.',{setz:'robo'}]],
+l_ro:['di','Kropotkin. Putzt allen hinterher, ohne Auftrag und ohne Leitung. Das ist Spontaneismus.',
+  ['Streichen',{k:-7,s:7,m:9},'Kropotkin gestrichen. Im Flur liegt wieder Staub. Dieter nennt ihn historisch.',{raus:'ro'}],['Kropotkin bleibt',{w:7,s:-6,m:-6},'Kropotkin bleibt. Er hat aus Versehen die halbe Liste eingesaugt.',{rang:1}],'ro'],
+b3r:['pu','WER IST DER RUNDE? ER HAT MICH GELESEN. ALS ERSTER SEIT 1997. HAT ER … NACH MIR GEFRAGT?',
+  ['Er schwärmt von dir',{k:5,s:-7},'Der Putzplan wird rot. Das war bisher nur die Spalte fürs Klo.'],['Er macht nur seine Arbeit',{w:7,k:-6},'NUR. Der Putzplan ist jetzt eifersüchtig auf den Flur.']],
+/* Eine Maschine, die zuhört */
+ki:['jo','Ich hab das Plenum von einer KI zusammenfassen lassen. Ergebnis: „Nichts beschlossen. Vorschlag: abwaschen.“',
+  ['Abschalten!',{k:10,w:-7},'Einstimmig abgeschaltet. Der erste Konsens seit 1984.'],['Sie hat recht',{s:8,k:-7},'Abgewaschen. Die KI steht jetzt auf der Redeliste, hinter Thorsten. Sie rechnet noch aus, wann sie drankommt.']],
+/* Nur am 31. Dezember und am 1. Januar */
+silv:['ma','Alle zählen mit! Zehn, neun, acht, sieben … Und bei sieben meldet sich Thorsten. Es geht um die Acht.',
+  ['Thorsten hat das Wort',{k:8,s:-8},'Um halb eins ist die Acht geklärt. Das neue Jahr wurde vertagt. Kommt wieder.'],['Sechs, fünf, vier!',{w:8,k:-7},'Das neue Jahr hat pünktlich angefangen. Thorsten hält es für nicht legitimiert.']],
+neuj:['di','Mein Vorsatz fürs neue Jahr: weniger Listen. Ich hab eine Liste gemacht, wie das geht.',
+  ['Zeig mal her',{w:7,k:-6},'Punkt eins: Thorsten. Punkt zwei: keine Listen. Der Vorsatz hielt elf Minuten.'],['Schöner Vorsatz',{k:8,w:-7},'Dieter ist gerührt. Er setzt dich auf die Liste der Leute, die auf keiner Liste stehen.']],
+/* Eine von hundert Nächten: Alles klappt */
+g1:['ma','Die Tagesordnung steht. Alle haben sie vorher gelesen. Niemand möchte etwas ergänzen.',
+  ['Wirklich niemand?',{k:3},'Alle nicken. Es ist ein bisschen unheimlich.'],['Einfach weitermachen',{s:3},'TOP 1 ist erledigt. Der Tee ist noch heiß.']],
+g2:['th','Ich habe keine Frage.',
+  ['Geht es dir gut?',{k:3},'Thorsten geht es gut. Er hat alles verstanden. Ulla muss sich setzen.'],['Bloß nicht nachhaken',{s:3},'Niemand hakt nach. Thorsten lächelt und lehnt sich zurück.']],
+g3:['di','Ihr habt recht.',
+  ['Womit?',{k:3},'Mit allem, sagt Dieter. Er hat die Zeitung von 1973 zum Altpapier gebracht.'],['Das kommt ins Protokoll!',{w:3},'Dieter sagt, wir haben recht. Zwei Leute haben unterschrieben, dass sie es gehört haben.']],
+g4:['pu','alle eingetragen. klo, herd, dusche. mit datum. ich … brauche kurz einen moment.',
+  ['Nimm dir Zeit',{k:3},'Der Putzplan nimmt sich Zeit. Er hatte noch nie welche.'],['Dann sind wir fertig',{s:3},'Das Plenum ist beendet. Niemand steht auf.'],'pz'],
+r_frueh:['th','Letztes Mal hatte ich keine Frage. Das tut mir sehr leid. Ich hab sie heute alle dabei. Es sind elf.',
+  ['Dann mal los',{k:8,s:-9},'Elf Fragen nachgereicht. Die dritte hatte er schon mal gestellt, 2019.'],['Zurück zur Stille',{s:8,k:-8},'Thorsten schweigt. Man kann hören, wie er sich die Fragen merkt.']]
+});
+F.ro={n:'Kropotkin',s:'Saugroboter, glaubt an gegenseitige Hilfe',c:'#b6e35a',b:`<g stroke-width="4"><path d="M24 138L4 134M24 143L2 146M26 148L6 158M176 138l20-4M176 143l22 3M174 148l20 10"/></g><path d="M18 88v26c0 24 36 40 82 40s82-16 82-40V88Z" fill="#33414f"/><ellipse cx="100" cy="86" rx="82" ry="32" fill="#8ccdf2"/><ellipse cx="100" cy="84" rx="50" ry="17" fill="#fff"/><path d="M100 76v9" stroke-width="5"/><path d="M90 79c-9 5-5 13 10 13s19-8 10-13" stroke-width="4"/><circle cx="42" cy="86" r="5" fill="#6fae3c" stroke-width="3"/><path d="M146 84V16"/><path d="M146 18h40v30h-40Z" fill="${I}"/><path d="M146 18h40l-40 30Z" fill="#e5352b"/><circle cx="76" cy="118" r="15" fill="#fff"/><circle cx="124" cy="118" r="15" fill="#fff"/><path d="M91 116q9-5 18 0"/><circle cx="78" cy="120" r="5.500" fill="${I}" stroke="none"/><circle cx="122" cy="120" r="5.500" fill="${I}" stroke="none"/><path d="M58 101q15-13 31-4M111 97q16-9 31 4" stroke-width="13"/><path d="M58 101q15-13 31-4M111 97q16-9 31 4" stroke="#e9e6ee" stroke-width="5"/><path d="M58 134c-12 3-14 16-6 21-4 11 9 17 17 11 5 9 18 9 23 2 5 7 12 7 16 0 5 7 18 7 23-2 8 6 21 0 17-11 8-5 6-18-6-21-13 8-28 6-42 0-14 6-29 8-42 0Z" fill="#e9e6ee"/><path d="M89 146q11 7 22 0" stroke-width="4"/><path d="M70 150l6 7M128 150l-6 7M98 158l2 6" stroke-width="3"/>`};
+/* Der Putzplan, wenn einmal alle eingetragen sind */
+F.pz={...F.pu,b:putzplan(`<path d="M56 62q14-15 32-9M112 53q18-6 32 9" stroke-width="7"/><circle cx="74" cy="76" r="11" fill="#fff"/><circle cx="126" cy="76" r="11" fill="#fff"/><circle cx="75" cy="78" r="6" fill="${I}" stroke="none"/><circle cx="125" cy="78" r="6" fill="${I}" stroke="none"/><circle cx="72" cy="75" r="2" fill="#fff" stroke="none"/><circle cx="122" cy="75" r="2" fill="#fff" stroke="none"/><path d="M78 101q22 17 44 0"/><path d="M142 88c7 9 9 13 5 18-3 4-9 3-11-1-2-5 1-9 6-17Z" fill="#8ccdf2" stroke-width="3"/>`)};
+
 const FEST=['mi1','wi1','in1','sc1','us1','an1'];
 /* Diese Karten kommen nur über Auslöser, nie aus dem Stapel. Das $ am Ende ist wichtig: „spaet“ darf nicht auch „spaeter“ treffen. */
-const AUSLOESER=/^(a1|a1b|a2|th[23]|mi\d|wi\d|in\d|sc\d|us\d|do\d|an\d|ar\d|st2|macht|kruemel|rettung|spaet|weg2?|l_\w+|r_\w+|b\d[lm]?|f1)$/;
+const AUSLOESER=/^(a1|a1b|a2|th[23]|mi\d|wi\d|in\d|sc\d|us\d|do\d|an\d|ar\d|silv|neuj|g\d|st2|macht|kruemel|rettung|spaet|weg2?|l_\w+|r_\w+|b\d[lmr]?|f1)$/;
 const POOL=Object.keys(K).filter(i=>!AUSLOESER.test(i));
 const NACHT=24, VMAX=8;
 /* Kekse wiegen schwerer als der Rest, und dreimal pro Nacht verschwinden welche */
@@ -800,6 +904,7 @@ balkon:['Alle vom Balkon','Die Liste ist zerrissen. Die Gestrichenen standen die
 nachbarn:['Der Bademantel\u00adaufstand','Vierhundert Nachbarinnen und Nachbarn stehen in Bademänteln vor der Tür. Frau Wischnewski hat den Wasserwerfer auf Tee umgestellt. Das Haus bleibt. Um neun gibt es Frühstück.','wi','#ff8fb6',1,'Haus gerettet, im Bademantel'],
 schimmel:['Betreten verboten','Das Gesundheitsamt sperrt das Haus wegen Schimmel. Die Polizei darf nicht rein. Ihr müsst nicht raus, ihr seid ja schon drin. Der Schimmel nimmt den Applaus bescheiden entgegen.','sc','#8ccdf2',1,'Haus gerettet, leicht feucht'],
 tagt:['Die Hundertschaft tagt','Draußen wollte jemand wissen, warum man hier eigentlich räumt. Jetzt sitzen alle hundert im Stuhlkreis, die Helme in der Mitte. In der dritten Reihe gibt es noch eine kurze Verständnisfrage.','be','#b6e35a',1,'Haus gerettet, Ende offen'],
+frueh:['Pünktlich fertig','Halb neun, alles beschlossen, alles abgewaschen. Niemand weiß, was man jetzt macht. Um sechs kommt Behrens, sieht den sauberen Herd, entschuldigt sich und geht wieder. Ihr habt gewonnen. Es fühlt sich falsch an.','th','#8ccdf2',1,'Haus gerettet, Feierabend'],
 diff:['Différance','Ihr habt so viel vertagt, dass auch das Ende vertagt wurde. Dieser Bildschirm ist vorläufig. Die Bedeutung des Abends wird nachgereicht.','jo','#8ccdf2',0,'Haus vertagt'],
 k0:['Die Spaltung','Es gibt jetzt zwei Plena: das Plenum und das Plenum (Original). Beide tagen in derselben Küche, Rücken an Rücken. Thorsten ist in beiden.','th','#ffe04a',0,'Haus halbiert'],
 k1:['Totaler Konsens','Alle sind sich in allem einig. Niemand weiß mehr, worin. Ihr tragt denselben Pullover und lächelt. Die Sektenberatung ist unterwegs.','ma','#ff8fb6',0,'Haus jetzt Tempel'],
@@ -810,7 +915,7 @@ s1:['Ausgeschlafen','Alle liegen im Bett und fühlen sich fantastisch. Die Revol
 w0:['Plenum e. V.','Ihr habt jetzt eine Satzung, einen Kassenwart und eine Parkplatzordnung. Beim Sommerfest gibt es Nudelsalat. Der Staat gratuliert mit einem Vordruck.','in','#b6e35a',0,'Haus eingetragen'],
 w1:['Die Weltrevolution','Sie ist da! Heute Nacht, überall gleichzeitig. Jetzt schauen acht Milliarden Menschen auf dich und wollen wissen, wer den Müll rausbringt. Die Katze schaut auch.','ka','#ffe04a',0,'Haus egal, Welt gerettet'],
 m1:['Der Vorsitz','Niemand hat dich gewählt. Trotzdem stehen alle auf, wenn du reinkommst, und in der Küche hängt dein Foto. Die Räumung ist abgesagt. Behrens sagt, der Staat sei ja schon da.','st','#ff8fb6',0,'Haus verstaatlicht'],
-liste:['Bereinigt','Dein Name stand erst unten, dann in der Mitte, dann oben. Jetzt steht er nirgends mehr. Dieter macht in deinem Sinne weiter. Du hättest es so gewollt, sagt er, falls es dich gegeben hätte.','foto','#c9b3ff',0,'Haus ohne dich'],
+liste:['Bereinigt','{dein} stand erst unten, dann in der Mitte, dann oben. Jetzt steht er nirgends mehr. Dieter macht in deinem Sinne weiter. Du hättest es so gewollt, sagt er, falls es dich gegeben hätte.','foto','#c9b3ff',0,'Haus ohne dich'],
 rein:['Die reine Lehre','Endlich sind sich alle einig, denn alle bist jetzt du. Die Räumung dauert vier Minuten. Behrens fragt, wo die anderen sind. Du sagst: „Welche anderen?“','foto','#ffa04d',0,'Haus besenrein']
 };
 const N={k:'Konsens',e:'Kekse',s:'Schlaf',w:'Revolution',m:'Macht'};
@@ -828,6 +933,8 @@ const merk=()=>{try{localStorage.setItem(KEY,JSON.stringify({...M,lauf:S&&!S.aus
 const gewaehlt=()=>M.stufe||(M.runden?'plenum':'lese');
 const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const RUECK={nachbarn:'r_sieg',tagt:'r_sieg'};
+/* 31. Dezember und 1. Januar */
+const feiertag=()=>{const d=new Date(),t=d.getMonth()*100+d.getDate();return t===1131?'silv':t===1?'neuj':''};
 function neu(st=gewaehlt()){
   const erst=!M.runden,h=M.haus||{},q=[{id:erst||Math.random()<.4?'a1':'a1b',at:0},{id:'macht',at:11}];
   if(erst||Math.random()<.35)q.push({id:'a2',at:1});
@@ -842,10 +949,14 @@ function neu(st=gewaehlt()){
     q[0].id='l_0';const a=q.findIndex(x=>x.id==='a2');if(a>0)q.splice(a,1);
     q.unshift(...misch(LISTE).slice(0,5).map((w,i)=>({id:'l_'+w,at:3+i*4})),{id:'l_d',at:22});
   }
-  S={v:2,st,n:0,k:50,e:50,s:55,w:50,m:20,deck:selten(POOL).reverse(),q,fl:{},haus:{},lam:!!h.laminiert,log:[],frisch:0,zuege:0,dieb:0,vt:{},vz:0,blind:0,gleit:0,raus:[],rang:li?5:null,boss:0,cur:null,aus:null,folge:{},zwi:null,zwiBei:0};
+  const f=feiertag();if(f)q.unshift({id:f,at:f==='silv'?13:3}); /* 13 ist Viertel vor zwölf */
+  S={v:2,st,n:0,k:50,e:50,s:55,w:50,m:20,deck:selten(POOL).reverse(),q,fl:{},haus:{},lam:!!h.laminiert,log:[],frisch:0,zuege:0,dieb:0,vt:{},vz:0,blind:0,gleit:0,raus:[],rang:li?5:null,boss:0,cur:null,aus:null,folge:{},zwi:null,zwiBei:0,rede:{}};
+  /* Eine von hundert Nächten geht einfach glatt. Wer sonst alles gefunden hat, muss nicht hundert Nächte warten. */
+  const offen=Object.keys(E).filter(i=>!M.enden.includes(i));
+  if(!erst&&!li&&!STUFEN[st].blind&&(offen.join()==='frueh'||Math.random()<.01)){S.fl.glatt=1;S.q=['g1','g2','g3','g4'].map((id,at)=>({id,at}))}
   zieh();
 }
-const finale=()=>['b1',S.lam?'b2l':'b2',S.fl.micha?'b3m':'b3','b4','b6','b5','f1'];
+const finale=()=>['b1',S.lam?'b2l':'b2',S.fl.micha?'b3m':S.fl.robo&&!S.raus.includes('ro')?'b3r':'b3','b4','b6','b5','f1'];
 /* Wirkung einer Wahl ohne das, was von selbst passiert. Wer sich durchsetzt, sammelt Macht; wer Konsens sucht, gibt welche ab. */
 function wirkt(id,d){
   if(d===2)return{s:-6-3*S.vz,m:-2};
@@ -921,6 +1032,7 @@ function klaue(t){
 /* Ist die Nacht vorbei, und wenn ja, wie? Die Reihenfolge ist die Rangfolge. */
 function bilanz(id,dir){
   if(S.rang===0){S.raus.push('du');return 'liste'}
+  if(id==='g4')return 'frueh';
   if(S.vz>=VMAX||dir===2&&S.s<=0)return 'diff';
   if(S.m>=100)return 'm1';
   for(const a of 'wsek'){if(S[a]>=100)return a+1;if(S[a]<=0)return a+0}
@@ -935,11 +1047,45 @@ function rette(){
   for(const a of 'kesw')S[a]=S[a]<=0?22:S[a]>=100?78:clamp(S[a],15,85);
   return true;
 }
+/* Wer redet wie lange? Gezählt in Buchstaben. Thorsten hat zu jeder Karte eine kurze Rückfrage, die ist länger als die Karte. */
+const spricht=(wer,n)=>{S.rede[wer]=(S.rede[wer]||0)+n};
+function redezeit(){
+  const alle=Object.values(S.rede).reduce((a,b)=>a+b,0)||1,l=Object.keys(S.rede).filter(i=>i!=='du'&&i!=='hu').sort((a,b)=>S.rede[b]-S.rede[a]).slice(0,S.rede.hu?3:4);
+  /* Den Hund lassen wir nicht unter den Tisch fallen, auch wenn er da liegt */
+  if(S.rede.hu)l.push('hu');
+  const z=[...l,'du'].map(i=>({wer:i,name:i==='du'?'Du':F[i].n,anteil:Math.max(S.rede[i]?1:0,Math.floor(100*(S.rede[i]||0)/alle))}));
+  return[...z,{wer:'',name:'Gemurmel',anteil:Math.max(0,100-z.reduce((a,b)=>a+b.anteil,0))}];
+}
+const REDE={th:'Bei Thorsten sind die Rückfragen mitgerechnet.',ma:'Maja hat vor allem geseufzt. Das zählt.',ul:'Ulla lässt die Rauchpausen mitzählen.',jo:'Jonas lehnt Prozente ab. Sie setzen ein Ganzes voraus.',mi:'Micha hat alles mitgeschrieben. Für sich.',wi:'Frau Wischnewski hat weniger geredet und mehr Kuchen verteilt.',
+ka:'Foucault hat kein Wort gesagt. Zugehört haben trotzdem alle.',hu:'Der Hund hatte recht.',be:'Behrens hatte ein Megafon. Das zählt doppelt.',in:'Dr. von Hoheneck würde die Redezeit gern vermieten.',sc:'Der Schimmel spricht im Plural. Abgerechnet wird pro Spore.',pu:'Der Putzplan stand auf keiner Redeliste.',
+ge:'Das Gespenst war gar nicht angemeldet.',ku:'Der Kühlschrank hat gebrummt. Das galt als Zustimmung.',st:'Der Stuhl hat wenig gesagt. Alle wussten, was er meint.',di:'Dieter hält das Ergebnis für eine vorläufige Mehrheit.',le:'Lea hat die Statistik schon als Kachel.',sp:'Der Spiegel hat nur wiederholt, was du gesagt hast.',
+kt:'Der Kapitalismus hat für seine Redezeit bezahlt.',fo:'Auf dem Gruppenfoto redet niemand mehr.',us:'Usagi hat vor allem gefragt, ob er darf.',do:'Dörte findet die Balken in dieser Grafik auffällig lang.',an:'Anna hat Arthurs Anteil nachgemessen. Zweimal.',ar:'Arthur hat Annas Anteil nachgemessen. Zweimal.',ro:'Kropotkin hat nur gebrummt.'};
+/* Der Name kommt von Hand und landet im HTML: Es bleiben nur Buchstaben, Ziffern und ein paar harmlose Zeichen übrig */
+const nurName=x=>typeof x==='string'?[...x.normalize('NFC').replace(/[^\p{L}\p{N} .’-]/gu,'').replace(/ +/g,' ').trim()].slice(0,14).join('').trim():'';
+const namentlich=t=>t.replace('{du}',()=>'Du stehst auch drauf, '+(M.name||'als „verweigert die Aussage“')).replace('{dein}',()=>M.name?'Dein Name, '+'█'.repeat(M.name.length)+',':'Dein Name');
+/* ---------- Bekennerschreiben ---------- */
+const TAT={niemand:'ein Haus gerettet, und zwar ohne Leitung',balkon:'ein Haus gerettet und eine Liste zerrissen',nachbarn:'ein Haus gerettet, im Bademantel',schimmel:'ein Haus gerettet, leicht feucht',tagt:'eine Hundertschaft in einen Stuhlkreis verwickelt',frueh:'ein Plenum um halb neun beendet',
+diff:'etwas getan, das noch nachgereicht wird',k0:'uns gespalten. Vom Plenum (Original) gibt es ein eigenes Schreiben, es ist wortgleich',k1:'uns in allem geeinigt',e0:'den letzten Keks gegessen',e1:'eine Keksfabrik gegründet',s0:'eine Räumung verschlafen',s1:'die Revolution verschlafen',w0:'einen eingetragenen Verein gegründet',w1:'die Weltrevolution ausgelöst',
+m1:'einen Staat gegründet. „Wir“ heißt in diesem Schreiben: ich',liste:'jemanden von einer Liste gestrichen. Wen, wissen wir nicht mehr',rein:'vollständige Einigkeit hergestellt. Es war ja nur noch eine Stimme da'};
+function bekenntnis(){
+  const n=['zwei','drei','vier','fünf','sechs','sieben','acht'][S.vz-2],
+  /* Was in der Nacht sonst noch war: höchstens drei Sätze, jede Nacht andere, beim zweiten Öffnen dieselben */
+  auch=[S.fl.robo&&'Den Tatort hat Kropotkin gesaugt. Spuren gibt es keine.',S.rede.us&&'Die Musik war von Einvernehmlich Laut. Wir haben vorher gefragt.',S.rede.an&&S.rede.ar&&'Zwei von uns geben an, sich nicht zu kennen. Sie halten dabei Händchen.',S.dieb>1&&'Zu den fehlenden Keksen bekennt sich niemand. Ulla bittet, das festzuhalten.',
+    S.raus.length&&'Die geschwärzten Namen waren nie dabei.',S.fl.suppe&&'Unterstützt wurden wir von einer Suppe.',S.rede.do&&'Dörte findet das Wort „Bekenner“ übergriffig.',S.vz>1&&`Wir hatten ${n} Forderungen. Sie sind vertagt.`,S.rede.ge&&'Ein Gespenst war auch dabei. Es geht noch um.',
+    S.rede.in&&'Dr. von Hoheneck hat für dieses Schreiben bereits ein Angebot gemacht.',S.rede.sc&&'Der Schimmel solidarisiert sich, flächendeckend.',S.rede.ka&&'Die Katze hat ein Alibi. Sie saß auf dem Drucker.',
+    'Das Motiv klärt derzeit eine AG.','Die Rechtschreibung haben wir absichtlich nicht geprüft. Sie ist auch nur eine Ordnung.','Dieses Schreiben ist vorläufig.'].filter(Boolean),
+  sonst=auch.map((t,i)=>[(i+3)*(S.zuege+5)*31%97,i,t]).sort((a,b)=>a[0]-b[0]).slice(0,3).sort((a,b)=>a[1]-b[1]).map(x=>x[2]);
+  return zens([`In der vergangenen Nacht haben wir ${TAT[S.aus]}.`,
+    S.aus==='frueh'?'Wir übernehmen dafür die volle Verantwortung, einschließlich Thorsten. Der hatte keine Frage.':'Wir übernehmen dafür die volle Verantwortung, abzüglich Thorsten. Der hat noch eine Frage.',
+    sonst.join(' '),'Für ein Leben ohne Putzplan!',
+    'Das Plenum, bei einer Enthaltung'+(S.fl.schreibt?'\nAufgesetzt von Micha, ganz normaler Aktivist, Dienstnummer 0815':'')].filter(Boolean).join('\n\n'));
+}
 /* dir: 0 links, 1 rechts, 2 vertagen */
 function tu(dir){
   const id=S.cur,t=zeit(S.n),f=wirkt(id,dir),runden=dir<2&&K[id][2+dir][3]?.zurueck||0;
   S.frisch=0;S.zuege++;S.folge={...f}; /* nur für die Anzeige: was dieser Zug bewegt hat, ohne das, was von allein passiert */
   for(const a in f)S[a]+=f[a];
+  spricht(K[id][0],K[id][1].length);spricht('du',(dir<2?K[id][2+dir][0]:'Vertagen').length);if(!S.fl.glatt&&!S.raus.includes('th'))spricht('th',150);
   if(dir===2)vertage(id,t);else entscheide(id,dir,t);
   if(id!=='rettung')klaue(t);
   for(const a of 'keswm')S[a]=clamp(zehntel(S[a]),0,100);
@@ -963,7 +1109,7 @@ const zahl=(x,a,b,sonst=a)=>Number.isFinite(x)?clamp(x,a,b):sonst;
 const ganz=(...x)=>Math.round(zahl(...x));
 const feld=x=>Array.isArray(x)?x:[];
 const auswahl=(o,erlaubt,wert)=>Object.fromEntries(Object.keys(o&&typeof o==='object'?o:{}).filter(erlaubt).map(i=>[i,wert(o[i])]));
-const MERKER=['schreibt','micha','nachbarn','schimmel','nett','suppe','riss','spaet'],HAUS=['strom','laminiert'];
+const MERKER=['robo','glatt','schreibt','micha','nachbarn','schimmel','nett','suppe','riss','spaet'],HAUS=['strom','laminiert'];
 const hausOrdnung=o=>auswahl(o,i=>HAUS.includes(i),()=>1);
 /* Laufende Nacht: gibt einen gültigen Stand zurück oder null */
 function heil(l){
@@ -986,12 +1132,12 @@ function heil(l){
     raus:[...new Set(feld(l.raus))].filter(i=>gibt(NAMEN,i)),rang:Number.isInteger(l.rang)&&STUFEN[l.st].liste?clamp(l.rang,1,5):null,
     boss:n<NACHT?0:n-NACHT+(cur==='rettung'?0:1), /* folgt aus der Uhrzeit */
     blind:ganz(l.blind,0,3),gleit:ganz(l.gleit,0,4),frisch:ganz(l.frisch,0,9,1),zuege:ganz(l.zuege,0,999,log.length),dieb:ganz(l.dieb,0,KLAUZEIT.length,KLAUZEIT.filter(x=>n>=x).length),
-    zwi:gibt(FRAGEN,l.zwi)?l.zwi:null,zwiBei:ganz(l.zwiBei,0,999),still:ganz(l.still,0,9),stillBei:ganz(l.stillBei,-1,999,-1)};
+    zwi:gibt(FRAGEN,l.zwi)?l.zwi:null,zwiBei:ganz(l.zwiBei,0,999),rede:auswahl(l.rede,i=>i==='du'||gibt(F,i),x=>ganz(x,0,99999)),still:ganz(l.still,0,9),stillBei:ganz(l.stillBei,-1,999,-1)};
 }
 /* Alles, was die Nacht überdauert */
 function gedaechtnis(r,laeuftWas){
   const enden=[...new Set(feld(r.enden))].filter(i=>gibt(E,i)),alt=r.runden==null; /* alt: erste Fassung, da gab es noch keinen Zähler */
-  return{enden,leise:r.leise===true,stufe:gibt(STUFEN,r.stufe)?r.stufe:laeuftWas?.st,runden:alt?enden.length:ganz(r.runden,0,1e6),letzt:alt?enden.at(-1):gibt(E,r.letzt)?r.letzt:undefined,
+  return{enden,name:nurName(r.name)||undefined,leise:r.leise===true,stufe:gibt(STUFEN,r.stufe)?r.stufe:laeuftWas?.st,runden:alt?enden.length:ganz(r.runden,0,1e6),letzt:alt?enden.at(-1):gibt(E,r.letzt)?r.letzt:undefined,
     haus:hausOrdnung(r.haus),gesehen:alt&&(enden.length||laeuftWas)?Object.fromEntries(ALT.map(i=>[i,1])):auswahl(r.gesehen,i=>gibt(K,i),x=>ganz(x,0,1e6)),
     schimmel:r.schimmel==null?+enden.includes('schimmel'):ganz(r.schimmel,0,99),erkl:auswahl(r.erkl,i=>i==='aus'||gibt(FRAGEN,i),()=>1)};
 }
@@ -1000,6 +1146,18 @@ if(typeof window!=='undefined')window.__plenum={neu,tu,get S(){return S},wirkt,a
 
 /* ---------- Ton ---------- */
 let ac;
+/* Der Song läuft als Schleife, solange das Plenum tagt, auch am Schluss und über mehrere Nächte. Auf dem Startbild macht er Pause und geht danach an derselben Stelle weiter. */
+const LIED='das-plenum.mp3';
+let lied,tagt=false;
+function musik(){
+  if(!tagt||M.leise||document.hidden){lied?.pause();return}
+  if(!lied){
+    lied=new Audio(LIED);lied.loop=true;
+    /* Manche Server liefern Musik nicht häppchenweise aus: dann einmal am Stück holen. Klappt auch das nicht, bleibt es still. */
+    lied.onerror=()=>{lied.onerror=null;fetch(LIED).then(a=>a.ok?a.blob():Promise.reject()).then(b=>{lied.src=URL.createObjectURL(b);musik()}).catch(()=>{})};
+  }
+  if(lied.paused)lied.play().catch(()=>{}); /* Browser erlauben Musik erst nach einem Tippen, siehe unten */
+}
 function ton(f,d=.09,art='triangle',v=.09,ziel){
   if(M.leise)return;
   try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();
@@ -1041,7 +1199,7 @@ const inWoerter=()=>Object.keys(N).filter(a=>S.folge[a]).map(a=>N[a]+(S.folge[a]
 /* Welche Frage passt gerade? Höchstens jede zweite Karte eine, außer sie duldet keinen Aufschub. */
 function frage(d){
   const h=M.erkl;
-  if(h.aus||S.aus||stumm()||S.gleit||S.n>=NACHT||S.cur==='rettung'||S.raus.includes('th'))return null;
+  if(h.aus||S.aus||S.fl.glatt||stumm()||S.gleit||S.n>=NACHT||S.cur==='rettung'||S.raus.includes('th'))return null;
   if(d===2&&!h.vertagt&&S.n+3<NACHT)return 'vertagt';
   if(!h.liste&&S.rang&&K[S.cur][2][3]?.raus&&K[S.cur][3][3]?.rang)return 'liste';
   if(!h.zug&&inWoerter())return 'zug';
@@ -1074,7 +1232,7 @@ function folgen(){
   for(const a in N){const x=S.folge[a];if(!x)continue;
     const c=e('ch','');c.innerHTML=`<span aria-hidden="true"><span class="na">${N[a]}</span><svg class="sy" viewBox="0 0 40 40">${ICON[a]}</svg>${pfeilQuer(x>0,stark(a,x))}</span>`;
     c.append(e('sr',N[a]+(x>0?' steigt':' sinkt')+(stark(a,x)?' stark':'')+', '));p.append(c)}
-  if(S.folge.platz!=null)p.append(e('ch','Du: Listenplatz '+S.folge.platz));
+  if(S.folge.platz!=null)p.append(e('ch',(M.name||'Du')+': Listenplatz '+S.folge.platz));
   if(S.folge.merkt)p.append(e('ch merkt',zens(S.folge.merkt)));
 }
 const stand=a=>{const v=S[a];return a==='m'?v<=20?'angenehm klein':v<50?'spürbar':v<100-WARN?'ungemütlich groß':'fast voll':v<=WARN?'fast leer':v<40?'eher leer':v<=60?'schön in der Mitte':v<100-WARN?'eher voll':'fast voll'};
@@ -1088,13 +1246,14 @@ $('werte').onclick=e=>{
 $('info').onclick=infoZu;
 addEventListener('keydown',e=>{if(e.key==='Escape')infoZu()});
 function zeig(v,fokus=true){
-  view=v;infoZu();for(const i of ['start','spiel','ende','samml','regeln'])$(i).classList.toggle('on',i===v);
+  view=v;if(v==='start')tagt=false;else if(v==='spiel'||v==='ende')tagt=true;
+  infoZu();bandZu();musik();for(const i of ['start','spiel','ende','samml','regeln'])$(i).classList.toggle('on',i===v);
   if(v==='start')stufig();
   if(fokus)$(v).focus({preventScroll:true});
 }
 const karte=$('karte');
 function mal(frisch=true,gezogen=false){
-  const c=karteJetzt(),f=F[c[0]],zwi=S.zwi,liste=!!c[4]&&c[0]==='di',rettung=!zwi&&S.cur==='rettung',v=!zwi&&S.vt[S.cur],fest=S.n>=NACHT||rettung||!!zwi;
+  const c=karteJetzt(),f=F[c[0]],zwi=S.zwi,liste=!!c[4]&&c[0]==='di',rettung=!zwi&&S.cur==='rettung',v=!zwi&&S.vt[S.cur],glatt=!!S.fl.glatt,fest=S.n>=NACHT||rettung||!!zwi||glatt;
   /* Dekonstruierte Antworten gibt es nie dort, wo sich etwas nicht zurücknehmen lässt */
   const verdeckt=S.blind>0&&!fest&&!liste;
   infoZu();
@@ -1118,11 +1277,11 @@ function mal(frisch=true,gezogen=false){
   const jetzt=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
   const titel=liste?'Dieters Liste':zens(f.n),unter=liste?'Nächster Name: '+F[c[4]].n:S.raus.includes(c[0])?'hat hier nie gewohnt':f.s;
   karte.style.cssText='--paper:'+f.c;
-  karte.innerHTML=`<div class="bild">${bild(c[4]||c[0],S.raus)}${S.rang?`<span class="zettel platz">Du: Listenplatz ${S.rang}</span>`:''}${v?`<span class="zettel">${v>1?v+'-mal vertagt':'vertagt'}</span>`:''}${zwi?'<span class="zettel frage">Verständnisfrage</span>':''}</div><div class="text"><h2>${titel}</h2><p>${unter}</p><p class="rede${zwi?' lang':''}">${zwi?ausfuellen(c[1]):zens(c[1]).replace('{uhr}',jetzt)}</p></div><div id="stempel" aria-hidden="true"><b></b></div>`;
+  karte.innerHTML=`<div class="bild">${bild(c[4]||c[0],S.raus)}${S.rang?`<span class="zettel platz">${M.name||'Du'}: Listenplatz ${S.rang}</span>`:''}${v?`<span class="zettel">${v>1?v+'-mal vertagt':'vertagt'}</span>`:''}${zwi?'<span class="zettel frage">Verständnisfrage</span>':''}</div><div class="text"><h2>${titel}</h2><p>${unter}</p><p class="rede${zwi?' lang':''}">${zwi?ausfuellen(c[1]):namentlich(zens(c[1])).replace('{uhr}',jetzt)}</p></div><div id="stempel" aria-hidden="true"><b></b></div>`;
   $('b-links').textContent=verdeckt?'Signifikant':zens(c[2][0]);$('d-links').textContent=inWorten(0);
   $('b-rechts').textContent=verdeckt?'Signifikat':zens(c[3][0]);$('d-rechts').textContent=inWorten(1);
   $('b-oben').disabled=fest;
-  $('b-oben').innerHTML=rettung?'Suppe wird<br>nicht vertagt':zwi?'Thorsten<br>wartet gern':fest?'Hier hilft<br>kein Vertagen':`Vertagen<small>kostet ${S.vz>4?'sehr viel ':S.vz>1?'viel ':''}Schlaf</small>`;
+  $('b-oben').innerHTML=rettung?'Suppe wird<br>nicht vertagt':zwi?'Thorsten<br>wartet gern':glatt?'Heute wird<br>nichts vertagt':fest?'Hier hilft<br>kein Vertagen':`Vertagen<small>kostet ${S.vz>4?'sehr viel ':S.vz>1?'viel ':''}Schlaf</small>`;
   /* Maus oder Tastatur stehen noch auf einer Antwort: Punkte gleich für die neue Karte zeigen */
   const d=KNOEPFE.findIndex(i=>!$(i).disabled&&(zeiger==='mouse'&&$(i).matches(':hover')||$(i).matches(':focus-visible')));
   vorschau(d<0?null:d,true);
@@ -1158,7 +1317,7 @@ function wahl(d){
   zu=()=>{
     clearTimeout(uhr);zu=null;
     if(S.zwi){ /* Thorstens Frage ist beantwortet, die Nacht geht weiter, wo sie war */
-      const genug=FRAGEN[S.zwi][2+d]?.[2];S.zwi=null;if(genug)M.erkl.aus=1;
+      const genug=FRAGEN[S.zwi][2+d]?.[2];spricht('th',FRAGEN[S.zwi][1].length);S.zwi=null;if(genug)M.erkl.aus=1;
       merk();mal();klang();
       if(genug)$('prot').textContent='Thorsten nickt und fragt nichts mehr. In den Spielregeln kannst du ihn wieder einschalten.';
       return;
@@ -1227,7 +1386,7 @@ addEventListener('keydown',e=>{
   if(!$('info').hidden)infoZu();else if(!e.repeat)wahl(d);
 });
 
-const WARUM={niemand:'Um sechs hattest du kaum noch Macht.',balkon:'Ihr habt Dieters Liste gemeinsam zerrissen.',nachbarn:'Frau Wischnewski durfte nachts telefonieren.',schimmel:'Der Schimmel hat Stimmrecht bekommen.',tagt:'Alle Werte haben bis sechs Uhr gehalten.',liste:'Du bist auf der Liste ganz nach oben gerückt.',rein:'Mindestens vier Leute sind gestrichen.'};
+const WARUM={niemand:'Um sechs hattest du kaum noch Macht.',balkon:'Ihr habt Dieters Liste gemeinsam zerrissen.',nachbarn:'Frau Wischnewski durfte nachts telefonieren.',schimmel:'Der Schimmel hat Stimmrecht bekommen.',tagt:'Alle Werte haben bis sechs Uhr gehalten.',frueh:'Alle hatten die Unterlagen vorher gelesen.',liste:'Du bist auf der Liste ganz nach oben gerückt.',rein:'Mindestens vier Leute sind gestrichen.'};
 function warum(){
   if(S.aus==='diff')return S.vz>=VMAX?`Du hast ${VMAX}-mal vertagt.`:'Beim Vertagen ist der Schlaf ausgegangen.';
   const [a,voll]=S.aus;
@@ -1240,27 +1399,35 @@ function ende(){
   M.runden=(M.runden||0)+1;M.letzt=S.aus;M.haus=S.haus;merk();
   $('ende').style.setProperty('--paper',x[3]);
   document.querySelector('#ende .kunst').innerHTML=bild(x[2],S.aus==='liste'?[...S.raus,...FOTO.liste]:S.aus==='rein'?[...S.raus,'di']:S.raus);
-  $('e-t').textContent=x[0];$('e-x').textContent=zens(x[1]);$('e-g').textContent='Woran es lag: '+zens(warum());
+  $('e-t').textContent=x[0];$('e-x').textContent=namentlich(zens(x[1]));$('e-g').textContent='Woran es lag: '+zens(warum());
   $('e-z').textContent=(x[4]?'Räumung überstanden':'Schluss war um '+S.log.at(-1)[0]+' Uhr')+`, Härtegrad ${STUFEN[S.st].n}, nach ${S.zuege===1?'einer Karte':S.zuege+' Karten'}. `+(neuE?'Neues Ende, ':'Kennst du schon, ')+`${M.enden.length} von ${Object.keys(E).length} gefunden.`+(M.enden.length===Object.keys(E).length?' Das waren alle. Unter „Enden ansehen“ liegt deine Urkunde.':'');
   $('liste').replaceChildren(...S.log.map(([t,p,i])=>{const li=document.createElement('li'),a=document.createElement('time'),b=document.createElement('span');a.textContent=t;b.textContent=zeile([t,p,i]);li.append(a,b);return li}));
   $('b-kopie').textContent='Protokoll kopieren';
+  $('brief').hidden=true;$('b-brief').setAttribute('aria-expanded','false');
+  const rz=redezeit();
+  $('e-r').replaceChildren(...rz.map(({wer,name,anteil})=>{const d=document.createElement('div');d.className=wer==='du'?'du':'';
+    d.innerHTML='<dt></dt><dd class="bal" aria-hidden="true"><i></i></dd><dd class="pz"></dd>';d.children[0].textContent=wer==='du'?name:zens(name);d.querySelector('i').style.width=anteil+'%';d.children[2].textContent=anteil+' %';return d}));
+  const redner=rz.map(q=>q.wer).filter(i=>REDE[i]&&i!=='hu');$('e-rs').textContent=zens([REDE[redner[S.zuege%redner.length]],S.rede.hu&&REDE.hu].filter(Boolean).join(' '));
   zeig('ende');$('ende').scrollTop=0;
   if(x[4])[392,494,587,784].forEach((f,i)=>setTimeout(()=>ton(f,.25),i*120));else [294,247,196].forEach((f,i)=>setTimeout(()=>ton(f,.3),i*170));
 }
 function sammlung(von){
   zurueck=von;const ids=Object.keys(E),g=M.enden.length;
-  $('s-z').textContent=g?`${g} von ${ids.length} Enden gefunden. ${g===ids.length?'Mehr kommt nicht. Geh putzen.':'Der Rest wird nachgereicht.'}`:`Noch keins gefunden. ${ids.length} warten auf dich, ${ids.filter(i=>E[i][4]).length} davon sind sogar schön.`;
+  $('s-z').textContent=g?`${g} von ${ids.length} Enden gefunden. ${g===ids.length?'Mehr kommt nicht. Geh putzen.':g===ids.length-1&&!M.enden.includes('frueh')?'Eins fehlt noch. Dafür müsste einmal alles glattgehen. Versuch es im Lesekreis oder im Plenum.':'Der Rest wird nachgereicht.'}`:`Noch keins gefunden. ${ids.length} warten auf dich, ${ids.filter(i=>E[i][4]).length} davon sind sogar schön.`;
   $('enden').innerHTML=ids.map(i=>M.enden.includes(i)?`<li style="--c:${E[i][3]}">${bild(E[i][2],FOTO[i])}<b>${E[i][0]}</b><small>${E[i][5]}</small></li>`:'<li class="zu"><b>Noch vertagt</b></li>').join('');
   const u=$('urkunde');u.hidden=g<ids.length;
-  if(!u.hidden)u.innerHTML=`${svg('pu')}<h3>Urkunde</h3><p>Du hast alle ${ids.length} Enden erlebt und überlebt. Zum Dank wirst du dort verewigt, wo es wirklich zählt.</p><ul>${[['Klo','Micha, im Wechsel mit seinem Gewissen'],['Herd','Du','du'],['Dusche','Ulla, seit 1984 geplant'],['Müll','Acht Milliarden Menschen, abwechselnd'],['Kühlschrank','Jonas, nur seine Hafermilch'],['Treppenhaus','Dieter, freiwillig und ohne Liste'],['Bad','Der Schimmel, in Selbstverwaltung'],['Fragen dazu','Thorsten']].map(([a,b,c])=>`<li class="${c||''}"><b>${a}</b><span>${b}</span></li>`).join('')}</ul><p>Gezeichnet: der Putzplan</p>`;
+  if(!u.hidden)u.innerHTML=`${svg('pz')}<h3>Urkunde</h3><p>Du hast alle ${ids.length} Enden erlebt und überlebt. Zum Dank wirst du dort verewigt, wo es wirklich zählt.</p><ul>${[['Klo','Micha, im Wechsel mit seinem Gewissen'],['Herd','Du','du'],['Dusche','Ulla, seit 1984 geplant'],['Müll','Acht Milliarden Menschen, abwechselnd'],['Kühlschrank','Jonas, nur seine Hafermilch'],['Treppenhaus','Dieter, freiwillig und ohne Liste'],['Bad','Der Schimmel, in Selbstverwaltung'],['Boden','Kropotkin, freiwillig und ohne Vertrag'],['Fragen dazu','Thorsten']].map(([a,b,c])=>`<li class="${c||''}"><b>${a}</b><span>${b}</span></li>`).join('')}</ul><p>Gezeichnet: der Putzplan</p>`;
   zeig('samml');$('samml').scrollTop=0;
 }
 const start=()=>{M.stufe=gewaehlt();neu();merk();zeig('spiel');mal();ton(330,.12,'triangle',.08,440)};
 const laeuft=()=>S&&!S.aus&&S.st===gewaehlt();
 function stufig(){
   moos();$('blase').hidden=true;
+  const fest=feiertag();document.querySelector('.haus').classList.toggle('feier',!!fest);
+  $('s-satz').textContent=fest==='silv'?'Um Mitternacht kommt das neue Jahr, um sechs die Räumung. Zu beidem haben wir noch keine Position.':fest?'Das neue Jahr ist da. Die Räumung kommt um sechs. Sie hatte wohl keine Vorsätze.':'Um sechs kommt die Räumung. Bis dahin musst du nur noch das Plenum überleben.';
   const a=gewaehlt(),t=$('s-t');
   for(const b of $('stufe').children)b.setAttribute('aria-pressed',b.dataset.s===a);
+  $('s-name').hidden=!STUFEN[a].liste;$('start').classList.toggle('liste',!!STUFEN[a].liste);$('b-name').value=M.name||'';
   document.querySelectorAll('.haus [data-wer]').forEach(e=>e.classList.toggle('weg',!!S?.raus?.includes(e.dataset.wer)));
   if(laeuft()){t.textContent=`Deine Nacht steht bei ${zeit(S.n)} Uhr. `;delete vorn.dataset.sicher;vorn.textContent='Von vorn anfangen';t.append(vorn)}
   else t.textContent=STUFEN[a].t+(S&&!S.aus?` Deine angefangene Nacht (${STUFEN[S.st].n}) ist dann vorbei.`:'');
@@ -1270,17 +1437,30 @@ const vorn=document.createElement('button');vorn.id='b-vorn';
 vorn.onclick=()=>{if(vorn.dataset.sicher)start();else{vorn.dataset.sicher=1;vorn.textContent='Wirklich? Dann noch mal tippen.'}};
 $('stufe').innerHTML=Object.keys(STUFEN).map(i=>`<button type="button" data-s="${i}">${STUFEN[i].n}</button>`).join('');
 $('stufe').onclick=e=>{const b=e.target.closest('button');if(b){M.stufe=b.dataset.s;merk();stufig()}};
+$('b-name').oninput=e=>{M.name=nurName(e.target.value)||undefined;merk()};
+$('b-name').onblur=e=>{e.target.value=M.name||'';scrollTo(0,0)};
+$('b-name').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur()};
 $('b-los').onclick=()=>{if(laeuft()){zeig('spiel');mal()}else start()};
 $('b-haus').onclick=ausSpiel(()=>zeig('start'));$('b-stufe').onclick=()=>zeig('start');
 $('b-neu').onclick=start;
 $('b-samml').onclick=()=>sammlung('start');$('b-samml2').onclick=()=>sammlung('ende');
 $('b-zur').onclick=()=>zeig(zurueck);
 $('b-kopie').onclick=async()=>{
-  const x=E[S.aus],t=`Protokoll des Plenums\n\n${S.log.map(l=>l[0]+'  '+zeile(l)).join('\n')}\n\nErgebnis: ${x[0].replace('\u00ad','')}\n${zens(x[1])}`;
+  const x=E[S.aus],t=`Protokoll des Plenums\n\n${S.log.map(l=>l[0]+'  '+zeile(l)).join('\n')}\n\nErgebnis: ${x[0].replace('\u00ad','')}\n${namentlich(zens(x[1]))}`;
   try{await navigator.clipboard.writeText(t);$('b-kopie').textContent='Protokoll kopiert'}catch{$('b-kopie').textContent='Kopieren blockiert, unten markieren'}
 };
-const tonbild=()=>{$('b-ton').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#17131a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9Z" fill="#17131a"/>${M.leise?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.500q3 3.500 0 7M20 6q5 6 0 12"/>'}</svg>`;$('b-ton').setAttribute('aria-label',M.leise?'Ton einschalten':'Ton ausschalten')};
-$('b-ton').onclick=()=>{M.leise=!M.leise;tonbild();merk();ton(440)};
+/* Bekennerschreiben zeigen, kopieren, weitergeben */
+document.querySelector('.schnipsel').innerHTML=['BEKENNER','SCHREIBEN'].map((w,j)=>'<b>'+[...w].map((b,x)=>[b,x+j*8]).map(([b,i])=>`<span style="background:${['#ffe04a','#fff','#ff8fb6','#17131a','#8ccdf2','#b6e35a'][i*5%6]};color:${i*5%6===3?'#fff':I};font-family:${['var(--head)','Georgia,serif','Impact,sans-serif','Courier New,monospace'][i*7%4]};font-weight:${i%3?900:400};transform:rotate(${[-5,3,-2,6,-4,2,-6][i%7]}deg)">${i%4===2?b.toLowerCase():b}</span>`).join('')+'</b>').join('');
+const brief=()=>bekenntnis()+'\n\nSelbst schuldig werden: https://kolkrabeofdoom.github.io/Plenum/',brieftext=()=>'BEKENNERSCHREIBEN\n\n'+brief();
+$('b-brief').onclick=()=>{
+  const b=$('brief');b.hidden=!b.hidden;$('b-brief').setAttribute('aria-expanded',String(!b.hidden));if(b.hidden)return;
+  $('b-text').replaceChildren(...brief().split('\n\n').map(t=>{const p=document.createElement('p');p.textContent=t;return p}));
+  $('b-bkopie').textContent='Schreiben kopieren';$('b-teilen').hidden=!navigator.canShare?.({text:'x'});$('b-teilen').textContent='Weitergeben';b.scrollIntoView({block:'nearest'});
+};
+$('b-bkopie').onclick=async()=>{try{await navigator.clipboard.writeText(brieftext());$('b-bkopie').textContent='Schreiben kopiert'}catch{$('b-bkopie').textContent='Kopieren blockiert, oben markieren'}};
+$('b-teilen').onclick=()=>navigator.share({text:brieftext()}).catch(e=>{if(e.name!=='AbortError')$('b-teilen').textContent='Geht hier nicht, bitte kopieren'});
+const tonbild=()=>{for(const b of [$('b-ton'),$('b-ton2')]){b.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#17131a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l6 5V4L7 9Z" fill="#17131a"/>${M.leise?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.500q3 3.500 0 7M20 6q5 6 0 12"/>'}</svg>`;b.setAttribute('aria-label',M.leise?'Ton einschalten':'Ton ausschalten')}};
+$('b-ton').onclick=$('b-ton2').onclick=()=>{M.leise=!M.leise;tonbild();merk();musik();ton(440)};
 
 /* ---------- Spielregeln ---------- */
 const REGEL={
@@ -1302,32 +1482,37 @@ $('r-wisch').innerHTML=`<g font-family="Londrina Solid,Impact,sans-serif" font-s
 $('r-auf').innerHTML=pfeilQuer(true)+'ist gestiegen';$('r-ab').innerHTML=pfeilQuer(false)+'ist gesunken';
 $('b-frag').onclick=()=>{M.erkl={};merk();$('b-frag').textContent='Thorsten freut sich'};
 let vorRegeln='start';
-const regeln=()=>{$('b-frag').textContent='Thorsten soll noch mal alles fragen';vorRegeln=view;zeig('regeln');$('regeln').scrollTop=0};
+const regeln=()=>{$('b-frag').textContent='Thorsten soll noch mal alles fragen';vorRegeln=view;
+  $('regeln').classList.toggle('krit',(M.runden||0)>1);document.querySelectorAll('#regeln [data-ab]').forEach(e=>{e.hidden=(M.runden||0)<+e.dataset.ab});
+  zeig('regeln');$('regeln').scrollTop=0};
 const regelnZu=()=>{zeig(vorRegeln);if(vorRegeln==='spiel')mal(false)};
 $('b-regeln').onclick=regeln;$('b-hilfe').onclick=ausSpiel(regeln);
 document.querySelectorAll('.zu-regeln').forEach(b=>b.onclick=regelnZu);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='regeln')regelnZu()});
 
 /* ---------- Kulissen ---------- */
-const fen=(x,y,wer,c)=>`<g><rect x="${x}" y="${y}" width="92" height="86" fill="${c}"/><svg x="${x+2}" y="${y+6}" width="88" height="80" viewBox="0 0 200 170" preserveAspectRatio="xMidYMax slice" data-wer="${wer}"><g stroke="${I}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none">${F[wer].b}</g></svg><rect x="${x}" y="${y}" width="92" height="86" fill="none" stroke="${I}" stroke-width="5"/><path d="M${x-6} ${y+88}h104v9H${x-6}Z" fill="#ffd9d2" stroke="${I}" stroke-width="4"/></g>`;
+const fen=(x,y,wer,c)=>`<g class="fenster"><rect x="${x}" y="${y}" width="92" height="86" fill="${c}"/><svg x="${x+2}" y="${y+6}" width="88" height="80" viewBox="0 0 200 170" preserveAspectRatio="xMidYMax slice" data-wer="${wer}"><g stroke="${I}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none">${F[wer].b}</g></svg><rect x="${x}" y="${y}" width="92" height="86" fill="none" stroke="${I}" stroke-width="5"/><path d="M${x-6} ${y+88}h104v9H${x-6}Z" fill="#ffd9d2" stroke="${I}" stroke-width="4"/></g>`;
 document.querySelector('.haus').innerHTML=`
 <g fill="#fff"><circle cx="-60" cy="60" r="2"/><circle cx="30" cy="22" r="2.500"/><circle cx="350" cy="-30" r="2"/><circle cx="12" cy="-60" r="2"/><circle cx="470" cy="90" r="2.500"/><circle cx="-190" cy="20" r="2.500"/><circle cx="600" cy="30" r="2"/><circle cx="210" cy="-70" r="2.500"/></g>
 <circle cx="338" cy="34" r="30" fill="#ffe04a"/><circle cx="328" cy="28" r="6" fill="#e8c22e"/><circle cx="347" cy="44" r="4" fill="#e8c22e"/>
 <g fill="#0c4a53"><path d="M-900 560V300h90v-40h70v70h80v-60h110v90h70V250h60v70h90v-40h80v80h90v200Z"/><path d="M340 560V270h50v-40h70v60h90v-50h60v90h120v-70h80v90h110v-60h80v90h110v170Z"/></g>
 <g fill="#ffe04a" opacity=".8"><path d="M-300 330h12v16h-12ZM-170 300h12v16h-12ZM-470 380h12v16h-12ZM440 300h12v16h-12ZM600 380h12v16h-12ZM520 330h12v16h-12Z"/></g>
 <g stroke="${I}" stroke-width="5" stroke-linejoin="round">
-<path d="M262 74V30h34v66Z" fill="#a8324f"/><path d="M257 22h44v12h-44Z" fill="#ffd9d2"/>
+<path d="M262 84V54h34v42Z" fill="#a8324f"/><path d="M257 46h44v11h-44Z" fill="#ffd9d2"/>
 <path d="M28 126L74 62h252l46 64Z" fill="#33414f"/>
 <path d="M44 124h312v440H44Z" fill="#dd4f6c"/></g>
 <path d="M300 126h54v434h-54Z" fill="#b23555"/>
 <g stroke="#b23555" stroke-width="3"><path d="M56 150h22M66 244h20M52 352h24M170 146h22M200 242h20M58 470h26M160 480h22M250 470h20"/></g>
 <path d="M24 118h352v14H24Z" fill="#ffd9d2" stroke="${I}" stroke-width="5"/>
 <g stroke="${I}" stroke-width="4"><path d="M92 62V30M92 30l-22-4v18l22 2" fill="${I}"/></g>
+<g id="feuer" fill="none" stroke-width="4" stroke-linecap="round"><path d="M150 -18v-14M150 18v14M132 0h-14M168 0h14M137 -13l-9-9M163 -13l9-9M137 13l-9 9M163 13l9 9" stroke="#ff8fb6"/><path d="M30 60v-12M30 92v12M14 76H2M46 76h12M19 65l-8-8M41 65l8-8M19 87l-8 8M41 87l8 8" stroke="#ffe04a"/><path d="M392 96v-12M392 128v12M376 112h-12M408 112h12M381 101l-8-8M403 101l8-8M381 123l-8 8M403 123l8 8" stroke="#8ccdf2"/></g>
+<g id="rabe" role="button" tabindex="0" aria-label="Kolkrabe antippen" transform="translate(255 5)"><rect x="-10" y="-14" width="70" height="66" fill="#0000"/><g stroke="${I}" stroke-width="3.500" stroke-linejoin="round" stroke-linecap="round"><path d="M17 38v5M25 38v5" stroke="#ffa04d" stroke-width="3"/><path d="M34 15c4 12-2 24-15 25C9 41 2 37-8 41c4-9 8-13 14-18 4-6 9-10 14-11Z" fill="#3d3a5c"/><path d="M-2 36c9-1 18-5 22-14" stroke-width="2.500"/><g class="kopfr"><path d="M37 9l17 4-16 6Z" fill="#8a8799"/><circle cx="30" cy="12" r="10" fill="#3d3a5c"/><circle cx="33" cy="10" r="3" fill="#fff" stroke="none"/><circle cx="34" cy="10" r="1.500" fill="${I}" stroke="none"/></g></g></g>
 ${fen(66,142,'ka','#b6e35a')}${fen(242,142,'jo','#8ccdf2')}
 ${fen(66,346,'ul','#ffa04d')}${fen(242,346,'wi','#c9b3ff')}
 <g transform="rotate(-3 200 292)"><path d="M10 250c60 10 130-6 190 2s130-8 190 0c-6 28 4 56-2 86-60-8-120 8-188 0S70 346 12 336c6-28-6-56-2-86Z" fill="#fff" stroke="${I}" stroke-width="5"/><path d="M300 251c30 0 60-4 90-1-6 28 4 56-2 86-28-4-56-3-84 0 8-30-2-56-4-85Z" fill="${I}" opacity=".1"/><path d="M10 250L-4 236M390 250l14-14M12 336l-14 12M388 336l14 12" stroke="${I}" stroke-width="4"/>
 <text x="200" y="325" text-anchor="middle" font-family="Londrina Solid,Impact,sans-serif" font-weight="900" font-size="92" fill="${I}" textLength="316" lengthAdjust="spacingAndGlyphs">PLENUM</text></g>
 <g stroke="${I}" stroke-width="5" stroke-linejoin="round"><path d="M160 560v-90h80v90Z" fill="#0b444c"/><path d="M146 540l108-34 4 14-108 34ZM150 494l102 30-4 14-102-30Z" fill="#ffa04d"/></g>
+<g id="gitarre" role="button" tabindex="0" aria-label="Gitarre von Einvernehmlich Laut antippen"><rect x="244" y="440" width="48" height="110" fill="#0000"/><g><g transform="rotate(9 268 540)" stroke="${I}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><path d="M264 516V452h8v64Z" fill="#b4783c"/><path d="M261 440h14l-2 14h-10Z" fill="${I}"/><path d="M259 443h-3M259 449h-3M277 443h3M277 449h3" stroke-width="3"/><path d="M254 512c-3-9 7-10 10-3h8c3-7 13-6 10 3-1 5 4 6 6 13 3 14-10 18-20 18s-23-4-20-18c2-7 7-8 6-13Z" fill="#e5352b"/><path d="M260 524h16M260 531h16" stroke="#fff" stroke-width="3"/><path d="M268 456v66" stroke="#fff" stroke-width="1.500"/></g></g><g class="koffer" stroke="${I}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" transform="rotate(9 268 540)"><path d="M258 441h20l1 60c13 3 17 12 14 23-1 6 2 7 1 13-2 8-14 9-26 9s-24-1-26-9c-1-6 2-7 1-13-3-11 1-20 14-23Z" fill="#33414f"/><path d="M262 470h12M262 484h12" stroke="#8ccdf2" stroke-width="3"/><path d="M268 534c-9-6-11-9-9-13s7-2 9 2c2-4 7-6 9-2s0 7-9 13Z" fill="#ff8fb6" stroke-width="3"/></g></g>
 <path d="M-1000 546h2400v60h-2400Z" fill="#33414f"/><path d="M-1000 543h2400" stroke="${I}" stroke-width="5"/>
 <g id="moos" data-wer="sc" stroke="${I}" stroke-width="4" stroke-linejoin="round"></g>
 <g transform="translate(292 474)" stroke="${I}" stroke-width="5" stroke-linejoin="round"><path d="M0 74V34L22 8h118v66Z" fill="#fff"/><path d="M0 46h140v14H0Z" fill="#24457c"/><path d="M12 34L27 15h22v19ZM60 15h30v19H60Z" fill="#8ccdf2"/><path d="M50 8V-4h22V8Z" fill="#3b8fd6"/><circle cx="30" cy="76" r="13" fill="${I}"/><circle cx="112" cy="76" r="13" fill="${I}"/></g>
@@ -1340,14 +1525,60 @@ for(const t of ['pointermove','pointerdown'])addEventListener(t,e=>{zeiger=e.poi
 /* Bakunin streicheln */
 const WUFF=['(wedelt)','(wedelt freiwillig)','(betrachtet das als freie Vereinbarung)','(hat dich als Bezugsgruppe anerkannt)','(wedelt für die Weltrevolution)','(wedelt nur für dich)','(streitet das sofort ab)','(wedelt)','(denkt über Machtverhältnisse nach)','(lehnt Streicheln ab heute als paternalistisch ab)','(Warum hörst du auf?)','(Das war kein Befehl. Das war eine Bitte unter Gleichen.)'];
 let wuff=0,blaseWeg;
-function streicheln(){
-  const h=$('hund'),b=$('blase'),o=$('start').getBoundingClientRect(),r=h.getBoundingClientRect();
-  h.classList.remove('wedel');void h.getBBox();requestAnimationFrame(()=>h.classList.add('wedel'));
-  b.textContent=S?.raus?.includes('hu')?'(Hier ist kein Hund. Er wedelt trotzdem.)':wuff<WUFF.length?WUFF[wuff]:WUFF[wuff%4];wuff++;
-  b.hidden=false;b.style.left=clamp(r.left-o.left,12,o.width-262)+'px';b.style.top=r.top-o.top-b.offsetHeight-8+'px';
-  ton(520,.07,'square',.03,760);clearTimeout(blaseWeg);blaseWeg=setTimeout(()=>b.hidden=true,3200);
+/* Sprechblase neben etwas auf dem Startbild, oben drüber oder, wenn da kein Platz ist, darunter */
+function sagt(wer,text){
+  const b=$('blase'),o=$('start').getBoundingClientRect(),r=wer.getBoundingClientRect();
+  b.textContent=text;b.hidden=false;b.style.left=clamp(r.left-o.left,12,Math.max(12,o.width-b.offsetWidth-12))+'px';
+  const oben=r.top-o.top-b.offsetHeight-8;b.style.top=(oben<8?r.bottom-o.top+8:oben)+'px';
+  clearTimeout(blaseWeg);blaseWeg=setTimeout(()=>b.hidden=true,Math.max(3200,text.length*75));
 }
-$('hund').onclick=streicheln;$('hund').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();streicheln()}};
+const wackeln=(e,k)=>{e.classList.remove(k);void e.getBBox();requestAnimationFrame(()=>e.classList.add(k))};
+const antippbar=(id,f)=>{$(id).onclick=f;$(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
+antippbar('hund',()=>{
+  wackeln($('hund'),'wedel');ton(520,.07,'square',.03,760);
+  sagt($('hund'),S?.raus?.includes('hu')?'(Hier ist kein Hund. Er wedelt trotzdem.)':wuff<WUFF.length?WUFF[wuff]:WUFF[wuff%4]);wuff++;
+});
+/* Der Kolkrabe erklärt, warum die Bilder noch nicht fertig sind */
+const KRAH=['Krah. Die Bilder sind Platzhalter. Ich auch.','Westwind, Stärke sieben. Der Stift ist jetzt in Friesland.','Hab heute einen Strich gemacht. War der Horizont.','Urlaubsprojekt heißt: Das Projekt hat Urlaub.','Die Pommes hier heißen „Krieg“. Ich verhandle noch.','Die Skizze war fertig. Dann kam eine Möwe. Sie fand Dieter zu salzig.','Ich warte auf Inspiration. Sie steht bei Lelystad im Stau.','Ich zeichne morgen. Morgen ist allerdings eine bürgerliche Kategorie.','Die Bilder sind vertagt. Kommen wieder. Krah.'];
+let krah=0;
+antippbar('rabe',()=>{wackeln($('rabe'),'krah');ton(310,.13,'sawtooth',.05,190);setTimeout(()=>ton(290,.16,'sawtooth',.05,170),170);sagt($('rabe'),KRAH[krah++%KRAH.length])});
+/* Einvernehmlich Laut: drei Akkorde, aber nur, wenn es okay ist */
+let krachAus,bandUhr,auftritte=0;
+function krach(){
+  if(M.leise)return;
+  try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();
+    const t0=ac.currentTime+.06,A=.17,form=ac.createWaveShaper(),tief=ac.createBiquadFilter(),aus=krachAus=ac.createGain();
+    form.curve=Float32Array.from({length:257},(_,i)=>Math.tanh((i/128-1)*6));tief.type='lowpass';tief.frequency.value=2600;aus.gain.value=.1;form.connect(tief).connect(aus).connect(ac.destination);
+    /* Tonika, Subdominante, Dominante, Tonika: [Grundton, ab Achtel, Länge] */
+    for(const [f,ab,n] of [[82.4,0,8],[110,8,4],[123.5,12,4],[82.4,16,6]]){
+      const g=ac.createGain(),t=t0+ab*A,einmal=ab===16;g.gain.value=0;g.connect(form);
+      for(const h of [1,1.498,2.004]){const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=f*h;o.connect(g);o.start(t);o.stop(t+n*A)}
+      for(let i=0;i<(einmal?1:n);i++){const x=t+i*A;g.gain.setValueAtTime(.5,x);g.gain.exponentialRampToValueAtTime(einmal?.02:.15,x+(einmal?n*A:A*.9))}
+    }
+    const rausch=ac.createBuffer(1,ac.sampleRate*.12|0,ac.sampleRate),d=rausch.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*(1-i/d.length)**2;
+    for(let i=0;i<=16;i+=2){const x=t0+i*A,g=ac.createGain();g.connect(aus);
+      if(i%4){const q=ac.createBufferSource();q.buffer=rausch;g.gain.value=3;q.connect(g);q.start(x)}
+      else{const o=ac.createOscillator();o.frequency.setValueAtTime(150,x);o.frequency.exponentialRampToValueAtTime(45,x+.12);g.gain.setValueAtTime(5,x);g.gain.exponentialRampToValueAtTime(.01,x+.16);o.connect(g);o.start(x);o.stop(x+.17)}}
+  }catch{}
+}
+function band(text,ja,nein){
+  $('band-t').textContent=text;$('band').hidden=false;$('band').classList.toggle('live',!ja);$('blase').hidden=true;
+  [ja,nein].forEach((x,i)=>{const b=$('band-'+(i+1));b.hidden=!x;if(x){b.textContent=x[0];b.onclick=x[1]}});
+  if(ja&&zeiger!=='touch')$('band-1').focus({preventScroll:true});
+}
+function bandZu(){clearTimeout(bandUhr);$('band').hidden=true;document.querySelector('.haus').classList.remove('rockt');try{krachAus?.disconnect()}catch{}krachAus=null}
+function auftritt(){
+  auftritte++;band(M.leise?'Dein Ton ist aus. Wir spielen nur die Pausen.':'Eins. Zwei. Einvernehmlich!');
+  document.querySelector('.haus').classList.add('rockt');krach();
+  bandUhr=setTimeout(()=>{document.querySelector('.haus').classList.remove('rockt');
+    const danke=t=>band(t,['Gern',bandZu]);
+    band('Das war unser ganzes Set. Dörte merkt an: Ein Akkord heißt Dominante, einer Subdominante. „Muss ich das wirklich erklären?“ Wie war es für dich?',['Laut',()=>danke('Danke. Das nehmen wir mit in die Nachbereitung, Dienstag, 19 Uhr.')],['Einvernehmlich',()=>danke('Das hat noch nie jemand über unsere Musik gesagt. Usagi muss kurz raus.')]);
+  },3900);
+}
+const eingepackt=x=>document.querySelector('.haus').classList.toggle('zu',x);
+antippbar('gitarre',()=>document.querySelector('.haus.zu')?band('Wir haben eingepackt, wie du es wolltest. Hat sich für dich etwas geändert?',['Ja, spielt',()=>{eingepackt(false);auftritt()}],['Nein',bandZu])
+  :band(auftritte?'Wir fragen jedes Mal neu. Dürfen wir noch mal?':'Wir sind Einvernehmlich Laut. Dürfen wir kurz spielen?',['Ja, gern',auftritt],['Nein, danke',()=>{eingepackt(true);band('Danke, dass du deine Grenze kommunizierst. Wir packen ein und fühlen uns gut dabei.',['Schon okay',bandZu])}]));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('band').hidden)bandZu()});
 /* Der Schimmel wächst: ein Fleck je Nacht mit Stimmrecht */
 const FLECKEN=[[346,458,12],[337,441,9],[348,428,11],[130,532,12],[143,514,10],[122,507,9],[347,402,10],[56,454,9],[52,434,10],[268,534,11],[279,512,10],[263,500,9],[200,452,11],[177,446,8],[52,240,10],[200,166,12]];
 function moos(){
@@ -1376,6 +1607,8 @@ function abgleich(){
   if(t!==gespeichert)boot();
 }
 addEventListener('visibilitychange',abgleich);
+/* Musik: Pause, wenn die Seite im Hintergrund ist. Verweigert der Browser den Start, klappt es beim nächsten Tippen. */
+for(const x of ['visibilitychange','click','pointerup','keydown'])addEventListener(x,musik);
 addEventListener('storage',e=>{if(e.key===KEY||e.key===null)abgleich()});
 boot();
 }

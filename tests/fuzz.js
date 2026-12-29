@@ -1,13 +1,13 @@
 // Tausende Zufallspartien, nach jedem Zug werden Invarianten geprüft
 const lade=require('./kern.js');const pfad=process.argv[2]||require('path').join(__dirname,'../index.html'),N=+(process.argv[3]||6000);
-let std=20;class D extends Date{constructor(...a){a.length?super(...a):super(2026,11,28,std,7)}}
+let std=20,tag=[2026,11,28];class D extends Date{constructor(...a){a.length?super(...a):super(...tag,std,7)}}
 const k=lade(pfad,{Date:D});const {K,F,E,STUFEN,NACHT}=k;const fehler={};
-const NAME={th:/Thorsten/,jo:/Jonas|JONAS/,ma:/Maja/,ul:/Ulla/,le:/\bLea\b/,wi:/Wischnewski/,hu:/\bHund\b|Bakunin/,ka:/\bKatze\b|Foucault/,sc:/Schimmel/,di:/Dieter/,us:/Usagi/,do:/Dörte/,an:/\bAnna/,ar:/\bArthur/};
+const NAME={th:/Thorsten/,jo:/Jonas|JONAS/,ma:/Maja/,ul:/Ulla/,le:/\bLea\b/,wi:/Wischnewski/,hu:/\bHund\b|Bakunin/,ka:/\bKatze\b|Foucault/,sc:/Schimmel/,di:/Dieter/,us:/Usagi/,do:/Dörte/,an:/\bAnna/,ar:/\bArthur/,ro:/Kropotkin|\b(Saugr|R)oboter/};
 const f=(art,info)=>{(fehler[art]||={n:0,bsp:new Set()}).n++;if(fehler[art].bsp.size<6)fehler[art].bsp.add(info)};
 const enden={},gesehen={},laengen=[];
 for(let g=0;g<N;g++){
-  k.saat(g+1);std=g%5===0?3:20;const st=Object.keys(STUFEN)[g%4];
-  const alle=Object.keys(E);k.M.runden=g%7?3:0;k.M.letzt=g%7?alle[g%17]:null;k.M.haus={strom:g%3===0,laminiert:g%4===1};k.M.gesehen={};
+  k.saat(g+1);std=g%5===0?3:20;tag=g%9===0?[2026,11,31]:g%9===1?[2027,0,1]:[2026,11,28];const st=Object.keys(STUFEN)[g%4];
+  const alle=Object.keys(E);k.M.runden=g%7?3:0;k.M.letzt=g%7?alle[g%alle.length]:null;k.M.haus={strom:g%3===0,laminiert:g%4===1};k.M.gesehen={};
   k.neu(st);let zuege=0;
   while(true){
     const S=k.S;
@@ -26,7 +26,7 @@ for(let g=0;g<N;g++){
     // Speicher: Zustand muss reines JSON sein
     if(JSON.stringify(JSON.parse(JSON.stringify(S)))!==JSON.stringify(S))f('Kein reines JSON',S.cur);
     const vorher=JSON.parse(JSON.stringify(S));
-    const darfV=S.n<NACHT&&!['suppe','rettung'].includes(S.cur)||(S.cur==='suppe'&&c[0]==='ul'&&S.n<NACHT);
+    const darfV=!S.fl.glatt&&S.n<NACHT&&!['suppe','rettung'].includes(S.cur)||(S.cur==='suppe'&&c[0]==='ul'&&S.n<NACHT);
     const r=Math.random(),d=darfV&&r<.12?2:r<.56?0:1;
     k.tu(d);const T=k.S;
     if(d===2&&!T.aus){const l=T.log.map(x=>x[1]).filter(x=>/vertagt/.test(x)).at(-1);if(/Kommt wieder/.test(l)&&vorher.n+4>=NACHT)f('„Kommt wieder“ stimmt nicht mehr','bei n='+vorher.n)}
@@ -37,7 +37,7 @@ for(let g=0;g<N;g++){
     if(T.aus&&!k.skript.includes("S.log.at(-1)[0]+' Uhr'")&&T.log.at(-1)[0]!==k.zeit(T.n-1))f('Endzeit weicht vom Protokoll ab',`${T.log.at(-1)[0]} statt ${k.zeit(T.n-1)} (${vorher.cur})`);
   }
   const S=k.S;if(S.aus){if(!E[S.aus])f('Unbekanntes Ende',S.aus);enden[S.aus]=(enden[S.aus]||0)+1;laengen.push(S.zuege);
-    const t=k.zens(E[S.aus][1]);for(const w of S.raus)if(NAME[w]&&NAME[w].test(t))f('Endtext nicht geschwärzt',S.aus+': '+w)}
+    const t=k.namentlich(k.zens(E[S.aus][1]));if(/[{}]|undefined/.test(t+k.bekenntnis()))f('Platzhalter im Schluss',S.aus);const rz=k.redezeit();if(rz.some(x=>!(x.anteil>=0&&x.anteil<=100))||rz.some(x=>x.wer!=='du'&&x.wer&&!k.REDE[x.wer])||rz.reduce((a,x)=>a+x.anteil,0)<100||rz.reduce((a,x)=>a+x.anteil,0)>103)f('Redezeit',JSON.stringify(rz));for(const w of S.raus)if(NAME[w]&&NAME[w].test(k.bekenntnis()))f('Bekennerschreiben nicht geschwärzt',w);for(const w of S.raus)if(NAME[w]&&NAME[w].test(t))f('Endtext nicht geschwärzt',S.aus+': '+w)}
 }
 console.log(N+' Partien, Züge min/mittel/max',Math.min(...laengen),(laengen.reduce((a,b)=>a+b)/laengen.length).toFixed(1),Math.max(...laengen));
 console.log('Nie gezeigt:',Object.keys(K).filter(i=>!gesehen[i]).join(', ')||'keine');

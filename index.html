@@ -2,6 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
+<!-- Die Seite verbietet sich selbst jede Verbindung nach draußen: nichts nachladen, nichts verschicken -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%2317131a'/%3E%3Ccircle cx='19' cy='21' r='14' fill='%23ffe04a'/%3E%3Cg fill='%2317131a'%3E%3Ccircle cx='32' cy='10' r='7'/%3E%3Ccircle cx='14' cy='16' r='2.4'/%3E%3Ccircle cx='22' cy='15' r='2'/%3E%3Ccircle cx='18' cy='24' r='2.6'/%3E%3Ccircle cx='26' cy='24' r='2.2'/%3E%3Ccircle cx='13' cy='28' r='1.9'/%3E%3Ccircle cx='21' cy='31' r='1.8'/%3E%3C/g%3E%3C/svg%3E">
 <title>Plenum: das Spiel</title>
 <meta name="description" content="Satirisches Wischkarten-Spiel auf Deutsch über eine Nacht im Plenum eines besetzten Hauses. Man moderiert, wischt Karten nach links, rechts oder oben (vertagen) und hält Konsens, Kekse, Schlaf, Revolution und die eigene Macht im Griff, bis der Putzplan als Endgegner kommt. Vier Härtegrade, siebzehn Enden, und das Haus erinnert sich an die letzte Nacht. Mit Regelseite. Bunte Flugblatt-Optik mit gezeichneten Figuren. Genre: Entscheidungsspiel, Kartenspiel, Mobile Game, ähnlich wie Reigns.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -21,11 +24,6 @@ h1,h2,h3,p{margin:0}
 .go.alt{background:#fff;color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-
-<style>
 #start{flex-direction:column;background:linear-gradient(#0a3743,#1b7a7c 80%);overflow:hidden}
 #start svg.haus{flex:1;min-height:0;width:100%;overflow:visible;display:block;touch-action:none}
 #hund{cursor:pointer;outline:none}#hund:focus-visible{outline:9px solid #fff}
@@ -47,25 +45,6 @@ h1,h2,h3,p{margin:0}
 #b-vorn{font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:10px 6px;margin:-10px 0}
 @media(max-height:700px){#start .fuss{gap:8px;padding-block:10px 12px}#start .go{min-height:46px;font-size:22px;padding:8px 14px}#start .go.alt{min-height:44px;font-size:clamp(17px,5.2vw,19px);padding:8px 6px}}
 @media(orientation:landscape) and (max-height:480px){#start{flex-direction:row}#start svg.haus{flex:1 1 42%;height:100%}#start .fuss{flex:1 1 58%;align-content:center;padding-inline:16px}}
-</style>
-<main>
-<section id="start" class="view on" tabindex="-1" aria-label="Start">
-  <h1 class="sr">Plenum: das Spiel</h1>
-  <svg class="haus" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Ein besetztes Haus bei Nacht. In den Fenstern stehen die Leute vom Plenum, quer davor hängt ein Bettlaken mit der Aufschrift Plenum."></svg>
-  <div id="blase" role="status" hidden></div>
-  <div class="fuss">
-    <p>Um sechs kommt die Räumung. Bis dahin musst du nur noch das Plenum überleben.</p>
-    <div id="stufe" role="group" aria-label="Härtegrad"></div>
-    <p id="s-t" aria-live="polite"></p>
-    <div>
-      <button class="go" id="b-los">Plenum eröffnen</button>
-      <button class="go alt" id="b-regeln">Spielregeln</button>
-      <button class="go alt" id="b-samml">Enden ansehen</button>
-    </div>
-  </div>
-</section>
-
-<style>
 #spiel{flex-direction:column;align-items:center;overflow:hidden;background:var(--wall)}
 #spiel .deko{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #spiel .tisch{position:absolute;left:0;right:0;bottom:0;height:150px;background:var(--table);border-top:7px solid #b63f1d}
@@ -85,6 +64,7 @@ h1,h2,h3,p{margin:0}
 #prot .ch{display:inline-block;background:var(--ink);color:#fff;border-radius:3px;padding:0 6px;margin:0 4px 0 0;white-space:nowrap;font-weight:700;font-size:14px;line-height:1.36}
 #prot .merkt{background:#fff;color:var(--ink)}
 #prot .ch svg{display:inline-block;width:auto;height:.68em;margin-left:5px;fill:var(--paper)}#prot .ch .sy{display:none}
+#prot.zeichen .na{display:none}#prot.zeichen .ch .sy{display:inline-block;width:16px;height:16px;margin:0;vertical-align:-3px}
 /* Symbol antippen: was es bedeutet und was ihm hilft */
 .frag{position:absolute;inset:0;width:100%}.frag[aria-expanded=true]{box-shadow:inset 0 -4px 0 var(--paper)}
 #info{position:absolute;top:100%;left:0;right:0;background:var(--ink);font-size:16px;line-height:1.38;padding:8px 16px 16px;border-bottom:5px solid var(--paper)}
@@ -154,34 +134,6 @@ h1,h2,h3,p{margin:0}
 @media(max-width:350px),(max-height:350px){#prot .na{display:none}#prot .ch .sy{display:inline-block;width:15px;height:15px;margin:0;vertical-align:-3px}#prot .ch{padding:0 5px;margin-right:3px}#prot{font-size:14px}}
 @media(max-height:640px){#karte .rede.lang{font-size:15px;line-height:1.28}}
 @media(max-height:350px){#karte .rede,#karte .rede.lang{font-size:14px;line-height:1.2}#karte h2{font-size:19px}#karte h2+p{display:none}#karte .text{padding-block:2px}#karte .rede.lang{font-size:13px}}
-</style>
-<section id="spiel" class="view" tabindex="-1" aria-label="Spiel">
-  <svg class="deko" aria-hidden="true"></svg>
-  <div class="tisch"></div>
-  <div class="lage">
-    <div><span id="top"></span><span id="uhr"></span></div>
-    <p id="prot" aria-live="polite"></p>
-  </div>
-  <div class="brett">
-    <div class="stapel">
-      <article id="karte" aria-live="polite" aria-atomic="true"></article>
-    </div>
-    <button class="wahl" id="b-links" aria-describedby="d-links">Links</button>
-    <button class="wahl" id="b-rechts" aria-describedby="d-rechts">Rechts</button>
-    <p class="sr" id="d-links"></p><p class="sr" id="d-rechts"></p>
-    <div class="unten">
-      <button id="b-haus" aria-label="Zum Start"><svg viewBox="0 0 24 24" fill="none" stroke="#17131a" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8M6 9v12h12V9M10 21v-6h4v6"/></svg></button>
-      <button id="b-oben">Vertagen</button>
-      <span><button id="b-hilfe" aria-label="Spielregeln"><svg viewBox="0 0 24 24" fill="none" stroke="#17131a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 9.500c0-4 6-4 6 0 0 2.500-3 2.500-3 5M12 17.800v.1"/></svg></button><button id="b-ton" aria-label="Ton"></button></span>
-    </div>
-  </div>
-  <div class="kopf">
-    <div id="werte" role="group" aria-label="Anzeigen"></div>
-    <div id="info" role="status" hidden></div>
-  </div>
-</section>
-
-<style>
 #ende,#samml,#regeln{--fokus:var(--ink)}
 #ende .inh,#regeln .inh{-webkit-user-select:text;user-select:text}
 #ende,#samml{flex-direction:column;overflow-y:auto;background:var(--paper);color:var(--ink);-webkit-overflow-scrolling:touch}
@@ -209,35 +161,6 @@ h1,h2,h3,p{margin:0}
 #enden small{font-size:14px;padding:2px 10px 10px}
 #enden li.zu{background:#0000;box-shadow:inset 0 0 0 3px var(--ink)}
 #enden li.zu b{margin:auto 0;text-align:center;padding:10px}
-</style>
-<section id="ende" class="view" tabindex="-1" aria-labelledby="e-t">
-  <div class="kunst"></div>
-  <div class="inh">
-    <h2 id="e-t"></h2>
-    <p id="e-x"></p>
-    <p id="e-g"></p>
-    <p id="e-z"></p>
-    <div class="kn">
-      <button class="go" id="b-neu">Nächstes Plenum</button>
-      <button class="go alt" id="b-kopie">Protokoll kopieren</button>
-      <button class="go alt" id="b-samml2">Enden ansehen</button>
-      <button class="go alt" id="b-stufe">Härtegrad ändern</button>
-    </div>
-    <h3>Protokoll der Nacht</h3>
-    <ol id="liste"></ol>
-  </div>
-</section>
-<section id="samml" class="view" tabindex="-1" aria-label="Alle Enden">
-  <div class="inh">
-    <h2>So kann es ausgehen</h2>
-    <p id="s-z"></p>
-    <div class="kn"><button class="go" id="b-zur">Zurück</button></div>
-    <section id="urkunde" hidden></section>
-    <ul id="enden"></ul>
-  </div>
-</section>
-
-<style>
 #regeln{flex-direction:column;overflow-y:auto;background:#8ccdf2;color:var(--ink);-webkit-overflow-scrolling:touch}
 #regeln h3{margin-top:34px}
 #regeln .inh>p,#regeln dd,#regeln li{font-size:17px;line-height:1.45}
@@ -259,11 +182,84 @@ h1,h2,h3,p{margin:0}
 #regeln .punkte i.g{width:15px;height:15px}#regeln .punkte i.r{width:20px;height:20px;border-radius:3px;background:#ff5a4d}
 #regeln .punkte svg{width:auto;height:13px;fill:var(--paper)}
 </style>
+</head>
+<body>
+
+<main>
+<section id="start" class="view on" tabindex="-1" aria-label="Start">
+  <h1 class="sr">Plenum: das Spiel</h1>
+  <svg class="haus" viewBox="0 0 400 560" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Ein besetztes Haus bei Nacht. In den Fenstern stehen die Leute vom Plenum, quer davor hängt ein Bettlaken mit der Aufschrift Plenum."></svg>
+  <div id="blase" role="status" hidden></div>
+  <div class="fuss">
+    <p>Um sechs kommt die Räumung. Bis dahin musst du nur noch das Plenum überleben.</p>
+    <div id="stufe" role="group" aria-label="Härtegrad"></div>
+    <p id="s-t" aria-live="polite"></p>
+    <div>
+      <button type="button" class="go" id="b-los">Plenum eröffnen</button>
+      <button type="button" class="go alt" id="b-regeln">Spielregeln</button>
+      <button type="button" class="go alt" id="b-samml">Enden ansehen</button>
+    </div>
+  </div>
+</section>
+
+<section id="spiel" class="view" tabindex="-1" aria-label="Spiel">
+  <svg class="deko" aria-hidden="true"></svg>
+  <div class="tisch"></div>
+  <div class="lage">
+    <div><span id="top"></span><span id="uhr"></span></div>
+    <p id="prot" aria-live="polite"></p>
+  </div>
+  <div class="brett">
+    <div class="stapel">
+      <article id="karte" aria-live="polite" aria-atomic="true"></article>
+    </div>
+    <button type="button" class="wahl" id="b-links" aria-describedby="d-links">Links</button>
+    <button type="button" class="wahl" id="b-rechts" aria-describedby="d-rechts">Rechts</button>
+    <p class="sr" id="d-links"></p><p class="sr" id="d-rechts"></p>
+    <div class="unten">
+      <button type="button" id="b-haus" aria-label="Zum Start"><svg viewBox="0 0 24 24" fill="none" stroke="#17131a" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"><path d="M3 11l9-8 9 8M6 9v12h12V9M10 21v-6h4v6"/></svg></button>
+      <button type="button" id="b-oben">Vertagen</button>
+      <span><button type="button" id="b-hilfe" aria-label="Spielregeln"><svg viewBox="0 0 24 24" fill="none" stroke="#17131a" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 9.500c0-4 6-4 6 0 0 2.500-3 2.500-3 5M12 17.800v.1"/></svg></button><button type="button" id="b-ton" aria-label="Ton"></button></span>
+    </div>
+  </div>
+  <div class="kopf">
+    <div id="werte" role="group" aria-label="Anzeigen"></div>
+    <div id="info" role="status" hidden></div>
+  </div>
+</section>
+
+<section id="ende" class="view" tabindex="-1" aria-labelledby="e-t">
+  <div class="kunst"></div>
+  <div class="inh">
+    <h2 id="e-t">Ende</h2>
+    <p id="e-x"></p>
+    <p id="e-g"></p>
+    <p id="e-z"></p>
+    <div class="kn">
+      <button type="button" class="go" id="b-neu">Nächstes Plenum</button>
+      <button type="button" class="go alt" id="b-kopie">Protokoll kopieren</button>
+      <button type="button" class="go alt" id="b-samml2">Enden ansehen</button>
+      <button type="button" class="go alt" id="b-stufe">Härtegrad ändern</button>
+    </div>
+    <h3>Protokoll der Nacht</h3>
+    <ol id="liste"></ol>
+  </div>
+</section>
+<section id="samml" class="view" tabindex="-1" aria-label="Alle Enden">
+  <div class="inh">
+    <h2>So kann es ausgehen</h2>
+    <p id="s-z"></p>
+    <div class="kn"><button type="button" class="go" id="b-zur">Zurück</button></div>
+    <section id="urkunde" hidden></section>
+    <ul id="enden"></ul>
+  </div>
+</section>
+
 <section id="regeln" class="view" tabindex="-1" aria-label="Spielregeln">
   <div class="inh">
     <h2>Spielregeln</h2>
     <p>Du moderierst die letzte Nacht im besetzten Haus. Um 19 Uhr geht es los, um 6 Uhr kommt die Räumung. Halte bis dahin durch, dann ist das Haus gerettet. Das sind gut 30 Karten, also ungefähr ein kurzes Statement von Thorsten.</p>
-    <div class="kn"><button class="go zu-regeln">Zurück</button></div>
+    <div class="kn"><button type="button" class="go zu-regeln">Zurück</button></div>
 
     <h3>So entscheidest du</h3>
     <svg id="r-wisch" viewBox="0 0 440 268" role="img" aria-label="Eine Karte mit Thorsten. Nach links und rechts wischen heißt antworten, nach oben heißt vertagen."></svg>
@@ -278,9 +274,9 @@ h1,h2,h3,p{margin:0}
 
     <h3>Was die Anzeigen verraten</h3>
     <div class="punkte"><span><i></i>bewegt sich etwas</span><span><i class="g"></i>bewegt sich stark</span><span><i class="r"></i>kurz vorm Kippen</span><span id="r-auf"></span><span id="r-ab"></span></div>
-    <p>Die Punkte erscheinen über den Symbolen, solange du eine Karte ziehst oder einen Knopf gedrückt hältst. Mit der Maus reicht es, über einer Antwort zu stehen. Ob es rauf oder runter geht, sagen sie nicht. Das musst du dir aus der Antwort denken, wie im echten Plenum.</p>
+    <p>Die Punkte erscheinen über den Symbolen, solange du eine Karte ziehst oder einen Knopf länger hältst. Das ist nur Gucken, erst ein kurzer Tipp antwortet. Mit der Maus reicht es, über einer Antwort zu stehen. Ob es rauf oder runter geht, sagen sie nicht. Das musst du dir aus der Antwort denken, wie im echten Plenum.</p>
     <p>Hinterher zeigen Pfeile, was gestiegen und was gesunken ist, zwei Pfeile heißen stark. Im Protokoll steht es zum Nachlesen. Tipp auf ein Symbol, dann erfährst du, was ihm hilft und was ihm schadet.</p>
-    <div class="kn"><button class="go alt" id="b-frag">Thorsten soll noch mal alles fragen</button></div>
+    <div class="kn"><button type="button" class="go alt" id="b-frag">Thorsten soll noch mal alles fragen</button></div>
 
     <h3>Vertagen</h3>
     <p>Kostet Schlaf, und mit jedem weiteren Mal in derselben Nacht mehr. Dafür sinkt deine Macht ein wenig. Die Karte kommt ein paar Runden später zurück, nur kurz vor dem Putzplan ist sie dann einfach weg. Beim achten Mal in einer Nacht ist alles vertagt, auch das Ende. Ebenso, wenn dir beim Vertagen der Schlaf ausgeht. Beim Putzplan und bei der Räumung hilft Vertagen nicht mehr.</p>
@@ -293,12 +289,13 @@ h1,h2,h3,p{margin:0}
 
     <h3>Das Haus vergisst nichts</h3>
     <p>Wie eine Nacht ausging, bekommst du in der nächsten zu hören. Manche Entscheidungen auch. Und es lohnt sich, nett zu Frau Wischnewski zu sein. Du kannst jederzeit aufhören und später weiter tagen. Gespeichert wird nur in diesem Browser, eine Akte über dich führen schon andere.</p>
-    <div class="kn"><button class="go zu-regeln">Zurück</button></div>
+    <div class="kn"><button type="button" class="go zu-regeln">Zurück</button></div>
   </div>
 </section>
 </main>
 
 <script>
+'use strict';
 {
 /* ---------- Figuren ---------- */
 const I='#17131a',W='#fff';
@@ -698,7 +695,7 @@ const bild=(x,raus)=>x==='foto'?foto(raus):svg(x,raus?.includes(x)?'class="weg"'
 /* ---------- Usagi, Dörte und die Band „Einvernehmlich Laut“ ---------- */
 karten({
 us1:['us','Ich will nur spielen. Drei Akkorde, zwanzig Minuten. Wir heißen „Einvernehmlich Laut“ und fragen vor jedem Refrain.',
-  ['Spielt!',{w:8,s:-9},'Konzert zugesagt. Dörte hat sich gemeldet, bevor der Satz zu Ende war.',{dann:'do1',in:3}],['Kommt auf die Liste',{s:8,w:-8},'Das Konzert ist jetzt TOP 9. Wir sind bei TOP 1.',{dann:'do1',in:3}]],
+  ['Spielt!',{w:8,s:-9},'Konzert zugesagt. Dörte hat sich gemeldet, bevor der Satz zu Ende war.',{dann:'do1',in:3}],['Kommt auf die Liste',{s:8,w:-8,m:6},'Das Konzert ist jetzt TOP 9. Wir sind bei TOP 1.',{dann:'do1',in:3}]],
 do1:['do','Ich hab den Konzertflyer analysiert. Darauf ist eine Gitarre. Mit einem HALS. Muss ich das wirklich noch ausführen?',
   ['Führ es aus',{k:7,s:-10},'Dörte führt es aus. Die Gitarre möchte seitdem anonym bleiben.',{dann:'us2',in:3}],['Das ist eine Gitarre',{s:8,k:-8},'„Das ist eine Gitarre.“ Das sagen sie alle, sagt Dörte.',{dann:'us2',in:3}]],
 us2:['us','So. Der Flyer ist jetzt leer. Nur weißes Papier. Dörte sagt, die Leere sei bezeichnend.',
@@ -732,7 +729,7 @@ karten({
 an1:['an','Arthur muss raus! Er steht um sieben auf, trinkt schwarzen Kaffee und kaut beim Denken auf dem Bleistift. Ich beobachte das seit Wochen. Ekelhaft.',
   ['Seit Wochen?',{k:7,w:-6},'Anna nennt das Feindaufklärung. Seine Schuhgröße kennt sie auch.',{dann:'ar1',in:3}],['Antrag notiert',{w:7,k:-7},'Antrag auf Rauswurf von Arthur. Begründung: „diese Unterarme“.',{dann:'ar1',in:3}]],
 ar1:['ar','Ich habe eine Kritik an Anna geschrieben. 140 Seiten. Auf den ersten zwölf geht es um Antisemitismus.',
-  ['Und auf den anderen?',{k:8,s:-7},'Kapitel zwei heißt „Ihr Lachen“. Arthur nennt das Ideologiekritik.',{dann:'an2',in:3}],['Bitte kürzen',{s:9,w:-7},'Auf zwölf Seiten gekürzt. Den Rest hat Arthur unterm Kopfkissen.',{dann:'an2',in:3}]],
+  ['Und auf den anderen?',{k:8,s:-7},'Kapitel zwei heißt „Ihr Lachen“. Arthur nennt das Ideologiekritik.',{dann:'an2',in:3}],['Bitte kürzen',{s:9,w:-7,m:6},'Auf zwölf Seiten gekürzt. Den Rest hat Arthur unterm Kopfkissen.',{dann:'an2',in:3}]],
 an2:['an','Auf der Demo hab ich einen kennengelernt! Vermummt. Wir haben uns zwei Stunden lang angeschrien. So belesen! Und er roch nach Bleistift.',
   ['Wie hieß er denn?',{k:7,w:-7},'Anna hat nicht gefragt. Arthur ist seit der Demo heiser. Niemand sieht da einen Zusammenhang, außer allen.',{dann:'ar2',in:4}],['Bleibt vermummt',{w:8,e:-5},'Sie treffen sich jetzt regelmäßig. Beide vermummt, auch beim Eisessen.',{dann:'ar2',in:4}]],
 ar2:['ar','Ja, wir lagen unter einer Decke. Die Heizung ist kaputt! Das war reiner Materialismus.',
@@ -750,7 +747,7 @@ navi:['an','Sorry, bin zu spät. Ich boykottiere die Navi-App, die kommt aus Isr
 bohrer:['ar','Deutschland gehört abgeschafft. Vorher hätte ich gern meine Bohrmaschine zurück. Gereinigt, im Koffer, bis Freitag, 18 Uhr.',
   ['Erst die Bohrmaschine',{k:7,w:-8},'Bohrmaschine zurück, gereinigt, im Koffer. Arthur ist gerührt und schämt sich dafür.'],['Erst Deutschland',{w:9,k:-7},'Deutschland ist noch da. Die Bohrmaschine ist jetzt weg.']],
 verkuerzt:['ar','Thorsten nennt den Vermieter gierig. Das ist eine verkürzte Kapitalismuskritik! Ich verlängere sie mal eben.',
-  ['Bitte, verlängere',{k:8,s:-10},'Um vier Stunden verlängert. Jetzt ist keiner mehr schuld, und die Miete steigt trotzdem.'],['Er ist aber gierig',{w:8,k:-7},'Arthur sagt, man hasst keine Person, man hasst ein Verhältnis. Das Verhältnis trägt Steppweste.']],
+  ['Bitte, verlängere',{k:8,s:-10,m:-10},'Um vier Stunden verlängert. Jetzt ist keiner mehr schuld, und die Miete steigt trotzdem.'],['Er ist aber gierig',{w:8,k:-7},'Arthur sagt, man hasst keine Person, man hasst ein Verhältnis. Das Verhältnis trägt Steppweste.']],
 eintopf:['ar','Eintopf? In der Volksküche? Das ist Volksgemeinschaft zum Löffeln! 1933 gab es dafür einen eigenen Sonntag.',
   ['Es sind nur Linsen',{k:7,e:-5},'Arthur isst die Linsen jetzt einzeln. So bleibt jede ein Individuum.'],['Dann koch du',{e:11,w:-7},'Arthur hat gekocht: Cola, Kaugummi, Erdnussbutter. Alles, was die Befreier dabeihatten.']],
 jazz:['ar','Ich verehre Adorno. Und ich liebe Amerika. Adorno hat Jazz gehasst. Kann bitte jemand das Radio ausmachen? Oder lauter?',
@@ -759,7 +756,7 @@ karim:['ar','Bevor Karim mitredet, soll er sich distanzieren. (Karims Eltern kom
   ['Das ist Rassismus',{w:8,k:-8},'Arthur distanziert sich. Zwei Meter, mehr gibt die Küche nicht her. Karim hat den Schlüssel.'],['Wovon denn?',{w:-7,s:-6},'Arthur hat eine Liste, alphabetisch. Karim ist bei „Baklava“ gegangen. Zu Fuß.']],
 /* Die anderen über die beiden */
 kicker:['ul','Noa und Karim spielen seit zwei Stunden im Keller Kicker und lachen. Anna und Arthur wollen, dass ich das beende. Das gefährde den Konflikt.',
-  ['Lass sie spielen',{k:9,w:-7},'Noa und Karim spielen weiter. Streit gibt es nur darüber, ob man kurbeln darf.'],['Wie steht’s denn?',{w:7,s:-6},'Fünf zu fünf. Anna und Arthur verlangen eine Untersuchung. Es ist ihr erster gemeinsamer Antrag.']],
+  ['Lass sie spielen',{k:9,w:-7,m:-8},'Noa und Karim spielen weiter. Streit gibt es nur darüber, ob man kurbeln darf.'],['Wie steht’s denn?',{w:7,s:-6},'Fünf zu fünf. Anna und Arthur verlangen eine Untersuchung. Es ist ihr erster gemeinsamer Antrag.']],
 fahnen:['wi','Im Treppenhaus hängt jede Stunde eine andere Fahne. Mal Israel, mal Palästina. Wer spielt denn? Und ist schon Halbzeit?',
   ['Beide abhängen',{k:8,w:-7},'Beide Fahnen in einer Maschine gewaschen, bei 40 Grad. Keine hat abgefärbt.',{nett:1}],['Das ist kein Fußball',{e:10,s:-7},'Anna und Arthur erklären es ihr. Gleichzeitig. Sie stellt das Hörgerät ab und schneidet Kuchen.']],
 bus:['ma','Demo und Gegendemo haben sich zusammen einen Bus gemietet, wegen Klima. Zwei Plätze sind noch frei. Nebeneinander. Für Anna und Arthur.',
@@ -769,7 +766,7 @@ panzer:['di','Das Paket mit dem Modellpanzer gehört mir. Arthur sagt, es gehör
 ziehkind:['di','Anna ist meine politische Ziehtochter. Ich hab ihr alles beigebracht: wann man klatscht, wie laut, und dass man nie als Erste aufhört.',
   ['Applaus für Dieter',{w:8,s:-7},'Elf Minuten Applaus. Niemand wollte als Erster aufhören. Dann hat zum Glück der Hund gebellt.'],['Rührend, Dieter',{k:8,w:-7},'Zum Vatertag bekam Dieter von ihr eine Selbstkritik. Gebastelt, mit Glitzer und Einhorn. Er hat geweint und sie abgeheftet.']],
 spende:['le','Ich sammle für eine Friedensgruppe. Leute aus Israel und Palästina, zusammen. Anna nennt das Verrat, Arthur nennt es naiv. In der Dose ist ein Knopf.',
-  ['Kekskasse dazu',{e:-8,k:9},'Kekskasse gespendet. Die Gruppe schreibt zurück: Danke! Und wer bitte ist Arthur?'],['Erst die Debatte',{w:7,s:-8},'Zwei Stellungnahmen, 31 Seiten. Am nützlichsten war bisher der Knopf.']],
+  ['Kekskasse dazu',{e:-8,k:9,m:-8},'Kekskasse gespendet. Die Gruppe schreibt zurück: Danke! Und wer bitte ist Arthur?'],['Erst die Debatte',{w:7,s:-8},'Zwei Stellungnahmen, 31 Seiten. Am nützlichsten war bisher der Knopf.']],
 /* Dieters Liste */
 l_an:['di','Anna. Meine eigene Ziehtochter. Sie hat gelächelt, als Arthur reinkam.',
   ['Streichen',{k:-7,s:7,m:9},'Anna gestrichen. Arthur staubt seitdem ihr Einhorn ab. Er sagt, er suche Beweise.',{raus:'an'}],['Anna bleibt',{k:7,s:-6,m:-6},'Anna bleibt. Das Lächeln muss sie schriftlich zurücknehmen.',{rang:1}],'an'],
@@ -790,10 +787,10 @@ const NACHT=24, VMAX=8;
 const KEKS=1.3, KLAU=9, KLAUZEIT=[7,13,19];
 /* Balance je Härtegrad. wucht: Stärke der Karten, steig: Zuschlag bis zum Ende der Nacht, drift: was mit jeder Karte von selbst passiert, ohneLeitung: so viel Macht darf man um sechs höchstens haben, damit „Niemand zu sprechen“ kommt */
 const STUFEN={
-  lese:{n:'Lesekreis',t:'Zum Warmwerden. Nachher gehen alle noch was trinken.',wucht:1.67,steig:.1,drift:{k:-1.3,s:.6,w:-1.4,m:1.8},ohneLeitung:38},
-  plenum:{n:'Plenum',t:'Je später die Nacht, desto härter die Karten. Und deine Macht wächst von allein.',wucht:1.83,steig:.25,drift:{k:-1.4,s:.8,w:-1.6,m:2.6},ohneLeitung:48},
+  lese:{n:'Lesekreis',t:'Zum Warmwerden. Nachher gehen alle noch was trinken.',wucht:1.67,steig:.1,drift:{k:-1.3,s:.6,w:-1.4,m:1.8},ohneLeitung:39},
+  plenum:{n:'Plenum',t:'Je später die Nacht, desto härter die Karten. Und deine Macht wächst von allein.',wucht:1.83,steig:.25,drift:{k:-1.4,s:.8,w:-1.6,m:2.6},ohneLeitung:51},
   kron:{n:'Kronstadt',t:'Keine Punkte, keine Gnade. Du weißt ja, wie das 1921 ausging.',wucht:1.94,steig:.35,drift:{k:-1.4,s:.8,w:-1.6,m:2.8},ohneLeitung:38,blind:1},
-  dieter:{n:'Dieters Liste',t:'Alle paar Karten verschwindet jemand, auch aus dem Protokoll. Du stehst auch drauf. Noch weit unten.',wucht:1.88,steig:.33,drift:{k:-1.3,s:.8,w:-1.5,m:2.4},ohneLeitung:38,liste:1}
+  dieter:{n:'Dieters Liste',t:'Alle paar Karten verschwindet jemand, auch aus dem Protokoll. Du stehst auch drauf. Noch weit unten.',wucht:1.88,steig:.33,drift:{k:-1.3,s:1,w:-1.5,m:2.4},ohneLeitung:38,liste:1}
 };
 
 /* ---------- Enden: [titel, text, figur, papier, gewonnen, was aus dem Haus wird] ---------- */
@@ -821,27 +818,31 @@ const $=i=>document.getElementById(i);
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 
 /* ---------- Spielzustand (reines JSON) ---------- */
-let S=null,M={enden:[],leise:false},view='start',zurueck='start';
+let S=null,view='start',zurueck='start';
+const M={enden:[],leise:false}; /* überdauert die Nacht: Enden, Härtegrad, was das Haus sich merkt */
 const KEY='plenum-spiel-1';
-try{Object.assign(M,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
-const merk=()=>{try{localStorage.setItem(KEY,JSON.stringify({...M,lauf:S&&!S.aus?S:null}))}catch{}};
+let gespeichert=null; /* was nach dem letzten Lesen oder Schreiben dieses Tabs im Speicher stand */
+const lies=()=>{gespeichert=localStorage.getItem(KEY)};
+const merk=()=>{try{localStorage.setItem(KEY,JSON.stringify({...M,lauf:S&&!S.aus?S:null}))}catch{}try{lies()}catch{}}; /* nachlesen, falls das Schreiben scheitert */
+/* Wer zum ersten Mal spielt, fängt im Lesekreis an */
+const gewaehlt=()=>M.stufe||(M.runden?'plenum':'lese');
 const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const RUECK={nachbarn:'r_sieg',tagt:'r_sieg'};
-function neu(st=M.stufe||'plenum'){
+function neu(st=gewaehlt()){
   const erst=!M.runden,h=M.haus||{},q=[{id:erst||Math.random()<.4?'a1':'a1b',at:0},{id:'macht',at:11}];
   if(erst||Math.random()<.35)q.push({id:'a2',at:1});
   const r=M.letzt&&(RUECK[M.letzt]||'r_'+M.letzt);
   if(K[r])q.push({id:r,at:2});
   if(h.strom)q.push({id:'r_strom',at:8});
-  misch(FEST).slice(0,3).forEach((id,i)=>q.push({id,at:4+i*2}));
+  /* Geschichten und Karten, die selten dran waren, kommen zuerst */
+  const g=M.gesehen||={},selten=l=>misch(l).sort((a,b)=>(g[a]||0)-(g[b]||0));
+  selten(FEST).slice(0,3).forEach((id,i)=>q.push({id,at:4+i*2}));
   const li=STUFEN[st].liste;
   if(li){
     q[0].id='l_0';const a=q.findIndex(x=>x.id==='a2');if(a>0)q.splice(a,1);
     q.unshift(...misch(LISTE).slice(0,5).map((w,i)=>({id:'l_'+w,at:3+i*4})),{id:'l_d',at:22});
   }
-  /* selten gesehene Karten liegen oben */
-  const g=M.gesehen||={};
-  S={v:2,st,n:0,k:50,e:50,s:55,w:50,m:20,deck:misch(POOL).sort((a,b)=>(g[b]||0)-(g[a]||0)),q,fl:{},haus:{},lam:!!h.laminiert,log:[],frisch:0,zuege:0,dieb:0,vt:{},vz:0,blind:0,gleit:0,raus:[],rang:li?5:null,boss:0,cur:null,aus:null,folge:{},zwi:null,zwiBei:0};
+  S={v:2,st,n:0,k:50,e:50,s:55,w:50,m:20,deck:selten(POOL).reverse(),q,fl:{},haus:{},lam:!!h.laminiert,log:[],frisch:0,zuege:0,dieb:0,vt:{},vz:0,blind:0,gleit:0,raus:[],rang:li?5:null,boss:0,cur:null,aus:null,folge:{},zwi:null,zwiBei:0};
   zieh();
 }
 const finale=()=>['b1',S.lam?'b2l':'b2',S.fl.micha?'b3m':'b3','b4','b6','b5','f1'];
@@ -853,20 +854,23 @@ function wirkt(id,d){
   o.m=r.m??(r.k<=-6?5:r.k>=7?-4:0);
   return o;
 }
+const gezeigt=()=>{M.gesehen[S.cur]=(M.gesehen[S.cur]||0)+1};
 function zieh(){
-  if(S.n>=NACHT){S.cur=finale()[S.boss++];return}
+  if(S.n>=NACHT){S.cur=finale()[S.boss++]||'f1';return}
   const i=S.q.findIndex(x=>x.at<=S.n);
-  if(i>=0){S.cur=S.q.splice(i,1)[0].id;return}
+  if(i>=0){S.cur=S.q.splice(i,1)[0].id;if(FEST.includes(S.cur))gezeigt();return}
   const h=new Date().getHours();
   if(h>=1&&h<5&&S.n>2&&!S.fl.spaet&&bleibt('spaet')){S.fl.spaet=1;S.cur='spaet';return}
   S.cur=S.deck.pop()||S.q.shift()?.id||'nick';
-  M.gesehen[S.cur]=(M.gesehen[S.cur]||0)+1;
+  gezeigt();
 }
 const zeit=n=>{const m=19*60+Math.round(n*660/(NACHT+6));return String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const top_=()=>S.cur==='f1'?'TOP 3: Räumung':S.n>=NACHT?'TOP 2: Putzplan':S.n<5?'TOP 1: Tagesordnung':S.n<11?'TOP 1: noch Tagesordnung':S.n<18?'TOP 1b: Nachtrag zu TOP 1':'TOP 1c: Rückfragen zum Nachtrag';
 /* Protokollzeile: [Uhrzeit, Text, Michas wievielter Eintrag (0 = jemand anderes schreibt)] */
 function notiz(t,x){S.log.push([t,x,S.fl.schreibt?S.fl.schreibt++:0]);S.frisch++}
 /* ---------- Ein Zug ---------- */
+/* Alle Zahlen im Spiel haben höchstens eine Nachkommastelle. Ohne Runden bleiben Reste wie 0,00000000000001, und man überlebt bei null. */
+const zehntel=x=>Math.round(x*10)/10;
 /* Gestrichene kommen nicht mehr zu Wort. Nur Dieters Liste und der Putzplan laufen weiter. */
 const bleibt=id=>!S.raus.includes(K[id][0])||/^(l_|b\d)/.test(id);
 const plane=(id,inRunden)=>{if(bleibt(id))S.q.push({id,at:S.n+inRunden})};
@@ -938,10 +942,58 @@ function tu(dir){
   for(const a in f)S[a]+=f[a];
   if(dir===2)vertage(id,t);else entscheide(id,dir,t);
   if(id!=='rettung')klaue(t);
-  for(const a of 'keswm')S[a]=clamp(S[a],0,100);
+  for(const a of 'keswm')S[a]=clamp(zehntel(S[a]),0,100);
   S.aus=bilanz(id,dir);
   S.n=Math.max(1,S.n+1-runden); /* runden: so weit läuft die Uhr rückwärts */
   if(!rette()&&!S.aus)zieh();
+}
+/* Thorsten fragt, was sich alle fragen. Jede Frage kommt genau einmal, kostet nichts und lässt sich abstellen. */
+const FRAGEN={
+  zug:['th','Kurze Verständnisfrage: Was hat deine Antwort eben bewirkt? Ach, da oben, die Pfeile! {folge}. Zwei Pfeile heißen stark.',['Genau so',{}],['Kenn ich alles',{},1]],
+  punkte:['th','Und woher weiß ich VORHER, was eine Antwort bewegt? (Knopf länger halten oder Karte ein Stück ziehen. Oben zeigen Punkte, was sich bewegt, aber nicht, wohin. Das ist nur Gucken. Erst ein kurzer Tipp antwortet.)',['Hier halten',{k:9,s:-9}],['Oder hier',{e:9,w:-20}]],
+  drift:['th','Komisch, deine Macht wächst ja von allein! (Ja, mit jeder Karte. Konsens und Revolution bröckeln dabei, der Schlaf erholt sich etwas. Macht wirst du los, wenn du Einigkeit suchst.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
+  rot:['th','Da oben ist was rot! Ist das schlimm? (Ja. „{rot}“ ist fast {wie}, und bei ganz {wie} ist Schluss. Tipp auf das Symbol, da steht, was hilft.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
+  vertagt:['th','Vertagt heißt also: weg? (Nein, die Karte kommt bald wieder. Jedes Vertagen kostet mehr Schlaf als das davor, und beim achten Mal ist alles vertagt, auch das Ende.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
+  liste:['th','Und wenn Dieter jetzt jemanden streicht? (Dann ist die Person weg, und du bekommst Macht. Verteidigst du sie, rückst du selbst einen Listenplatz vor. Bei null bist du dran.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]]};
+/* ---------- Gespeichertes prüfen ---------- */
+/* In den Speicher können auch andere Seiten derselben Adresse schreiben. Deshalb wird jedes Feld einzeln geprüft und der Stand neu aufgebaut, statt ihn zu übernehmen.
+   Object.hasOwn statt K[i]: Sonst gälte auch „constructor“ als Karte. */
+const gibt=(o,i)=>typeof i==='string'&&Object.hasOwn(o,i);
+const zahl=(x,a,b,sonst=a)=>Number.isFinite(x)?clamp(x,a,b):sonst;
+const ganz=(...x)=>Math.round(zahl(...x));
+const feld=x=>Array.isArray(x)?x:[];
+const auswahl=(o,erlaubt,wert)=>Object.fromEntries(Object.keys(o&&typeof o==='object'?o:{}).filter(erlaubt).map(i=>[i,wert(o[i])]));
+const MERKER=['schreibt','micha','nachbarn','schimmel','nett','suppe','riss','spaet'],HAUS=['strom','laminiert'];
+const hausOrdnung=o=>auswahl(o,i=>HAUS.includes(i),()=>1);
+/* Laufende Nacht: gibt einen gültigen Stand zurück oder null */
+function heil(l){
+  if(!l||typeof l!=='object'||l.aus||![l.q,l.deck,l.log].every(Array.isArray))return null;
+  if(!l.v){ /* erste Fassung: ein Härtegrad, keine Macht, kürzeres Finale */
+    l={...l,v:2,st:'plenum',m:20};
+    if(l.boss){const i=['b1','b2','b3','b4','b6','b5','f1'].indexOf(l.cur==='b3m'?'b3':l.cur);l.n=NACHT+Math.max(0,i)}
+  }
+  const cur=l.cur==='suppe'&&l.fl?.suppe?'rettung':l.cur; /* hieß in einer früheren Fassung so */
+  if(!gibt(K,cur)||!gibt(STUFEN,l.st)||![...'nkeswm'].every(a=>Number.isFinite(l[a])))return null;
+  const n=ganz(l.n,0,NACHT+6),f=l.folge&&typeof l.folge==='object'?l.folge:{},folge=auswahl(f,i=>gibt(N,i),x=>zahl(x,-99,99,0));
+  if(Number.isInteger(f.platz))folge.platz=clamp(f.platz,1,5);
+  if(typeof f.merkt==='string')folge.merkt=f.merkt.slice(0,60);
+  const log=l.log.filter(Array.isArray).map(([t,x,i])=>[String(t).slice(0,5),String(x).slice(0,400),ganz(i,0,999)]);
+  return{v:2,st:l.st,cur,aus:null,n,log,folge,
+    ...Object.fromEntries([...'kesw'].map(a=>[a,clamp(zehntel(l[a]),.1,99.9)])),m:clamp(zehntel(l.m),0,99.9),
+    deck:l.deck.filter(i=>gibt(K,i)),q:l.q.filter(x=>gibt(K,x?.id)).map(x=>({id:x.id,at:ganz(x.at,0,99)})),
+    fl:auswahl(l.fl,i=>MERKER.includes(i),x=>ganz(x,1,999)),haus:hausOrdnung(l.haus),lam:!!l.lam,
+    vt:auswahl(l.vt,i=>gibt(K,i),x=>ganz(x,1,VMAX)),vz:ganz(l.vz,0,VMAX-1),
+    raus:[...new Set(feld(l.raus))].filter(i=>gibt(NAMEN,i)),rang:Number.isInteger(l.rang)&&STUFEN[l.st].liste?clamp(l.rang,1,5):null,
+    boss:n<NACHT?0:n-NACHT+(cur==='rettung'?0:1), /* folgt aus der Uhrzeit */
+    blind:ganz(l.blind,0,3),gleit:ganz(l.gleit,0,4),frisch:ganz(l.frisch,0,9,1),zuege:ganz(l.zuege,0,999,log.length),dieb:ganz(l.dieb,0,KLAUZEIT.length,KLAUZEIT.filter(x=>n>=x).length),
+    zwi:gibt(FRAGEN,l.zwi)?l.zwi:null,zwiBei:ganz(l.zwiBei,0,999),still:ganz(l.still,0,9),stillBei:ganz(l.stillBei,-1,999,-1)};
+}
+/* Alles, was die Nacht überdauert */
+function gedaechtnis(r,laeuftWas){
+  const enden=[...new Set(feld(r.enden))].filter(i=>gibt(E,i)),alt=r.runden==null; /* alt: erste Fassung, da gab es noch keinen Zähler */
+  return{enden,leise:r.leise===true,stufe:gibt(STUFEN,r.stufe)?r.stufe:laeuftWas?.st,runden:alt?enden.length:ganz(r.runden,0,1e6),letzt:alt?enden.at(-1):gibt(E,r.letzt)?r.letzt:undefined,
+    haus:hausOrdnung(r.haus),gesehen:alt&&(enden.length||laeuftWas)?Object.fromEntries(ALT.map(i=>[i,1])):auswahl(r.gesehen,i=>gibt(K,i),x=>ganz(x,0,1e6)),
+    schimmel:r.schimmel==null?+enden.includes('schimmel'):ganz(r.schimmel,0,99),erkl:auswahl(r.erkl,i=>i==='aus'||gibt(FRAGEN,i),()=>1)};
 }
 /* Zugang für Tests und Neugierige in der Browserkonsole */
 if(typeof window!=='undefined')window.__plenum={neu,tu,get S(){return S},wirkt,amtlich,K,M,STUFEN,POOL,F};
@@ -975,7 +1027,7 @@ w:'<circle cx="18" cy="24" r="15" fill="#fff"/><g stroke="#000" stroke-width="2"
 const WARN=20; /* Abstand zum Rand, ab dem ein Wert rot wird */
 const kippt=a=>S[a]>=100-WARN||a!=='m'&&S[a]<=WARN;
 const stark=(a,x)=>Math.abs(x)>=(a==='m'?9:17); /* großer statt kleiner Punkt */
-$('werte').innerHTML=Object.keys(N).map(a=>`<div><div id="w-${a}" role="meter" aria-label="${N[a]}" aria-valuemin="0" aria-valuemax="100"><i></i><svg viewBox="0 0 40 40" aria-hidden="true"><mask id="m-${a}">${ICON[a]}</mask><g mask="url(#m-${a})"><rect width="40" height="40" fill="#5d5963"/><rect class="f" width="40" height="40" fill="#ffe04a"/></g></svg><span>${N[a]}</span><svg class="pf" viewBox="0 0 12 22" aria-hidden="true"></svg></div><button class="frag" data-a="${a}" aria-label="${N[a]}: Was heißt das?" aria-expanded="false" aria-controls="info"></button></div>`).join('');
+$('werte').innerHTML=Object.keys(N).map(a=>`<div><div id="w-${a}" role="meter" aria-label="${N[a]}" aria-valuemin="0" aria-valuemax="100"><i></i><svg viewBox="0 0 40 40" aria-hidden="true"><mask id="m-${a}">${ICON[a]}</mask><g mask="url(#m-${a})"><rect width="40" height="40" fill="#5d5963"/><rect class="f" width="40" height="40" fill="#ffe04a"/></g></svg><span>${N[a]}</span><svg class="pf" viewBox="0 0 12 22" aria-hidden="true"></svg></div><button type="button" class="frag" data-a="${a}" aria-label="${N[a]}: Was heißt das?" aria-expanded="false" aria-controls="info"></button></div>`).join('');
 /* ---------- Erklärungen im laufenden Spiel ---------- */
 /* Was einen Wert hebt und was ihn senkt. Grob, aber ehrlich: nachgezählt an allen Karten. */
 const WAS={
@@ -984,20 +1036,12 @@ e:['alles, was nach Essen oder Geld klingt','Teilen, Verschenken, Ulla'],
 s:['Abkürzen, Hinlegen, Bequemlichkeit','lange Debatten, Lärm, Arbeit und jedes Vertagen'],
 w:['Frechheit, Wagnis, Selbermachen','Kompromisse, Bequemlichkeit, Dienstweg'],
 m:['Machtworte','Einigkeit suchen, Ämter abgeben']};
-/* Thorsten fragt, was sich alle fragen. Jede Frage kommt genau einmal, kostet nichts und lässt sich abstellen. */
-const FRAGEN={
-  zug:['th','Kurze Verständnisfrage: Was hat deine Antwort eben bewirkt? Ach, da oben, die Pfeile! {folge}. Zwei Pfeile heißen stark.',['Genau so',{}],['Kenn ich alles',{},1]],
-  punkte:['th','Und woher weiß ich VORHER, was eine Antwort bewegt? (Knopf gedrückt halten oder Karte ein Stück ziehen. Oben zeigen Punkte, was sich bewegt, aber nicht, wohin. Üb ruhig, das hier zählt nicht.)',['Hier drücken',{k:9,s:-9}],['Oder hier',{e:9,w:-20}]],
-  drift:['th','Komisch, deine Macht wächst ja von allein! (Ja, mit jeder Karte. Konsens und Revolution bröckeln dabei, der Schlaf erholt sich etwas. Macht wirst du los, wenn du Einigkeit suchst.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
-  rot:['th','Da oben ist was rot! Ist das schlimm? (Ja. „{rot}“ ist fast {wie}, und bei ganz {wie} ist Schluss. Tipp auf das Symbol, da steht, was hilft.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
-  vertagt:['th','Vertagt heißt also: weg? (Nein, die Karte kommt bald wieder. Jedes Vertagen kostet mehr Schlaf als das davor, und beim achten Mal ist alles vertagt, auch das Ende.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
-  liste:['th','Und wenn Dieter jetzt jemanden streicht? (Dann ist die Person weg, und du bekommst Macht. Verteidigst du sie, rückst du selbst einen Listenplatz vor. Bei null bist du dran.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]]};
 const stumm=()=>!!STUFEN[S.st].blind; /* Kronstadt erklärt nichts */
 const inWoerter=()=>Object.keys(N).filter(a=>S.folge[a]).map(a=>N[a]+(S.folge[a]>0?' rauf':' runter')).join(', ');
 /* Welche Frage passt gerade? Höchstens jede zweite Karte eine, außer sie duldet keinen Aufschub. */
 function frage(d){
   const h=M.erkl;
-  if(h.aus||S.aus||stumm()||S.n>=NACHT||S.cur==='rettung'||S.raus.includes('th'))return null;
+  if(h.aus||S.aus||stumm()||S.gleit||S.n>=NACHT||S.cur==='rettung'||S.raus.includes('th'))return null;
   if(d===2&&!h.vertagt&&S.n+3<NACHT)return 'vertagt';
   if(!h.liste&&S.rang&&K[S.cur][2][3]?.raus&&K[S.cur][3][3]?.rang)return 'liste';
   if(!h.zug&&inWoerter())return 'zug';
@@ -1005,6 +1049,7 @@ function frage(d){
   if(!h.rot&&Object.keys(N).some(kippt))return 'rot';
   return !h.punkte?'punkte':!h.drift&&S.n>4?'drift':null;
 }
+const kopfzeile=()=>S.zwi?'Zwischenfrage, kostet nichts':top_();
 const karteJetzt=()=>S.zwi?FRAGEN[S.zwi]:K[S.cur];
 const wirkung=d=>S.zwi?FRAGEN[S.zwi][2+d]?.[1]||{}:wirkt(S.cur,d);
 function ausfuellen(t){
@@ -1065,8 +1110,9 @@ function mal(frisch=true,gezogen=false){
   const tag=clamp((S.n-NACHT+2)*13,0,100);
   /* Morgendämmerung: von Küchenpetrol nach Rosa */
   $('spiel').style.backgroundColor=`rgb(${[[18,245],[99,154],[106,165]].map(([a,b])=>Math.round(a+(b-a)*tag/100)).join(',')})`;$('spiel').classList.toggle('hell',tag>50);
-  $('top').textContent=zwi?'Zwischenfrage, kostet nichts':top_();$('uhr').textContent=zeit(S.n)+' Uhr';
+  clearTimeout(wieder);$('top').textContent=kopfzeile();$('uhr').textContent=zeit(S.n)+' Uhr';
   $('prot').textContent=S.log.length?'Protokoll: '+S.log.slice(-Math.max(1,S.frisch)).map(zeile).join(' ')+' ':'Wisch nach links oder rechts. Kein Wert darf voll werden, und leer sein darf nur die Macht. Tipp auf ein Symbol, dann steht da, was es bedeutet.';
+  $('prot').classList.toggle('zeichen',S.gleit>0);
   if(S.log.length)folgen();
   if(gezogen)pfeileZeigen();else pfeileWeg();
   const jetzt=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});
@@ -1133,7 +1179,7 @@ let ruhe;
 function zoeger(){
   clearTimeout(ruhe);
   ruhe=setTimeout(()=>{
-    if(view!=='spiel'||zu||S.aus)return;
+    if(view!=='spiel'||zu||S.aus||S.zwi)return;
     if(z||document.hidden)return zoeger();
     const n=S.still||0;if(n>=STILL.length||S.stillBei===S.zuege)return;
     S.still=n+1;S.stillBei=S.zuege;S.frisch=1;S.folge={};S.log.push([zeit(S.n),STILL[n],0]);
@@ -1162,15 +1208,23 @@ const los=e=>{
   vorschau(null);$('stempel').style.opacity=0;karte.style.transition='transform .25s cubic-bezier(.3,1.5,.5,1)';karte.style.transform='';
 };
 for(const t of ['pointerup','pointercancel','lostpointercapture'])karte.addEventListener(t,los);
+/* Auf dem Touchscreen ist langes Halten nur Gucken, erst ein kurzer Tipp antwortet. Tastatur und Screenreader (detail 0) antworten immer. */
+const HALTEN=450;
+let gedrueckt=0,wieder;
+const lange=()=>gedrueckt&&performance.now()-gedrueckt>HALTEN;
 KNOEPFE.forEach((i,d)=>{
-  const b=$(i);b.onclick=()=>wahl(d);
+  const b=$(i);b.onclick=e=>{if(!e.detail||!lange())wahl(d)};
+  b.onpointerdown=e=>{gedrueckt=e.pointerType==='mouse'?0:performance.now()};
+  b.onpointerup=()=>{if(!lange()||b.disabled)return;$('top').textContent='Nur geguckt. Kurz tippen zählt.';clearTimeout(wieder);wieder=setTimeout(()=>{if(S)$('top').textContent=kopfzeile()},2600)};
   b.onpointerenter=()=>{if(!b.disabled&&!zu)vorschau(d)};b.onpointerleave=()=>vorschau(null);
   b.onfocus=()=>{if(b.matches(':focus-visible'))vorschau(d)};b.onblur=()=>vorschau(null);
 });
 addEventListener('keydown',e=>{
   if(view!=='spiel'||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
   const d={ArrowLeft:0,ArrowRight:1,ArrowUp:2}[e.key];
-  if(d!=null){e.preventDefault();if(!e.repeat)wahl(d)}
+  if(d==null)return;
+  e.preventDefault();
+  if(!$('info').hidden)infoZu();else if(!e.repeat)wahl(d);
 });
 
 const WARUM={niemand:'Um sechs hattest du kaum noch Macht.',balkon:'Ihr habt Dieters Liste gemeinsam zerrissen.',nachbarn:'Frau Wischnewski durfte nachts telefonieren.',schimmel:'Der Schimmel hat Stimmrecht bekommen.',tagt:'Alle Werte haben bis sechs Uhr gehalten.',liste:'Du bist auf der Liste ganz nach oben gerückt.',rein:'Mindestens vier Leute sind gestrichen.'};
@@ -1201,11 +1255,11 @@ function sammlung(von){
   if(!u.hidden)u.innerHTML=`${svg('pu')}<h3>Urkunde</h3><p>Du hast alle ${ids.length} Enden erlebt und überlebt. Zum Dank wirst du dort verewigt, wo es wirklich zählt.</p><ul>${[['Klo','Micha, im Wechsel mit seinem Gewissen'],['Herd','Du','du'],['Dusche','Ulla, seit 1984 geplant'],['Müll','Acht Milliarden Menschen, abwechselnd'],['Kühlschrank','Jonas, nur seine Hafermilch'],['Treppenhaus','Dieter, freiwillig und ohne Liste'],['Bad','Der Schimmel, in Selbstverwaltung'],['Fragen dazu','Thorsten']].map(([a,b,c])=>`<li class="${c||''}"><b>${a}</b><span>${b}</span></li>`).join('')}</ul><p>Gezeichnet: der Putzplan</p>`;
   zeig('samml');$('samml').scrollTop=0;
 }
-const start=()=>{neu();merk();zeig('spiel');mal();ton(330,.12,'triangle',.08,440)};
-const laeuft=()=>S&&!S.aus&&S.st===(M.stufe||'plenum');
+const start=()=>{M.stufe=gewaehlt();neu();merk();zeig('spiel');mal();ton(330,.12,'triangle',.08,440)};
+const laeuft=()=>S&&!S.aus&&S.st===gewaehlt();
 function stufig(){
   moos();$('blase').hidden=true;
-  const a=M.stufe||'plenum',t=$('s-t');
+  const a=gewaehlt(),t=$('s-t');
   for(const b of $('stufe').children)b.setAttribute('aria-pressed',b.dataset.s===a);
   document.querySelectorAll('.haus [data-wer]').forEach(e=>e.classList.toggle('weg',!!S?.raus?.includes(e.dataset.wer)));
   if(laeuft()){t.textContent=`Deine Nacht steht bei ${zeit(S.n)} Uhr. `;delete vorn.dataset.sicher;vorn.textContent='Von vorn anfangen';t.append(vorn)}
@@ -1214,7 +1268,7 @@ function stufig(){
 }
 const vorn=document.createElement('button');vorn.id='b-vorn';
 vorn.onclick=()=>{if(vorn.dataset.sicher)start();else{vorn.dataset.sicher=1;vorn.textContent='Wirklich? Dann noch mal tippen.'}};
-$('stufe').innerHTML=Object.keys(STUFEN).map(i=>`<button data-s="${i}">${STUFEN[i].n}</button>`).join('');
+$('stufe').innerHTML=Object.keys(STUFEN).map(i=>`<button type="button" data-s="${i}">${STUFEN[i].n}</button>`).join('');
 $('stufe').onclick=e=>{const b=e.target.closest('button');if(b){M.stufe=b.dataset.s;merk();stufig()}};
 $('b-los').onclick=()=>{if(laeuft()){zeig('spiel');mal()}else start()};
 $('b-haus').onclick=ausSpiel(()=>zeig('start'));$('b-stufe').onclick=()=>zeig('start');
@@ -1304,35 +1358,25 @@ document.querySelector('.deko').innerHTML=`<defs><pattern id="fl" width="46" hei
 <g class="plakat" transform="translate(26 124) rotate(-3)"><rect width="150" height="200" fill="#ffa04d"/><circle cx="75" cy="76" r="48" fill="none" stroke="${I}" stroke-width="9"/><path d="M44 126L75 22l31 104M34 90h82" fill="none" stroke="${I}" stroke-width="9"/><path d="M22 160h106M22 178h70" stroke="${I}" stroke-width="7"/></g>
 <svg class="plakat" x="100%" y="112" overflow="visible"><g transform="translate(-190 0) rotate(3)"><rect width="156" height="196" fill="#c9b3ff"/><g fill="none" stroke="${I}" stroke-width="7" stroke-linecap="round"><path d="M20 70q30-30 58 0t58-10M78 70q-20 40-50 46M78 70q30 30 20 62M50 102q30 10 50 0t36 20"/></g><g fill="${I}"><circle cx="20" cy="70" r="8"/><circle cx="78" cy="70" r="10"/><circle cx="136" cy="60" r="7"/><circle cx="28" cy="116" r="7"/><circle cx="98" cy="132" r="8"/><circle cx="136" cy="122" r="6"/></g><path d="M22 164h110" stroke="${I}" stroke-width="7"/></g></svg>`;
 
-/* ---------- Gespeichertes laden ---------- */
-/* Alte Spielstände auf den aktuellen Stand bringen. Beschädigte werden verworfen, statt das Spiel zu blockieren. */
-function heil(l){
-  try{
-    if(![l.q,l.deck,l.log].every(Array.isArray))return null;
-    if(!l.v){ /* erste Fassung: ein Härtegrad, keine Macht, kürzeres Finale */
-      Object.assign(l,{v:2,st:'plenum',m:20});
-      if(l.boss){const i=['b1','b2','b3','b4','b6','b5','f1'].indexOf(l.cur==='b3m'?'b3':l.cur);l.boss=i+1;l.n=NACHT+i}
-    }
-    const vorgabe={fl:{},haus:{},vt:{},vz:0,blind:0,gleit:0,lam:false,raus:[],rang:null,boss:0,folge:{},zwi:null,zuege:l.log.length,frisch:1,dieb:KLAUZEIT.filter(n=>l.n>=n).length};
-    for(const i in vorgabe)l[i]??=vorgabe[i];
-    if(l.cur==='suppe'&&l.fl.suppe)l.cur='rettung'; /* hieß in einer früheren Fassung so */
-    l.deck=l.deck.filter(i=>K[i]);l.q=l.q.filter(x=>K[x?.id]);
-    if(!FRAGEN[l.zwi])l.zwi=null;
-    return K[l.cur]&&STUFEN[l.st]&&[...'nkeswm'].every(a=>Number.isFinite(l[a]))?l:null;
-  }catch{return null}
-}
+/* ---------- Start ---------- */
 const boot=()=>{
-  M.enden=[...new Set(Array.isArray(M.enden)?M.enden:[])].filter(i=>E[i]);
-  if(!STUFEN[M.stufe])delete M.stufe;
-  const l=heil(M.lauf);
-  if(M.runden==null){M.runden=M.enden.length;M.letzt=M.enden.at(-1);M.gesehen={};if(M.runden||l)for(const i of ALT)M.gesehen[i]=1}
-  M.gesehen||={};
-  if(!M.erkl||typeof M.erkl!=='object')M.erkl={};
-  M.schimmel??=M.enden.includes('schimmel')?1:0;
-  tonbild();
-  if(l&&!l.aus)S=l;
+  let r={};
+  try{lies();r=JSON.parse(gespeichert)}catch{}
+  if(!r||typeof r!=='object')r={};
+  const l=heil(r.lauf);
+  for(const i in M)delete M[i];
+  Object.assign(M,gedaechtnis(r,l));
+  tonbild();S=l;
   zeig('start',false);
 };
+/* Zwei offene Tabs: Wer zurückkommt, spielt mit dem weiter, was zuletzt gespeichert wurde, statt es zu überschreiben */
+function abgleich(){
+  if(document.hidden||zu)return;
+  let t;try{t=localStorage.getItem(KEY)}catch{return}
+  if(t!==gespeichert)boot();
+}
+addEventListener('visibilitychange',abgleich);
+addEventListener('storage',e=>{if(e.key===KEY||e.key===null)abgleich()});
 boot();
 }
 </script>

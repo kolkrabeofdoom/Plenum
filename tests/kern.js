@@ -5,7 +5,7 @@ module.exports=function(pfad,opt={}){
   const s=h.slice(h.lastIndexOf('<script>')+8,h.lastIndexOf('</script>'));
   const cut=s.indexOf('/* ---------- Ton ---------- */');
   if(cut<0)throw Error('Marke nicht gefunden');
-  const namen=['neu','tu','wirkt','zieh','zeit','zens','amtlich','zeile','K','F','E','M','N','STUFEN','POOL','NAMEN','LISTE','FEST','ALT','NACHT','VMAX','KLAUZEIT','foto','bild','FOTO','AMT','FLOSKEL','top_','misch'];
+  const namen=['neu','tu','wirkt','zieh','zeit','zens','amtlich','zeile','K','F','E','M','N','STUFEN','POOL','NAMEN','LISTE','FEST','ALT','NACHT','VMAX','KLAUZEIT','foto','bild','FOTO','AMT','FLOSKEL','top_','misch','heil','gedaechtnis','FRAGEN','MERKER'];
   const code=s.slice(0,cut)+`\n;globalThis.__k={${namen.map(n=>`${n}:typeof ${n}==='undefined'?undefined:${n}`).join(',')},get S(){return S},set S(x){S=x}}}`;
   const ctx={console,localStorage:{getItem:()=>opt.speicher||null,setItem(){}} ,document:{getElementById:()=>null}};
   if(opt.Date)ctx.Date=opt.Date;

@@ -23,7 +23,7 @@ Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen
 
 ## Was drinsteckt
 
-- 145 Karten und 17 Enden, fünf davon sind sogar schön
+- 157 Karten und 17 Enden, fünf davon sind sogar schön
 - vier Härtegrade: Lesekreis, Plenum, Kronstadt und Dieters Liste
 - ein Haus, das sich an die letzte Nacht erinnert
 - ein Protokoll zum Kopieren, je nach Schriftführer im Polizeideutsch

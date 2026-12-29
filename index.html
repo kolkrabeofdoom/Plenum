@@ -648,8 +648,8 @@ r_balkon:['di','Ich mache keine Listen mehr. Das hier ist nur der Einkauf. Hafer
   ['Jonas?',{w:7,s:-7},'Dieter sagt, das sei ein Tippfehler. Jonas schläft heute woanders.'],['Guter Dieter',{k:8,w:-7},'Dieter gelobt. Er hat es in ein Heft geschrieben, nicht in eine Liste.']]
 });
 F.fo={n:'Das Gruppenfoto',s:'leicht überarbeitet',c:'#8ccdf2',b:''};
-const LISTE=['th','jo','ma','ul','le','wi','hu','ka','sc'];
-const NAMEN={th:/Thorstens?/g,jo:/Jonas|JONAS/g,ma:/Majas?/g,ul:/Ullas?/g,le:/\bLeas?\b/g,wi:/Frau Wischnewskis?/g,hu:/\bHund\b|Bakunins?/g,ka:/\bKatze\b|Foucaults?/g,sc:/Schimmels?/g,di:/Dieter(?:chen|s)?/g,du:/Moderation(?:sstuhl)?/g};
+const LISTE=['th','jo','ma','ul','le','wi','hu','ka','sc','us','do'];
+const NAMEN={th:/Thorstens?/g,jo:/Jonas|JONAS/g,ma:/Majas?/g,ul:/Ullas?/g,le:/\bLeas?\b/g,wi:/Frau Wischnewskis?/g,hu:/\bHund\b|Bakunins?/g,ka:/\bKatze\b|Foucaults?/g,sc:/Schimmels?/g,us:/Usagis?/g,do:/Dörtes?/g,di:/Dieter(?:chen|s)?/g,du:/Moderation(?:sstuhl)?/g};
 /* Wer gestrichen ist, wird überall geschwärzt, auch rückwirkend */
 const zens=t=>(S?.raus||[]).reduce((x,i)=>x.replace(NAMEN[i],m=>'█'.repeat(Math.min(m.length,8))),t);
 function foto(raus){
@@ -658,7 +658,7 @@ function foto(raus){
   return `<svg viewBox="0 0 440 184" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${[1,3,0,4,2].map(p).join('')}</svg>`;
 }
 /* Führt Micha das Protokoll, rutscht es Eintrag für Eintrag ins Polizeideutsch */
-const AMT=[[/Thorsten(s?)\b/g,'T.','männlich, Vollbart'],[/Jonas()\b/g,'J.','Mütze, rot'],[/Maja(s?)\b/g,'M.','Wortführerin'],[/Ulla(s?)\b/g,'U.','amtsbekannt seit 1981'],[/Lea(s?)\b/g,'L.','Haare blau'],[/Dieter(s?)\b/g,'D.','Selbstanzeige liegt vor'],[/Frau Wischnewski(s?)\b/g,'Frau W.','bewaffnet mit Suppe'],[/Bakunin(s?)\b/g,'B.','unangeleint'],[/Foucault(s?)\b/g,'F.','verweigert die Aussage'],[/Micha(s?)\b/g,'Kollege M.',''],[/Behrens()\b/g,'Chef','']];
+const AMT=[[/Thorsten(s?)\b/g,'T.','männlich, Vollbart'],[/Jonas()\b/g,'J.','Mütze, rot'],[/Maja(s?)\b/g,'M.','Wortführerin'],[/Ulla(s?)\b/g,'U.','amtsbekannt seit 1981'],[/Lea(s?)\b/g,'L.','Haare blau'],[/Dieter(s?)\b/g,'D.','Selbstanzeige liegt vor'],[/Frau Wischnewski(s?)\b/g,'Frau W.','bewaffnet mit Suppe'],[/Bakunin(s?)\b/g,'B.','unangeleint'],[/Foucault(s?)\b/g,'F.','verweigert die Aussage'],[/Usagi(s?)\b/g,'Us.','Haare wie Ohren'],[/Dörte(s?)\b/g,'Dö.','erstattet Anzeige gegen Flyer'],[/Micha(s?)\b/g,'Kollege M.',''],[/Behrens()\b/g,'Chef','']];
 const FLOSKEL=[['',''],['',' Keine besonderen Vorkommnisse.'],['Sodann: ',''],['',' Widerstand wurde nicht geleistet.'],['',' Dem Verfasser wurde ein Keks angeboten. Der Keks wurde sichergestellt.'],['Eigene Wahrnehmung: ',''],['',' Der Verfasser musste lachen (dienstlich).'],['',' Rädelsführer: unklar. Vermutlich die Katze.'],['Lage: ',' Verstärkung nicht erforderlich.'],['',' Anmerkung: Es ist eigentlich sehr schön hier.'],['Sodann: ',' Der sichergestellte Keks ist aufgegessen.'],['',' Bitte diesen Bericht nicht dem Chef zeigen.']];
 function amtlich(t,i){
   if(!i)return t;
@@ -673,9 +673,41 @@ const zeile=l=>amtlich(zens(l[1]),l[2]);
 const FOTO={liste:['th','jo','ma','ul'],rein:['th','jo','ma','ul','di'],balkon:[]};
 const bild=(x,raus)=>x==='foto'?foto(raus):svg(x,raus?.includes(x)?'class="weg"':'');
 
-const FEST=['mi1','wi1','in1','sc1'];
+/* ---------- Usagi, Dörte und die Band „Einvernehmlich Laut“ ---------- */
+karten({
+us1:['us','Ich will nur spielen. Drei Akkorde, zwanzig Minuten. Wir heißen „Einvernehmlich Laut“ und fragen vor jedem Refrain.',
+  ['Spielt!',{w:8,s:-9},'Konzert zugesagt. Dörte hat sich gemeldet, bevor der Satz zu Ende war.',{dann:'do1',in:3}],['Kommt auf die Liste',{s:8,w:-8},'Das Konzert ist jetzt TOP 9. Wir sind bei TOP 1.',{dann:'do1',in:3}]],
+do1:['do','Ich hab den Konzertflyer analysiert. Darauf ist eine Gitarre. Mit einem HALS. Muss ich das wirklich noch ausführen?',
+  ['Führ es aus',{k:7,s:-10},'Dörte führt es aus. Die Gitarre möchte seitdem anonym bleiben.',{dann:'us2',in:3}],['Das ist eine Gitarre',{s:8,k:-8},'„Das ist eine Gitarre.“ Das sagen sie alle, sagt Dörte.',{dann:'us2',in:3}]],
+us2:['us','So. Der Flyer ist jetzt leer. Nur weißes Papier. Dörte sagt, die Leere sei bezeichnend.',
+  ['Leer aufhängen',{w:8,k:-7},'Leerer Flyer hängt. 60 Leute haben zugesagt. So viele waren es noch nie.',{dann:'do2',in:4}],['Dörte macht den Flyer',{k:8,s:-8},'Dörtes Flyer hat vier Seiten, einzeilig. In Fußnote 11 steht, dass ein Konzert ist.',{dann:'do2',in:4}]],
+do2:['do','Ich bin nur zur Beobachtung hier. In der ersten Reihe stehe ich zufällig. Und die Texte kann ich auswendig, weil ich sie widerlegen muss.',
+  ['Mitsingen lassen',{k:10,s:-9},'Dörte singt mit. Fehlerfrei. Für die Akten.'],['Ans Mikro mit ihr',{w:9,s:-8,m:-6},'Dörte brüllt drei Minuten ins Mikro. Bester Song des Abends. Sie distanziert sich davon.']],
+strophe:['do','Dritte Strophe: „Ich koch dir Suppe, wenn du traurig bist.“ Fürsorge als Herrschaftstechnik! Und wer spült den Topf?',
+  ['Usagi spült',{k:8,s:-7},'Usagi spült den Topf. So steht es auch in Strophe vier. So weit hatte Dörte nie gehört.'],['Text streichen',{s:6,w:-8},'Das Lied ist jetzt instrumental. Dörte hört trotzdem etwas heraus.']],
+hey:['us','Elf Leute haben unseren Songtext gegengelesen. Übrig ist: „Hey“.',
+  ['„Hey“ ist doch gut',{s:7,w:-7},'Der Song heißt jetzt „Hey“. Dörte fragt, wer da eigentlich als Subjekt angerufen wird.'],['Nehmt den alten Text',{w:8,k:-8},'Der alte Text ist wieder drin. Er ist gegen das Patriarchat. Dörte vermutet Tarnung.']],
+lesart:['do','Was die Band gemeint hat, ist egal. Der Autor ist tot. Es zählt, was ich lese. Und ich lese ganz furchtbare Sachen.',
+  ['Dann lies was anderes',{s:9,k:-8},'Dörte liest jetzt die Haferflockenpackung. Auch schlimm.'],['Rettet den Autor!',{k:7,s:-8},'Autor wiederbelebt. Er heißt Usagi und sagt, es gehe um Konsens. Er wird als Quelle nicht zugelassen.']],
+check:['us','Soundcheck, nur ganz kurz. Eins. Zwei. (Im ganzen Viertel geht das Licht an.)',
+  ['Lauter!',{w:9,s:-11},'Soundcheck beendet. Behrens hat draußen mitgewippt. Dienstlich.'],['Über Kopfhörer',{s:7,w:-7},'Punk über Kopfhörer. Elf Leute springen stumm durch die Küche.']],
+konzept:['us','Wir haben ein Awareness-Team, Ohrstöpsel, Kinderbetreuung, Gebärdensprache und Eintritt nach Selbsteinschätzung. Was fehlt Dörte denn noch?',
+  ['Frag sie',{k:8,s:-9},'Usagi hat gefragt. So viel Rücksicht, sagt Dörte, sei auch eine Machtdemonstration.'],['Nichts. Spielt!',{w:8,k:-7},'Es wird gespielt. Dörte protestiert direkt vor der Bühne. Im Takt.']],
+hinten:['do','Und dann diese Schlagzeugerin! Die einzige Frau, die ich sehe, und wo sitzt sie? HINTEN.',
+  ['Bühne umdrehen',{k:6,s:-7},'Schlagzeug vorn, Band mit dem Rücken zum Publikum. Dörte: Typisch, sie wenden sich ab.'],['Die schreibt alle Songs',{w:7,k:-7},'Die Schlagzeugerin schreibt alle Songs und hat die Band gegründet. Dörte nennt das unbezahlte Mehrarbeit.']],
+l_us:['di','Usagi. Drei Akkorde. Keiner davon marxistisch.',
+  ['Streichen',{k:-7,s:7,m:9},'Usagi gestrichen. Es ist sehr still. Dörte sitzt vor der leeren Bühne und wippt.',{raus:'us'}],['Usagi bleibt',{w:7,s:-7,m:-6},'Usagi bleibt. Dieter hat sich Ohrstöpsel geben lassen, Größe M wie Marx.',{rang:1}],'us'],
+l_do:['di','Dörte. Sie findet meine Fehler, bevor ich sie gemacht habe.',
+  ['Streichen',{k:-7,w:-5,m:9},'Dörte gestrichen. Der Flyer hängt unkommentiert. Usagi starrt ihn an und findet ihn plötzlich auch problematisch.',{raus:'do'}],['Dörte bleibt',{k:7,s:-6,m:-6},'Dörte bleibt. Usagi hat sie verteidigt. So genau hört ihm sonst keiner zu.',{rang:1}],'do']
+});
+F.us={n:'Usagi',s:'will nur seine Band spielen lassen',c:'#8ccdf2',b:`<g transform="translate(16 15) scale(.84 .74)"><path d="M72 44C52 24 48-2 62-14c16 6 26 26 28 48ZM128 44c20-20 24-46 10-58-16 6-26 26-28 48Z" fill="#ff5fa2"/><path d="M76 30C66 16 62 4 64-3M124 30c10-14 14-26 12-33" stroke-width="3"/></g>`+bust('#17131a','<path d="M66 128l-8 44M134 128l8 44" stroke="#fff" stroke-width="3" stroke-dasharray="1 9"/><path d="M80 158h40" stroke="#ffe04a" stroke-width="7"/>')
+ +`<path d="M66 50c6-20 62-20 68 0-20-8-48-8-68 0Z" fill="${I}"/><path d="M71 66l19 3M129 66l-19 3" stroke-width="5"/>${eye(77,4.5)}${nase}<path d="M84 104q8 8 18 6t16-10"/><circle cx="92" cy="110" r="3" fill="#ffe04a" stroke-width="2"/><path d="M138 82q11 2 9 12-2 8-11 6" stroke-width="3.500"/><circle cx="142" cy="104" r="4" stroke-width="3"/><g transform="rotate(24 164 120)"><path d="M156 60h14v120h-14Z" fill="#c4562a"/><path d="M151 34h24l-3 28h-18Z" fill="#e5352b"/><path d="M156 78h14M156 94h14M156 110h14M156 126h14" stroke-width="3"/><path d="M147 40h5M147 51h6M174 40h5M173 51h6" stroke-width="5"/></g>`};
+F.do={n:'Dörte',s:'liest zwischen den Zeilen, auch wo keine sind',c:'#b6e35a',b:`<path d="M52 112C40 20 66 4 100 4s60 16 48 108Z" fill="#8a2f4f"/>`+bust('#7a5bd0','<path d="M80 116h40v18c-10 9-30 9-40 0Z" fill="#7a5bd0"/>')
+ +`<path d="M60 58C58 14 142 14 140 58Z" fill="#8a2f4f"/><path d="M70 62q10-3 20 3M108 56q12-10 24-2" stroke-width="5"/><path d="M66 70h30v18H70ZM104 70h30l-4 18h-26Z" fill="#fff"/><path d="M96 75h8"/>${eye(79,4)}${nase}<path d="M86 109q14-8 28 0"/><g transform="rotate(-7 40 140)"><path d="M4 110h58v68H4Z" fill="#ffe04a"/><path d="M12 121h32" stroke-width="6"/><path d="M22 168l22-26" stroke="#c4562a" stroke-width="7"/><circle cx="21" cy="164" r="9" fill="#e5352b" stroke-width="4"/></g><path d="M66 158l22 16" stroke-width="11"/><circle cx="50" cy="146" r="20" fill="#dff1fb" fill-opacity=".72"/><path d="M39 140q5-8 13-7" stroke="#fff" stroke-width="4"/>`};
+
+const FEST=['mi1','wi1','in1','sc1','us1'];
 /* Diese Karten kommen nur über Auslöser, nie aus dem Stapel. Das $ am Ende ist wichtig: „spaet“ darf nicht auch „spaeter“ treffen. */
-const AUSLOESER=/^(a1|a1b|a2|th[23]|mi\d|wi\d|in\d|sc\d|st2|macht|kruemel|rettung|spaet|weg2?|l_\w+|r_\w+|b\d[lm]?|f1)$/;
+const AUSLOESER=/^(a1|a1b|a2|th[23]|mi\d|wi\d|in\d|sc\d|us\d|do\d|st2|macht|kruemel|rettung|spaet|weg2?|l_\w+|r_\w+|b\d[lm]?|f1)$/;
 const POOL=Object.keys(K).filter(i=>!AUSLOESER.test(i));
 const NACHT=24, VMAX=8;
 /* Kekse wiegen schwerer als der Rest, und dreimal pro Nacht verschwinden welche */

@@ -7,7 +7,7 @@ const dop=Object.entries(ids).filter(([,v])=>v.length>1);
 console.log('Karten im Quelltext',Object.values(ids).flat().length,'| im Spiel',Object.keys(K).length,'| im Stapel',POOL.length);
 console.log('Doppelte IDs:',JSON.stringify(dop,null,1));
 // Erreichbarkeit: Stapel, feste Warteschlange, Ketten
-const start=new Set([...POOL,'a1','a1b','a2','macht','mi1','wi1','in1','sc1','b1','b2','b2l','b3','b3m','b4','b5','b6','f1','r_strom','kruemel','spaet','weg','weg2','l_0','l_d',...k.LISTE.map(x=>'l_'+x)]);
+const start=new Set([...POOL,'a1','a1b','a2','macht','mi1','wi1','in1','sc1','us1','b1','b2','b2l','b3','b3m','b4','b5','b6','f1','r_strom','kruemel','spaet','weg','weg2','l_0','l_d',...k.LISTE.map(x=>'l_'+x)]);
 for(const e in E){const r={nachbarn:'r_sieg',tagt:'r_sieg'}[e]||'r_'+e;if(K[r])start.add(r);else console.log('FEHLT Erinnerung für',e)}
 if(roh.includes("S.cur='suppe'"))start.add('suppe');if(roh.includes("S.cur='rettung'"))start.add('rettung');
 let n;do{n=start.size;for(const i of [...start])for(const d of[2,3]){const x=K[i]?.[d]?.[3];if(x?.dann)start.add(x.dann)}}while(n!==start.size);

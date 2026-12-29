@@ -2,13 +2,13 @@
 
 **[Jetzt spielen](https://kolkrabeofdoom.github.io/Plenum/)**, direkt im Browser, auch auf dem Handy.
 
-Ein satirisches Wischkartenspiel über die letzte Nacht in einem besetzten Haus. Um 19 Uhr beginnt das Plenum, um 6 Uhr kommt die Räumung. Dazwischen liegen Thorstens kurze Verständnisfrage, ein Schimmel mit Stimmrecht und der Putzplan, der seit 1997 hier hängt.
+Ein satirisches Wischkartenspiel über die letzte Nacht in einem besetzten Haus. Um 19 Uhr beginnt das Plenum, um 6 Uhr kommt die Räumung. Dazwischen liegen Thorstens kurze Verständnisfrage, ein Schimmel mit Stimmrecht, eine Punkband, die nur spielen will, und der Putzplan, der seit 1997 hier hängt.
 
 Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft auch am Rechner.
 
 ![Startbild, Dieter und der Putzplan](bilder/plenum.png)
 
-> **Zu den Grafiken:** Das sind erst mal Platzhalter. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade in einem Häuschen am Meer. Richtige Bilder sind vertagt. Kommen wieder.
+> **Zu den Grafiken:** Alles Platzhalter, vor allem die Figuren. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade am IJsselmeer. Richtige Bilder sind vertagt. Kommen wieder.
 
 ## Spielen
 
@@ -18,13 +18,59 @@ Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder `index.h
 - **Nach oben wischen:** vertagen. Kostet Schlaf, und zwar jedes Mal mehr.
 - **Konsens, Kekse, Schlaf und Revolution** dürfen nie leer und nie voll sein.
 - **Macht** darf leer sein, aber nie voll. Sonst bist du der Staat.
+- **Nach jedem Zug** zeigen Pfeile, was gestiegen und was gesunken ist.
+- **Ein Symbol antippen:** Dann steht da, was es bedeutet und was ihm hilft.
+
+In der ersten Nacht stellt Thorsten ein paar kurze Verständnisfragen. Das ist die Spielanleitung. Man kann ihn abstellen, was im echten Leben noch niemandem gelungen ist. Nur in Kronstadt erklärt niemand etwas.
 
 Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen nur im eigenen Browser.
 
+## Wer hier wohnt
+
+Wie sie gerade aussehen, ist vorläufig, siehe oben. Am IJsselmeer gibt es viel Wind, aber keinen Zeichentisch.
+
+### Im Haus
+
+- **Maja** führt die Redeliste und seufzt inzwischen hörbar.
+- **Thorsten** hat nur eine kurze Verständnisfrage.
+- **Ulla** wohnt hier seit 1981 und hat alles schon mal besetzt.
+- **Jonas** liest gerade Deleuze. Seite 9, seit drei Jahren.
+- **Lea**, 19, erklärt den Aufstand in zehn Kacheln.
+- **Dieter** ist die K-Gruppe. Vier Mitglieder, drei Fraktionen, eine Liste.
+- **Micha** ist neu dabei, sehr hilfsbereit und hat eine auffallend amtliche Handschrift.
+- **Usagi** will nur seine Band spielen lassen.
+- **Dörte** liest zwischen den Zeilen, auch wo keine sind. Am liebsten bei Usagi.
+- **Hamas-Anna** studiert Soziologie, rein theoretisch. Dieters politische Ziehtochter, mag Regenbögen, Einhörner und leider auch die Hamas.
+- **Arthur** ist antideutsch und immer pünktlich. Annas Erzfeind. Mehr ist da nicht, sagen beide, ohne dass jemand gefragt hätte.
+- **Foucault**, die Katze, sieht alles.
+- **Bakunin**, der Hund, lehnt Leinen ab.
+- **Der Schimmel** im Badezimmer ist dezentral organisiert.
+
+### Möbel mit Meinung
+
+- **Der Putzplan** hängt hier seit 1997. Endgegner.
+- **Der Moderationsstuhl** ist nur ein Stuhl. Behauptet er.
+- **Der Kühlschrank** ist im Prinzip vergesellschaftet.
+- **Der Spiegel im Flur** zeigt ein Ich, ohne Gewähr.
+- **Das Gruppenfoto** wird gelegentlich überarbeitet.
+
+### Von draußen
+
+- **Frau Wischnewski**, 78, erster Stock, hat 1972 einen Mietstreik organisiert und merkt sich alles.
+- **Behrens** ist Einsatzleiter, mit Megafon.
+- **Dr. von Hoheneck** kommt von der Urban Living Invest GmbH und liebt unsere Energie.
+- **Der Kapitalismus** hat für alles Verständnis.
+- **Ein Gespenst** ist eine fixe Idee und spukt im Kopf.
+
+Außerdem sind da noch Noa und Karim. Die spielen im Keller Kicker und möchten da bitte nicht reingezogen werden.
+
+Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutlich selbst mal in einem Plenum. Bei Anna und Arthur lacht das Spiel über Leute, die in einer deutschen Küche Nahostkonflikt spielen. Den Menschen dort wünscht es Frieden, und Anna eine Vorlesung.
+
 ## Was drinsteckt
 
-- 157 Karten und 17 Enden, fünf davon sind sogar schön
+- 178 Karten, 24 Figuren und 17 Enden. Fünf Enden sind sogar schön.
 - vier Härtegrade: Lesekreis, Plenum, Kronstadt und Dieters Liste
+- jede Nacht drei von sechs Geschichten in Fortsetzungen
 - ein Haus, das sich an die letzte Nacht erinnert
 - ein Protokoll zum Kopieren, je nach Schriftführer im Polizeideutsch
 
@@ -47,7 +93,3 @@ Eingebettet sind [Londrina Solid](https://github.com/marcelommp/Londrina-Typefac
 Das Spiel steht unter der [GNU Affero General Public License, Version 3](LICENSE). Du darfst es nutzen, verändern und weitergeben, auch als Angebot im Netz. Wer eine veränderte Fassung weitergibt oder online anbietet, muss deren Quelltext unter derselben Lizenz offenlegen. Eigentum bleibt also möglich, es muss nur alle reinlassen.
 
 Die Schriften behalten ihre eigene Lizenz, siehe oben.
-
-## Figuren
-
-Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutlich selbst mal in einem Plenum.

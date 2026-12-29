@@ -2,7 +2,7 @@
 const lade=require('./kern.js');const pfad=process.argv[2]||require('path').join(__dirname,'../index.html'),N=+(process.argv[3]||6000);
 let std=20;class D extends Date{constructor(...a){a.length?super(...a):super(2026,11,28,std,7)}}
 const k=lade(pfad,{Date:D});const {K,F,E,STUFEN,NACHT}=k;const fehler={};
-const NAME={th:/Thorsten/,jo:/Jonas|JONAS/,ma:/Maja/,ul:/Ulla/,le:/\bLea\b/,wi:/Wischnewski/,hu:/\bHund\b|Bakunin/,ka:/\bKatze\b|Foucault/,sc:/Schimmel/,di:/Dieter/,us:/Usagi/,do:/Dörte/};
+const NAME={th:/Thorsten/,jo:/Jonas|JONAS/,ma:/Maja/,ul:/Ulla/,le:/\bLea\b/,wi:/Wischnewski/,hu:/\bHund\b|Bakunin/,ka:/\bKatze\b|Foucault/,sc:/Schimmel/,di:/Dieter/,us:/Usagi/,do:/Dörte/,an:/\bAnna/,ar:/\bArthur/};
 const f=(art,info)=>{(fehler[art]||={n:0,bsp:new Set()}).n++;if(fehler[art].bsp.size<6)fehler[art].bsp.add(info)};
 const enden={},gesehen={},laengen=[];
 for(let g=0;g<N;g++){

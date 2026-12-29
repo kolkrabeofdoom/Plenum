@@ -15,13 +15,14 @@ Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft a
 Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder `index.html` herunterladen und im Browser öffnen: Das ganze Spiel steckt in dieser einen Datei. Es lädt nichts nach und braucht weder Installation noch Netz.
 
 - **Links oder rechts wischen:** antworten. Knöpfe und Pfeiltasten gehen auch.
+- **Antwort länger halten oder Karte ein Stück ziehen:** nur gucken. Punkte zeigen, was sich bewegen würde, aber nicht, wohin.
 - **Nach oben wischen:** vertagen. Kostet Schlaf, und zwar jedes Mal mehr.
 - **Konsens, Kekse, Schlaf und Revolution** dürfen nie leer und nie voll sein.
 - **Macht** darf leer sein, aber nie voll. Sonst bist du der Staat.
 - **Nach jedem Zug** zeigen Pfeile, was gestiegen und was gesunken ist.
 - **Ein Symbol antippen:** Dann steht da, was es bedeutet und was ihm hilft.
 
-In der ersten Nacht stellt Thorsten ein paar kurze Verständnisfragen. Das ist die Spielanleitung. Man kann ihn abstellen, was im echten Leben noch niemandem gelungen ist. Nur in Kronstadt erklärt niemand etwas.
+Wer neu ist, fängt im Lesekreis an. In der ersten Nacht stellt Thorsten ein paar kurze Verständnisfragen. Das ist die Spielanleitung. Man kann ihn abstellen, was im echten Leben noch niemandem gelungen ist. Nur in Kronstadt erklärt niemand etwas.
 
 Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen nur im eigenen Browser.
 
@@ -74,12 +75,16 @@ Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutli
 - ein Haus, das sich an die letzte Nacht erinnert
 - ein Protokoll zum Kopieren, je nach Schriftführer im Polizeideutsch
 
+## Datenschutz
+
+Keine Cookies, keine Statistik, kein Konto. Die Seite verbietet sich per Content Security Policy selbst jede Verbindung nach draußen. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Vertrauen ist gut, sagt Dieter und holt die Liste.
+
 ## Tests
 
 Die Tests lesen die Spiellogik direkt aus `index.html`. Nötig ist nur Node.js, keine weiteren Pakete.
 
 ```sh
-npm test          # Kartendaten prüfen, dann 6000 Zufallspartien mit Prüfregeln
+npm test          # Kartendaten, 6000 Zufallspartien, 6000 zerstörte Spielstände
 npm run enden     # Wie gut ist jedes Ende erreichbar, wenn man darauf spielt?
 npm run balance   # Gewinnquoten je Härtegrad und Spielweise
 ```

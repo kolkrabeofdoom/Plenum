@@ -8,7 +8,7 @@ Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft a
 
 ![Startbild, Kropotkin und der Putzplan](bilder/plenum.png)
 
-> **Zu den Grafiken:** Das Haus auf dem Startbild steht, die Figuren auf den Karten sind noch Platzhalter. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade am IJsselmeer. Die übrigen Bilder sind vertagt. Kommen wieder.
+> **Zu den Grafiken:** Die Platzhalter sind ausgezogen. Das Haus und alle Figuren haben jetzt richtige Bilder. Der Kolkrabe ist vom IJsselmeer zurück und seitdem arbeitslos.
 
 ## Spielen
 
@@ -27,8 +27,6 @@ Wer neu ist, fängt im Lesekreis an. In der ersten Nacht stellt Thorsten ein paa
 Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen nur im eigenen Browser.
 
 ## Wer hier wohnt
-
-Wie sie gerade aussehen, ist vorläufig, siehe oben. Am IJsselmeer gibt es viel Wind, aber keinen Zeichentisch.
 
 ### Im Haus
 
@@ -76,7 +74,7 @@ Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutli
 - ein Haus, das sich an die letzte Nacht erinnert
 - ein Protokoll zum Kopieren, je nach Schriftführer im Polizeideutsch
 - ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
-- ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Ausreden, und die Band fragt, bevor sie spielt
+- ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Zeit, und die Band fragt, bevor sie spielt
 - ein eigener Song in Dauerschleife, 4:55 Minuten Ska-Punk mit Verständnisfrage. Der Lautsprecher unten rechts stellt ihn ab.
 - Spielregeln, in die nach ein paar Nächten jemand reinkritzelt
 
@@ -102,4 +100,4 @@ Eingebettet sind [Londrina Solid](https://github.com/marcelommp/Londrina-Typefac
 
 Das Spiel steht unter der [GNU Affero General Public License, Version 3](LICENSE). Du darfst es nutzen, verändern und weitergeben, auch als Angebot im Netz. Wer eine veränderte Fassung weitergibt oder online anbietet, muss deren Quelltext unter derselben Lizenz offenlegen. Eigentum bleibt also möglich, es muss nur alle reinlassen.
 
-Die Schriften behalten ihre eigene Lizenz, siehe oben. Der Song „Das Plenum“ ist von der AGPL ausgenommen.
+Die Schriften behalten ihre eigene Lizenz, siehe oben. Der Song „Das Plenum“ und die Bilder sind von der AGPL ausgenommen.

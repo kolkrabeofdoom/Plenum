@@ -1,5 +1,5 @@
 // Statische Prüfung der Kartendaten
-const lade=require('./kern.js');const k=lade(process.argv[2]||require('path').join(__dirname,'../index.html'));const {K,F,E,POOL}=k;
+const lade=require('./kern.js');const k=lade(process.argv[2]);const {K,F,E,POOL}=k;
 const roh=k.skript;const ids={};
 // alle Kartendefinitionen im Quelltext (auch überschriebene)
 for(const m of roh.matchAll(/^([a-z_0-9]+):\['([a-z]+)','((?:[^'\\]|\\.)*)'/gm))if(!(m[1] in E)||F[m[2]]&&/\n  \[/.test(roh.slice(m.index+m[0].length,m.index+m[0].length+6)))(ids[m[1]]||=[]).push(m[2]+': '+m[3].slice(0,60));

@@ -1,5 +1,5 @@
 // Gewinnquoten je Härtegrad und Spielweise, dazu Todesursachen
-const lade=require('./kern.js');const N=+(process.argv[3]||4000);const k=lade(process.argv[2]||require('path').join(__dirname,'../index.html'));const {K,STUFEN,NACHT}=k;const SIEG=['balkon','niemand','nachbarn','tagt','schimmel','frueh'];
+const lade=require('./kern.js');const N=+(process.argv[3]||4000);const k=lade(process.argv[2]);const {K,STUFEN,NACHT}=k;const SIEG=['balkon','niemand','nachbarn','tagt','schimmel','frueh'];
 const suppe=()=>['suppe','rettung'].includes(k.S.cur)&&K[k.S.cur][0]==='wi';
 for(const st of Object.keys(STUFEN)){
   for(const art of ['ohne Vertagen','Vertagen in Not','spät vertagen','vorsichtig']){

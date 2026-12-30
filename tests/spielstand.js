@@ -1,5 +1,5 @@
 // Beschädigte und manipulierte Spielstände: heil() darf nie abstürzen, und was es durchlässt, muss bis zum Ende spielbar sein
-const lade=require('./kern.js');const k=lade(process.argv[2]||require('path').join(__dirname,'../index.html')),N=+(process.argv[3]||6000);const {K,E,STUFEN,NACHT}=k;
+const lade=require('./kern.js');const k=lade(process.argv[2]),N=+(process.argv[3]||6000);const {K,E,STUFEN,NACHT}=k;
 let r=4711;const z=n=>{r=(Math.imul(r,1103515245)+12345)>>>0;return (r>>>8)%n};
 const MUELL=[null,undefined,true,0,-1,1e9,-1e9,.5,NaN,'','x','constructor','__proto__','<img src=x onerror=alert(1)>',[],{},[null],{id:'toString',at:0},['constructor'],'9'.repeat(5000)];
 const fehler=[];let gueltig=0,verworfen=0;

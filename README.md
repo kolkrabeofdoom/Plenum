@@ -12,7 +12,7 @@ Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft a
 
 ## Spielen
 
-Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder `index.html` herunterladen und im Browser öffnen: Das ganze Spiel steckt in dieser einen Datei und braucht weder Installation noch Netz. Für den Song muss [`das-plenum.mp3`](das-plenum.mp3) im selben Ordner liegen. Fehlt er, tagt das Plenum still, was es sonst nie tut.
+Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder beim [aktuellen Release](https://github.com/kolkrabeofdoom/Plenum/releases/latest) „Source code (zip)“ herunterladen, entpacken und `index.html` im Browser öffnen. Das geht ohne Installation und ohne Netz.
 
 - **Links oder rechts wischen:** antworten. Knöpfe und Pfeiltasten gehen auch.
 - **Antwort länger halten oder Karte ein Stück ziehen:** nur gucken. Punkte zeigen, was sich bewegen würde, aber nicht, wohin.
@@ -80,26 +80,36 @@ Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutli
 
 ## Datenschutz
 
-Keine Cookies, keine Statistik, kein Konto. Die Seite verbietet sich per Content Security Policy selbst jede Verbindung nach draußen, nachgeladen wird nur der eigene Song. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Dieter fragt für seine Liste nach deinem Namen. Der bleibt ebenfalls im Browser, und wer schweigt, steht als „verweigert die Aussage“ drauf. Vertrauen ist gut, sagt Dieter und holt den Stift.
+Keine Cookies, keine Statistik, kein Konto. Die Seite lädt nur ihre eigenen Dateien und verbietet sich per Content Security Policy jede Verbindung nach draußen. Sie liegt bei GitHub Pages, und GitHub sieht wie jeder Server die IP-Adressen, die vorbeikommen. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Dieter fragt für seine Liste nach deinem Namen. Der bleibt ebenfalls im Browser, und wer schweigt, steht als „verweigert die Aussage“ drauf. Vertrauen ist gut, sagt Dieter und holt den Stift.
+
+## Aufbau
+
+Kein Framework, kein Build, keine Abhängigkeiten. Was im Ordner liegt, läuft im Browser.
+
+- `karten.js`: Figuren, Karten und Enden. Wer eine Karte schreiben will, braucht nur diese Datei, ganz oben steht, wie es geht.
+- `spiel.js`: Regeln und Oberfläche
+- `index.html` und `stil.css`: Seite und Aussehen
+- `bilder/`, `schriften/` und `das-plenum.mp3`: was man sieht und hört
+- `tests/`: passt auf, dass alles zusammenpasst
 
 ## Tests
 
-Die Tests lesen die Spiellogik direkt aus `index.html`. Nötig ist nur Node.js, keine weiteren Pakete.
+Nötig ist nur Node.js, keine weiteren Pakete.
 
 ```sh
-npm test          # Kartendaten, 6000 Zufallspartien, 6000 zerstörte Spielstände
+npm test          # Dateien, Kartendaten, 6000 Zufallspartien, 6000 zerstörte Spielstände
 npm run enden     # Wie gut ist jedes Ende erreichbar, wenn man darauf spielt?
 npm run balance   # Gewinnquoten je Härtegrad und Spielweise
 ```
 
 ## Schriften
 
-Eingebettet sind [Londrina Solid](https://github.com/marcelommp/Londrina-Typeface) und Atkinson Hyperlegible, beide unter der SIL Open Font License 1.1. Die Lizenztexte liegen in [`lizenzen/`](lizenzen).
+In [`schriften/`](schriften) liegen [Londrina Solid](https://github.com/marcelommp/Londrina-Typeface) und Atkinson Hyperlegible, beide unter der SIL Open Font License 1.1. Die Lizenztexte liegen in [`lizenzen/`](lizenzen).
 
 ## Lizenz
 
 Das Spiel steht unter der [GNU Affero General Public License, Version 3](LICENSE). Du darfst es nutzen, verändern und weitergeben, auch als Angebot im Netz. Wer eine veränderte Fassung weitergibt oder online anbietet, muss deren Quelltext unter derselben Lizenz offenlegen. Eigentum bleibt also möglich, es muss nur alle reinlassen.
 
-**Musik und Bilder** stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), der [volle Text](lizenzen/CC-BY-NC-SA-4.0.txt) liegt bei. Das betrifft den Song `das-plenum.mp3`, die Bilder in `index.html` und alles in `bilder/`. Du darfst sie weitergeben und verändern, wenn du kolkrabeofdoom und „Plenum: das Spiel“ nennst, auf die Lizenz verweist, Änderungen kenntlich machst, kein Geld damit verdienst und dein Ergebnis unter dieselbe Lizenz stellst. Dr. von Hoheneck ist damit raus.
+**Musik und Bilder** stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), der [volle Text](lizenzen/CC-BY-NC-SA-4.0.txt) liegt bei. Das betrifft den Song `das-plenum.mp3` und alles in `bilder/`. Du darfst sie weitergeben und verändern, wenn du kolkrabeofdoom und „Plenum: das Spiel“ nennst, auf die Lizenz verweist, Änderungen kenntlich machst, kein Geld damit verdienst und dein Ergebnis unter dieselbe Lizenz stellst. Dr. von Hoheneck ist damit raus.
 
 Die Schriften behalten ihre eigene Lizenz, siehe oben.

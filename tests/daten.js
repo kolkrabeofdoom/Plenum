@@ -24,6 +24,13 @@ for(const [i,c] of Object.entries(K)){
   const g=x=>Object.entries(x).filter(([a])=>a!=='m').map(([,v])=>v);
   if(i!=='f1')for(const d of[2,3]){const v=g(c[d][1]);if(!v.length&&!c[d][1].m)p.push(i+': ohne Wirkung '+d)}
 }
+// Sprache: mensch, jemensch, niemensch. Nur Dieter und Behrens reden noch wie früher, und zwar nur auf der Karte selbst.
+const alt=/\b(man|jemand(en|em)?|niemand(en|em)?)\b/i;
+for(const [i,c] of Object.entries(K)){
+  if(alt.test(c[1])&&!['di','be'].includes(c[0]))p.push(i+': Sprache in der Rede');
+  if(/\b[jn]iemensch|\bjemensch|\bmensch\b/.test(c[1])&&['di','be'].includes(c[0]))p.push(i+': Dieter und Behrens sagen das nicht');
+  for(const d of[2,3])for(const t of[c[d][0],c[d][2],c[d][3]?.sonst||''])if(alt.test(t.replace('Dieter rückt ein Stück ab. Man weiß ja nie.','')))p.push(i+': Sprache in Antwort oder Protokoll')}
+for(const i in E)if(alt.test(E[i].slice(0,2).join(' ')+E[i][5]))p.push(i+': Sprache im Ende');
 console.log('Strukturfehler:',p);
 const l=Object.entries(K).map(([i,c])=>[c[1].length,i]).sort((a,b)=>b[0]-a[0]).slice(0,4);console.log('Längste Texte:',l.join(' | '));
 if(dop.length||p.length||Object.keys(K).some(i=>!start.has(i))||[...start].some(i=>!K[i])){console.log('✗ Kartendaten fehlerhaft');process.exitCode=1}

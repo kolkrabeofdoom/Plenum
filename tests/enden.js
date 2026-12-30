@@ -1,4 +1,4 @@
-// Wie oft erreicht jemand ein Ende, wenn er gezielt und mit vollem Wissen darauf spielt?
+// Wie gut ist jedes Ende erreichbar, wenn gezielt und mit vollem Wissen darauf gespielt wird?
 const lade=require('./kern.js');const k=lade(process.argv[2]);const {K,E,STUFEN,NACHT}=k;const N=+(process.argv[3]||1500);
 const seltsam=c=>['suppe','rettung'].includes(c)&&K[c][0]==='wi';
 function nach(d){const S=k.S,b=STUFEN[S.st],f=k.wirkt(S.cur,d),o={};for(const a of 'keswm')o[a]=S[a]+(f[a]||0)+(d<2&&S.cur!=='f1'?(b.drift?b.drift[a]||0:a==='m'?b.m:-b[a]):0);

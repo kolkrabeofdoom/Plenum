@@ -4,7 +4,7 @@
 /* ---------- Figuren ---------- */
 const I='#17131a';
 const svg=(id,a='')=>`<svg viewBox="0 0 200 170" preserveAspectRatio="xMidYMax meet" aria-hidden="true" ${a}>${figur(id)}</svg>`;
-/* Ein Bild wird geholt, sobald es jemand braucht, und bleibt dann im Vorrat. Klappt es nicht, versucht es die nächste Karte noch mal. */
+/* Ein Bild wird geholt, sobald es jemensch braucht, und bleibt dann im Vorrat. Klappt es nicht, versucht es die nächste Karte noch mal. */
 function hol(i){
   let b=document.getElementById('fig-'+i);if(b)return b;
   b=document.createElementNS('http://www.w3.org/2000/svg','image');b.id='fig-'+i;
@@ -46,12 +46,12 @@ const POOL=Object.keys(K).filter(i=>!AUSLOESER.test(i));
 const NACHT=24, VMAX=8;
 /* Kekse wiegen schwerer als der Rest, und dreimal pro Nacht verschwinden welche */
 const KEKS=1.3, KLAU=9, KLAUZEIT=[7,13,19];
-/* Balance je Härtegrad. wucht: Stärke der Karten, steig: Zuschlag bis zum Ende der Nacht, drift: was mit jeder Karte von selbst passiert, ohneLeitung: so viel Macht darf man um sechs höchstens haben, damit „Niemand zu sprechen“ kommt */
+/* Balance je Härtegrad. wucht: Stärke der Karten, steig: Zuschlag bis zum Ende der Nacht, drift: was mit jeder Karte von selbst passiert, ohneLeitung: so viel Macht darf mensch um sechs höchstens haben, damit „Niemensch zu sprechen“ kommt */
 const STUFEN={
   lese:{n:'Lesekreis',t:'Zum Warmwerden. Nachher gehen alle noch was trinken.',wucht:1.67,steig:.1,drift:{k:-1.3,s:.6,w:-1.4,m:1.8},ohneLeitung:39},
   plenum:{n:'Plenum',t:'Je später die Nacht, desto härter die Karten. Und deine Macht wächst von allein.',wucht:1.83,steig:.25,drift:{k:-1.4,s:.8,w:-1.6,m:2.6},ohneLeitung:51},
   kron:{n:'Kronstadt',t:'Keine Punkte, keine Gnade. Du weißt ja, wie das 1921 ausging.',wucht:1.94,steig:.35,drift:{k:-1.4,s:.8,w:-1.6,m:2.8},ohneLeitung:38,blind:1},
-  dieter:{n:'Dieters Liste',t:'Alle paar Karten verschwindet jemand, auch aus dem Protokoll. Du stehst auch drauf. Noch weit unten.',wucht:1.88,steig:.33,drift:{k:-1.3,s:1,w:-1.5,m:2.4},ohneLeitung:38,liste:1}
+  dieter:{n:'Dieters Liste',t:'Alle paar Karten fehlt jemensch, auch im Protokoll. Du stehst auch drauf. Noch weit unten.',wucht:1.88,steig:.33,drift:{k:-1.3,s:1,w:-1.5,m:2.4},ohneLeitung:38,liste:1}
 };
 
 const N={k:'Konsens',e:'Kekse',s:'Schlaf',w:'Revolution',m:'Macht'};
@@ -113,10 +113,10 @@ function zieh(){
 }
 const zeit=n=>{const m=19*60+Math.round(n*660/(NACHT+6));return String((m/60|0)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
 const top_=()=>S.cur==='f1'?'TOP 3: Räumung':S.n>=NACHT?'TOP 2: Putzplan':S.n<5?'TOP 1: Tagesordnung':S.n<11?'TOP 1: noch Tagesordnung':S.n<18?'TOP 1b: Nachtrag zu TOP 1':'TOP 1c: Rückfragen zum Nachtrag';
-/* Protokollzeile: [Uhrzeit, Text, Michas wievielter Eintrag (0 = jemand anderes schreibt)] */
+/* Protokollzeile: [Uhrzeit, Text, Michas wievielter Eintrag (0 = jemensch anderes schreibt)] */
 function notiz(t,x){S.log.push([t,x,S.fl.schreibt?S.fl.schreibt++:0]);S.frisch++}
 /* ---------- Ein Zug ---------- */
-/* Alle Zahlen im Spiel haben höchstens eine Nachkommastelle. Ohne Runden bleiben Reste wie 0,00000000000001, und man überlebt bei null. */
+/* Alle Zahlen im Spiel haben höchstens eine Nachkommastelle. Ohne Runden bleiben Reste wie 0,00000000000001, und mensch überlebt bei null. */
 const zehntel=x=>Math.round(x*10)/10;
 /* Gestrichene kommen nicht mehr zu Wort. Nur Dieters Liste und der Putzplan laufen weiter. */
 const bleibt=id=>!S.raus.includes(K[id][0])||/^(l_|b\d)/.test(id);
@@ -126,7 +126,7 @@ function vertage(id,t){
   const wieder=S.n+4<NACHT;if(wieder)plane(id,4);
   notiz(t,F[K[id][0]].n+(S.vt[id]>1?` zum ${S.vt[id]}. Mal`:'')+' vertagt. '+(wieder?'Kommt wieder.':'Kommt heute nicht mehr dran.')+(S.vz===5?' Maja seufzt hörbar.':S.vz===7?' Maja hat aufgehört zu seufzen. Das ist schlimmer.':''));
 }
-/* Dieter streicht jemanden: Die Karten der Person verschwinden, im Gruppenfoto bleibt eine Lücke */
+/* Dieter streicht jemenschen: Die Karten der Person verschwinden, im Gruppenfoto bleibt eine Lücke */
 function streiche(wer){
   S.raus.push(wer);
   S.deck=S.deck.filter(bleibt);S.q=S.q.filter(o=>bleibt(o.id));
@@ -162,7 +162,7 @@ function klaue(t){
   if(!(S.n+1>=KLAUZEIT[S.dieb]))return;
   S.dieb++;S.e-=KLAU;S.folge.e=(S.folge.e||0)-KLAU;
   const ohneUlla=S.raus.includes('ul');
-  notiz(t,ohneUlla?'Es fehlen weiterhin Kekse. Ulla war es offenbar nie.':['Außerdem fehlen Kekse. Täter unbekannt.','Schon wieder fehlen Kekse. Die Krümelspur führt zu Ulla.','Es fehlen Kekse. Ulla nennt die Krümelspur eine Inszenierung.'][S.dieb-1]);
+  notiz(t,ohneUlla?'Es fehlen weiterhin Kekse. Ulla war es offenbar nie.':['Außerdem fehlen Kekse. Niemensch war es.','Schon wieder fehlen Kekse. Die Krümelspur führt zu Ulla.','Es fehlen Kekse. Ulla nennt die Krümelspur eine Inszenierung.'][S.dieb-1]);
   if(S.dieb===2&&!ohneUlla)plane('kruemel',3);
 }
 /* Ist die Nacht vorbei, und wenn ja, wie? Die Reihenfolge ist die Rangfolge. */
@@ -175,7 +175,7 @@ function bilanz(id,dir){
   if(id!=='f1')return null;
   return S.fl.riss?'balkon':S.raus.length>=4?'rein':S.m<=STUFEN[S.st].ohneLeitung?'niemand':S.fl.nachbarn?'nachbarn':S.fl.schimmel?'schimmel':'tagt';
 }
-/* Einmal pro Nacht gibt es Suppe, falls man nett zu Frau Wischnewski war */
+/* Einmal pro Nacht gibt es Suppe, falls mensch nett zu Frau Wischnewski war */
 function rette(){
   if(!/^[kesw][01]$/.test(S.aus)||!S.fl.nett||S.fl.suppe||S.raus.includes('wi'))return false;
   S.fl.suppe=1;S.aus=null;S.cur='rettung';S.folge={};
@@ -195,18 +195,18 @@ function redezeit(){
 const REDE={th:'Bei Thorsten sind die Rückfragen mitgerechnet.',ma:'Maja hat vor allem geseufzt. Das zählt.',ul:'Ulla lässt die Rauchpausen mitzählen.',jo:'Jonas lehnt Prozente ab. Sie setzen ein Ganzes voraus.',mi:'Micha hat alles mitgeschrieben. Für sich.',wi:'Frau Wischnewski hat weniger geredet und mehr Kuchen verteilt.',
 ka:'Foucault hat kein Wort gesagt. Zugehört haben trotzdem alle.',hu:'Der Hund hatte recht.',be:'Behrens hatte ein Megafon. Das zählt doppelt.',in:'Dr. von Hoheneck würde die Redezeit gern vermieten.',sc:'Der Schimmel spricht im Plural. Abgerechnet wird pro Spore.',pu:'Der Putzplan stand auf keiner Redeliste.',
 ge:'Das Gespenst war gar nicht angemeldet.',ku:'Der Kühlschrank hat gebrummt. Das galt als Zustimmung.',st:'Der Stuhl hat wenig gesagt. Alle wussten, was er meint.',di:'Dieter hält das Ergebnis für eine vorläufige Mehrheit.',le:'Lea hat die Statistik schon als Kachel.',sp:'Der Spiegel hat nur wiederholt, was du gesagt hast.',
-kt:'Der Kapitalismus hat für seine Redezeit bezahlt.',fo:'Auf dem Gruppenfoto redet niemand mehr.',us:'Usagi hat vor allem gefragt, ob er darf.',do:'Dörte findet die Balken in dieser Grafik auffällig lang.',an:'Anna hat Arthurs Anteil nachgemessen. Zweimal.',ar:'Arthur hat Annas Anteil nachgemessen. Zweimal.',ro:'Kropotkin hat nur gebrummt.'};
+kt:'Der Kapitalismus hat für seine Redezeit bezahlt.',fo:'Auf dem Gruppenfoto redet niemensch mehr.',us:'Usagi hat vor allem gefragt, ob er darf.',do:'Dörte findet die Balken in dieser Grafik auffällig lang.',an:'Anna hat Arthurs Anteil nachgemessen. Zweimal.',ar:'Arthur hat Annas Anteil nachgemessen. Zweimal.',ro:'Kropotkin hat nur gebrummt.'};
 /* Der Name kommt von Hand und landet im HTML: Es bleiben nur Buchstaben, Ziffern und ein paar harmlose Zeichen übrig */
 const nurName=x=>typeof x==='string'?[...x.normalize('NFC').replace(/[^\p{L}\p{N} .’-]/gu,'').replace(/ +/g,' ').trim()].slice(0,14).join('').trim():'';
 const namentlich=t=>t.replace('{du}',()=>'Du stehst auch drauf, '+(M.name||'als „verweigert die Aussage“')).replace('{dein}',()=>M.name?'Dein Name, '+'█'.repeat(M.name.length)+',':'Dein Name');
 /* ---------- Bekennerschreiben ---------- */
 const TAT={niemand:'ein Haus gerettet, und zwar ohne Leitung',balkon:'ein Haus gerettet und eine Liste zerrissen',nachbarn:'ein Haus gerettet, im Bademantel',schimmel:'ein Haus gerettet, leicht feucht',tagt:'eine Hundertschaft in einen Stuhlkreis verwickelt',frueh:'ein Plenum um halb neun beendet',
 diff:'etwas getan, das noch nachgereicht wird',k0:'uns gespalten. Vom Plenum (Original) gibt es ein eigenes Schreiben, es ist wortgleich',k1:'uns in allem geeinigt',e0:'den letzten Keks gegessen',e1:'eine Keksfabrik gegründet',s0:'eine Räumung verschlafen',s1:'die Revolution verschlafen',w0:'einen eingetragenen Verein gegründet',w1:'die Weltrevolution ausgelöst',
-m1:'einen Staat gegründet. „Wir“ heißt in diesem Schreiben: ich',liste:'jemanden von einer Liste gestrichen. Wen, wissen wir nicht mehr',rein:'vollständige Einigkeit hergestellt. Es war ja nur noch eine Stimme da'};
+m1:'einen Staat gegründet. „Wir“ heißt in diesem Schreiben: ich',liste:'jemenschen von einer Liste gestrichen. Wen, wissen wir nicht mehr',rein:'vollständige Einigkeit hergestellt. Es war ja nur noch eine Stimme da'};
 function bekenntnis(){
   const n=['zwei','drei','vier','fünf','sechs','sieben','acht'][S.vz-2],
   /* Was in der Nacht sonst noch war: höchstens drei Sätze, jede Nacht andere, beim zweiten Öffnen dieselben */
-  auch=[S.fl.robo&&'Den Tatort hat Kropotkin gesaugt. Spuren gibt es keine.',S.rede.us&&'Die Musik war von Einvernehmlich Laut. Wir haben vorher gefragt.',S.rede.an&&S.rede.ar&&'Zwei von uns geben an, sich nicht zu kennen. Sie halten dabei Händchen.',S.dieb>1&&'Zu den fehlenden Keksen bekennt sich niemand. Ulla bittet, das festzuhalten.',
+  auch=[S.fl.robo&&'Den Tatort hat Kropotkin gesaugt. Spuren gibt es keine.',S.rede.us&&'Die Musik war von Einvernehmlich Laut. Wir haben vorher gefragt.',S.rede.an&&S.rede.ar&&'Zwei von uns geben an, sich nicht zu kennen. Sie halten dabei Händchen.',S.dieb>1&&'Zu den fehlenden Keksen bekennt sich niemensch. Ulla bittet, das festzuhalten.',
     S.raus.length&&'Die geschwärzten Namen waren nie dabei.',S.fl.suppe&&'Unterstützt wurden wir von einer Suppe.',S.rede.do&&'Dörte findet das Wort „Bekenner“ übergriffig.',S.vz>1&&`Wir hatten ${n} Forderungen. Sie sind vertagt.`,S.rede.ge&&'Ein Gespenst war auch dabei. Es geht noch um.',
     S.rede.in&&'Dr. von Hoheneck hat für dieses Schreiben bereits ein Angebot gemacht.',S.rede.sc&&'Der Schimmel solidarisiert sich, flächendeckend.',S.rede.ka&&'Die Katze hat ein Alibi. Sie saß auf dem Drucker.',
     'Das Motiv klärt derzeit eine AG.','Die Rechtschreibung haben wir absichtlich nicht geprüft. Sie ist auch nur eine Ordnung.','Dieses Schreiben ist vorläufig.'].filter(Boolean),
@@ -236,7 +236,7 @@ const FRAGEN={
   drift:['th','Komisch, deine Macht wächst ja von allein! (Ja, mit jeder Karte. Konsens und Revolution bröckeln dabei, der Schlaf erholt sich etwas. Macht wirst du los, wenn du Einigkeit suchst.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
   rot:['th','Da oben ist was rot! Ist das schlimm? (Ja. „{rot}“ ist fast {wie}, und bei ganz {wie} ist Schluss. Tipp auf das Symbol, da steht, was hilft.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
   vertagt:['th','Vertagt heißt also: weg? (Nein, die Karte kommt bald wieder. Jedes Vertagen kostet mehr Schlaf als das davor, und beim achten Mal ist alles vertagt, auch das Ende.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]],
-  liste:['th','Und wenn Dieter jetzt jemanden streicht? (Dann ist die Person weg, und du bekommst Macht. Verteidigst du sie, rückst du selbst einen Listenplatz vor. Bei null bist du dran.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]]};
+  liste:['th','Und wenn Dieter jetzt jemenschen streicht? (Dann ist die Person weg, und du bekommst Macht. Verteidigst du sie, rückst du selbst einen Listenplatz vor. Bei null bist du dran.)',['Danke, Thorsten',{}],['Erklär nichts mehr',{},1]]};
 /* ---------- Gespeichertes prüfen ---------- */
 /* In den Speicher können auch andere Seiten derselben Adresse schreiben. Deshalb wird jedes Feld einzeln geprüft und der Stand neu aufgebaut, statt ihn zu übernehmen.
    Object.hasOwn statt K[i]: Sonst gälte auch „constructor“ als Karte. */
@@ -608,13 +608,13 @@ $('b-ton').onclick=$('b-ton2').onclick=()=>{M.leise=!M.leise;tonbild();merk();mu
 /* ---------- Spielregeln ---------- */
 const REGEL={
 k:['Wie einig ihr euch seid.',`<b>Rauf:</b> ${WAS.k[0]}.`,`<b>Runter:</b> ${WAS.k[1]}.`,'<b>Leer:</b> Ihr spaltet euch.','<b>Voll:</b> Ihr seid eine Sekte.'],
-e:['Der Treibstoff jeder Bewegung. Nachts verschwinden welche, Täter unbekannt.',`<b>Rauf:</b> ${WAS.e[0]}.`,`<b>Runter:</b> ${WAS.e[1]}.`,'<b>Leer:</b> Alle gehen.','<b>Voll:</b> Du bist jetzt Fabrikbesitzer.'],
-s:['Wie ausgeruht das Haus ist.',`<b>Rauf:</b> ${WAS.s[0]}.`,`<b>Runter:</b> ${WAS.s[1]}.`,'<b>Leer:</b> Bei der Räumung schlafen alle.','<b>Voll:</b> Es ist niemand mehr aufgestanden.'],
+e:['Der Treibstoff jeder Bewegung. Nachts verschwinden welche, und niemensch war es.',`<b>Rauf:</b> ${WAS.e[0]}.`,`<b>Runter:</b> ${WAS.e[1]}.`,'<b>Leer:</b> Alle gehen.','<b>Voll:</b> Dir gehört jetzt eine Fabrik.'],
+s:['Wie ausgeruht das Haus ist.',`<b>Rauf:</b> ${WAS.s[0]}.`,`<b>Runter:</b> ${WAS.s[1]}.`,'<b>Leer:</b> Bei der Räumung schlafen alle.','<b>Voll:</b> Es ist niemensch mehr aufgestanden.'],
 w:['Wie ernst ihr es noch meint.',`<b>Rauf:</b> ${WAS.w[0]}.`,`<b>Runter:</b> ${WAS.w[1]}.`,'<b>Leer:</b> Ihr seid ein eingetragener Verein.','<b>Voll:</b> Sie ist da, und du bist für den Müll zuständig.'],
 m:['Darf leer sein, aber nie voll. Voll heißt: Du bist der Staat.','Sie wächst mit jeder Karte von allein. Wer sich durchsetzt, bekommt mehr davon. Wer Einigung sucht oder etwas abgibt, wird welche los. Wer sie bis sechs Uhr klein hält, erlebt etwas Seltenes.']};
 const regel=a=>`<div><svg viewBox="0 0 40 40" aria-hidden="true"><mask id="r-${a}">${ICON[a]}</mask><g mask="url(#r-${a})"><rect width="40" height="40" fill="#5d5963"/><rect y="${a==='m'?28:20}" width="40" height="40" fill="#ffe04a"/></g></svg><dt>${N[a]}</dt>${REGEL[a].map(t=>`<dd>${t}</dd>`).join('')}</div>`;
 $('r-werte').innerHTML=[...'kesw'].map(regel).join('');$('r-macht').innerHTML=regel('m');
-$('r-nacht').innerHTML=[[0,'Tagesordnung. Dauert länger als gedacht.'],[11,'Jemand stellt die Machtfrage. An dich.'],[NACHT,'Der Putzplan. Endgegner, hängt seit 1997.'],[NACHT+6,'Räumung. Wer jetzt noch tagt, hat gewonnen. Meistens.']].map(([n,t])=>`<li><b>${zeit(n)}</b><span>${t}</span></li>`).join('');
+$('r-nacht').innerHTML=[[0,'Tagesordnung. Dauert länger als gedacht.'],[11,'Jemensch stellt die Machtfrage. An dich.'],[NACHT,'Der Putzplan. Endgegner, hängt seit 1997.'],[NACHT+6,'Räumung. Wer jetzt noch tagt, hat gewonnen. Meistens.']].map(([n,t])=>`<li><b>${zeit(n)}</b><span>${t}</span></li>`).join('');
 const STUFENREGEL={lese:'Zum Reinkommen. Die Karten bleiben die ganze Nacht fast gleich stark.',plenum:'Der Normalfall. Die Karten werden gegen Morgen härter, und deine Macht wächst schneller.',kron:'Noch härter. Punkte und Pfeile fehlen, und Thorsten erklärt nichts.',dieter:'Dieter will Leute streichen. Gibst du nach, verschwinden sie, und deine Macht wächst. Verteidigst du sie, rückst du selbst einen Listenplatz vor. Von Platz fünf aus geht das viermal gut. Wer genug Leute verteidigt, kann die Liste spät in der Nacht loswerden.'};
 $('r-stufen').innerHTML=Object.keys(STUFEN).map(i=>`<div><dt>${STUFEN[i].n}</dt><dd>${STUFENREGEL[i]}</dd></div>`).join('');
 $('r-wisch').innerHTML=`<g font-family="Londrina Solid,Impact,sans-serif" font-size="22" fill="${I}">
@@ -719,7 +719,7 @@ function auftritt(){
   document.querySelector('.haus').classList.add('rockt');krach();
   bandUhr=setTimeout(()=>{document.querySelector('.haus').classList.remove('rockt');
     const danke=t=>band(t,['Gern',bandZu]);
-    band('Das war unser ganzes Set. Dörte merkt an: Ein Akkord heißt Dominante, einer Subdominante. „Muss ich das wirklich erklären?“ Wie war es für dich?',['Laut',()=>danke('Danke. Das nehmen wir mit in die Nachbereitung, Dienstag, 19 Uhr.')],['Einvernehmlich',()=>danke('Das hat noch nie jemand über unsere Musik gesagt. Usagi muss kurz raus.')]);
+    band('Das war unser ganzes Set. Dörte merkt an: Ein Akkord heißt Dominante, einer Subdominante. „Muss ich das wirklich erklären?“ Wie war es für dich?',['Laut',()=>danke('Danke. Das nehmen wir mit in die Nachbereitung, Dienstag, 19 Uhr.')],['Einvernehmlich',()=>danke('Das hat noch nie jemensch über unsere Musik gesagt. Usagi muss kurz raus.')]);
   },3900);
 }
 const eingepackt=x=>document.querySelector('.haus').classList.toggle('zu',x);

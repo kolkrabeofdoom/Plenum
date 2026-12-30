@@ -22,7 +22,7 @@ Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder beim [ak
 - **Nach jedem Zug** zeigen Pfeile, was gestiegen und was gesunken ist.
 - **Ein Symbol antippen:** Dann steht da, was es bedeutet und was ihm hilft.
 
-Wer neu ist, fängt im Lesekreis an. In der ersten Nacht stellt Thorsten ein paar kurze Verständnisfragen. Das ist die Spielanleitung. Man kann ihn abstellen, was im echten Leben noch niemandem gelungen ist. Nur in Kronstadt erklärt niemand etwas.
+Wer neu ist, fängt im Lesekreis an. In der ersten Nacht stellt Thorsten ein paar kurze Verständnisfragen. Das ist die Spielanleitung. Mensch kann ihn abstellen, was im echten Leben noch niemenschen gelungen ist. Nur in Kronstadt erklärt niemensch etwas.
 
 Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen nur im eigenen Browser.
 
@@ -40,7 +40,7 @@ Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen
 - **Usagi** will nur seine Band spielen lassen.
 - **Dörte** liest zwischen den Zeilen, auch wo keine sind. Am liebsten bei Usagi.
 - **Hamas-Anna** studiert Soziologie, rein theoretisch. Dieters politische Ziehtochter, mag Regenbögen, Einhörner und leider auch die Hamas.
-- **Arthur** ist antideutsch und immer pünktlich. Annas Erzfeind. Mehr ist da nicht, sagen beide, ohne dass jemand gefragt hätte.
+- **Arthur** ist antideutsch und immer pünktlich. Annas Erzfeind. Mehr ist da nicht, sagen beide, ohne dass jemensch gefragt hätte.
 - **Foucault**, die Katze, sieht alles.
 - **Bakunin**, der Hund, lehnt Leinen ab.
 - **Der Schimmel** im Badezimmer ist dezentral organisiert.
@@ -64,7 +64,7 @@ Die ausführlichen Regeln stehen im Spiel. Spielstand und gefundene Enden liegen
 
 Außerdem sind da noch Noa und Karim. Die spielen im Keller Kicker und möchten da bitte nicht reingezogen werden.
 
-Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutlich selbst mal in einem Plenum. Bei Anna und Arthur lacht das Spiel über Leute, die in einer deutschen Küche Nahostkonflikt spielen. Den Menschen dort wünscht es Frieden, und Anna eine Vorlesung.
+Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermutlich selbst mal in einem Plenum. Bei Anna und Arthur lacht das Spiel über Leute, die in einer deutschen Küche Nahostkonflikt spielen. Den Menschen dort wünscht es Frieden, und Anna eine Vorlesung.
 
 ## Was drinsteckt
 
@@ -72,11 +72,11 @@ Alle Figuren sind erfunden. Falls dir jemand bekannt vorkommt, warst du vermutli
 - vier Härtegrade: Lesekreis, Plenum, Kronstadt und Dieters Liste
 - jede Nacht drei von sechs Geschichten in Fortsetzungen
 - ein Haus, das sich an die letzte Nacht erinnert
-- ein Protokoll zum Kopieren, je nach Schriftführer im Polizeideutsch
+- ein Protokoll zum Kopieren, im Polizeideutsch, falls Micha mitschreibt
 - ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
 - ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Zeit, und die Band fragt, bevor sie spielt
 - ein eigener Song in Dauerschleife, 4:55 Minuten Ska-Punk mit Verständnisfrage. Der Lautsprecher unten rechts stellt ihn ab.
-- Spielregeln, in die nach ein paar Nächten jemand reinkritzelt
+- Spielregeln, in die nach ein paar Nächten jemensch reinkritzelt
 
 ## Datenschutz
 
@@ -89,7 +89,7 @@ Kein Framework, kein Build, keine Abhängigkeiten. Was im Ordner liegt, läuft i
 - `karten.js`: Figuren, Karten und Enden. Wer eine Karte schreiben will, braucht nur diese Datei, ganz oben steht, wie es geht.
 - `spiel.js`: Regeln und Oberfläche
 - `index.html` und `stil.css`: Seite und Aussehen
-- `bilder/`, `schriften/` und `das-plenum.mp3`: was man sieht und hört
+- `bilder/`, `schriften/` und `das-plenum.mp3`: was mensch sieht und hört
 - `tests/`: passt auf, dass alles zusammenpasst
 
 ## Tests
@@ -98,7 +98,7 @@ Nötig ist nur Node.js, keine weiteren Pakete.
 
 ```sh
 npm test          # Dateien, Kartendaten, 6000 Zufallspartien, 6000 zerstörte Spielstände
-npm run enden     # Wie gut ist jedes Ende erreichbar, wenn man darauf spielt?
+npm run enden     # Wie gut ist jedes Ende erreichbar, wenn mensch darauf spielt?
 npm run balance   # Gewinnquoten je Härtegrad und Spielweise
 ```
 

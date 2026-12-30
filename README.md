@@ -100,4 +100,6 @@ Eingebettet sind [Londrina Solid](https://github.com/marcelommp/Londrina-Typefac
 
 Das Spiel steht unter der [GNU Affero General Public License, Version 3](LICENSE). Du darfst es nutzen, verändern und weitergeben, auch als Angebot im Netz. Wer eine veränderte Fassung weitergibt oder online anbietet, muss deren Quelltext unter derselben Lizenz offenlegen. Eigentum bleibt also möglich, es muss nur alle reinlassen.
 
-Die Schriften behalten ihre eigene Lizenz, siehe oben. Der Song „Das Plenum“ und die Bilder sind von der AGPL ausgenommen.
+**Musik und Bilder** stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), der [volle Text](lizenzen/CC-BY-NC-SA-4.0.txt) liegt bei. Das betrifft den Song `das-plenum.mp3`, die Bilder in `index.html` und alles in `bilder/`. Du darfst sie weitergeben und verändern, wenn du kolkrabeofdoom und „Plenum: das Spiel“ nennst, auf die Lizenz verweist, Änderungen kenntlich machst, kein Geld damit verdienst und dein Ergebnis unter dieselbe Lizenz stellst. Dr. von Hoheneck ist damit raus.
+
+Die Schriften behalten ihre eigene Lizenz, siehe oben.

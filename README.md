@@ -8,7 +8,7 @@ Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft a
 
 ![Startbild, Kropotkin und der Putzplan](bilder/plenum.png)
 
-> **Zu den Grafiken:** Alles Platzhalter, vor allem die Figuren. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade am IJsselmeer. Richtige Bilder sind vertagt. Kommen wieder.
+> **Zu den Grafiken:** Das Haus auf dem Startbild steht, die Figuren auf den Karten sind noch Platzhalter. Plenum ist ein Urlaubsprojekt, und der Kolkrabe sitzt gerade am IJsselmeer. Die übrigen Bilder sind vertagt. Kommen wieder.
 
 ## Spielen
 

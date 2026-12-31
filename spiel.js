@@ -302,14 +302,17 @@ function ton(f,d=.09,art='triangle',v=.09,ziel){
     g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);
     o.connect(g).connect(ac.destination);o.start();o.stop(t+d)}catch{}
 }
-function wisch(){
+/* Gefiltertes Rauschen. huelle sagt, wie laut es von 0 (Anfang) bis 1 (Ende) ist */
+function rauschen(dauer,art,hz,laut,huelle){
   if(M.leise)return;
   try{ac??=new(window.AudioContext||webkitAudioContext)();ac.resume();
-    const l=ac.sampleRate*.14|0,b=ac.createBuffer(1,l,ac.sampleRate),d=b.getChannelData(0);
-    for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/l);
+    const l=ac.sampleRate*dauer|0,b=ac.createBuffer(1,l,ac.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<l;i++)d[i]=(Math.random()*2-1)*huelle(i/l);
     const q=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();
-    f.type='bandpass';f.frequency.value=2400;g.gain.value=.22;q.buffer=b;q.connect(f).connect(g).connect(ac.destination);q.start()}catch{}
+    f.type=art;f.frequency.value=hz;g.gain.value=laut;q.buffer=b;q.connect(f).connect(g).connect(ac.destination);q.start()}catch{}
 }
+const wisch=()=>rauschen(.14,'bandpass',2400,.22,x=>Math.sin(Math.PI*x));
+const knall=()=>rauschen(.6,'lowpass',900,.3,x=>(1-x)**3);
 
 /* ---------- Anzeige ---------- */
 const ICON={
@@ -458,11 +461,25 @@ function wahl(d){
       if(genug)$('prot').textContent='Thorsten nickt und fragt nichts mehr. In den Spielregeln kannst du ihn wieder einschalten.';
       return;
     }
-    tu(d);
+    const war=S.cur;tu(d);
+    if(war==='silv'&&d<2)knallt=d?1:2; /* Mit Thorsten fängt das neue Jahr eine Karte später an */
     S.zwi=frage(d);if(S.zwi){M.erkl[S.zwi]=1;S.zwiBei=S.zuege}
     merk();
-    if(S.aus)ende();else{mal(true,true);klang()}
+    if(S.aus)ende();else{mal(true,true);klang();if(knallt&&!--knallt)feuerwerk()}
   };
+}
+/* Mitternacht an Silvester: links und oben in Prozent, Größe, Farbe, Start in Millisekunden */
+const SALVE=[[24,30,210,'#ff8fb6',0],[76,25,180,'#8ccdf2',420],[50,40,240,'#ffe04a',900],[17,46,170,'#b6e35a',1450],[82,42,220,'#ff8fb6',1900]];
+let knallt=0; /* so viele Karten noch, dann geht es los */
+function feuerwerk(){
+  $('salve')?.remove();
+  const s=document.createElement('div');s.id='salve';s.setAttribute('aria-hidden','true');
+  s.innerHTML=SALVE.map(()=>`<div><i></i><svg viewBox="-85 -85 170 170"><path d="${STERN}"/><path d="${STERN}"/></svg></div>`).join('');
+  SALVE.forEach(([x,y,g,farbe,ab],i)=>{
+    const e=s.children[i];Object.assign(e.style,{left:x+'%',top:y+'%',width:g+'px',color:farbe});e.style.setProperty('--ab',ab+'ms');
+    setTimeout(()=>{if(view==='spiel')ton(380,.5,'sine',.022,1500)},ab);setTimeout(()=>{if(view==='spiel')knall()},ab+500);
+  });
+  $('spiel').append(s);setTimeout(()=>s.remove(),4300);
 }
 /* Wer mitten in der Bewegung woanders hintippt, bekommt erst das Ergebnis seiner Karte */
 const ausSpiel=ziel=>()=>{zu?.();if(view==='spiel')ziel()};
@@ -556,11 +573,22 @@ function sammlung(von){
   if(!u.hidden)u.innerHTML=`${svg('pz')}<h3>Urkunde</h3><p>Du hast alle ${ids.length} Enden erlebt und überlebt. Zum Dank wirst du dort verewigt, wo es wirklich zählt.</p><ul>${[['Klo','Micha, im Wechsel mit seinem Gewissen'],['Herd','Du','du'],['Dusche','Ulla, seit 1984 geplant'],['Müll','Acht Milliarden Menschen, abwechselnd'],['Kühlschrank','Jonas, nur seine Hafermilch'],['Treppenhaus','Dieter, freiwillig und ohne Liste'],['Bad','Der Schimmel, in Selbstverwaltung'],['Boden','Kropotkin, freiwillig und ohne Vertrag'],['Fragen dazu','Thorsten']].map(([a,b,c])=>`<li class="${c||''}"><b>${a}</b><span>${b}</span></li>`).join('')}</ul><p>Gezeichnet: der Putzplan</p>`;
   zeig('samml');$('samml').scrollTop=0;
 }
-const start=()=>{M.stufe=gewaehlt();neu();merk();zeig('spiel');mal();ton(330,.12,'triangle',.08,440)};
+const start=()=>{M.stufe=gewaehlt();knallt=0;neu();proben();merk();zeig('spiel');mal();ton(330,.12,'triangle',.08,440)};
 const laeuft=()=>S&&!S.aus&&S.st===gewaehlt();
+/* Generalprobe für Silvester, siehe Mond. Dann kommt der Countdown gleich mit der nächsten Karte. */
+let probe=false;
+const proben=()=>{if(probe&&S.cur!=='silv'&&S.n+1<NACHT)S.q.unshift({id:'silv',at:0})};
+/* Über dem Haus knallt es, und Bakunin versteckt sich hinter der Gitarre. Das Bild vom Haus ohne ihn wird nur geholt, wenn es gebraucht wird. */
+function schmuecken(an){
+  const h=document.querySelector('.haus'),o=$('ohne'),bange=ja=>{h.classList.toggle('bange',ja);$('hund').lastElementChild.setAttribute('d',ja?'M120 1000h308v210H120Z':'M200 1000h228v210H200Z')};
+  h.classList.toggle('feier',an);
+  if(!an||o.hasAttribute('href'))return bange(an);
+  const b=new Image();b.onload=()=>{o.setAttribute('href',OHNE);bange(h.classList.contains('feier'))};b.src=OHNE;
+}
+const OHNE='bilder/ohne-hund.webp';
 function stufig(){
   moos();$('blase').hidden=true;
-  const fest=feiertag();document.querySelector('.haus').classList.toggle('feier',!!fest);
+  const fest=probe?'silv':feiertag();schmuecken(!!fest);
   $('s-satz').textContent=fest==='silv'?'Um Mitternacht kommt das neue Jahr, um sechs die Räumung. Zu beidem haben wir noch keine Position.':fest?'Das neue Jahr ist da. Die Räumung kommt um sechs. Sie hatte wohl keine Vorsätze.':'Um sechs kommt die Räumung. Bis dahin musst du nur noch das Plenum überleben.';
   const a=gewaehlt(),t=$('s-t');
   for(const b of $('stufe').children)b.setAttribute('aria-pressed',b.dataset.s===a);
@@ -577,7 +605,7 @@ $('stufe').onclick=e=>{const b=e.target.closest('button');if(b){M.stufe=b.datase
 $('b-name').oninput=e=>{M.name=nurName(e.target.value)||undefined;merk()};
 $('b-name').onblur=e=>{e.target.value=M.name||'';scrollTo(0,0)};
 $('b-name').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')e.target.blur()};
-$('b-los').onclick=()=>{if(laeuft()){zeig('spiel');mal()}else start()};
+$('b-los').onclick=()=>{if(laeuft()){proben();merk();zeig('spiel');mal()}else start()};
 $('b-haus').onclick=ausSpiel(()=>zeig('start'));$('b-stufe').onclick=()=>zeig('start');
 $('b-neu').onclick=start;
 $('b-samml').onclick=()=>sammlung('start');$('b-samml2').onclick=()=>sammlung('ende');
@@ -636,6 +664,8 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&view==='regeln')regelnZu()})
 /* ---------- Kulissen ---------- */
 /* Das Haus ist gemalt. Was sich bewegt, ist derselbe Ausschnitt noch einmal, ein bisschen größer. */
 const augen=`<svg x="331" y="290" width="186" height="174" viewBox="331 290 186 174">${[400.5,457.5].map(x=>`<ellipse cx="${x}" cy="370" rx="7" ry="15.500" fill="#a4dc12"/><g class="pup"><path d="M${x} 354.500q9 15.500 0 31q-9-15.500 0-31Z" fill="#0d0c10"/></g><circle cx="${x-5.500}" cy="361" r="4" fill="#fff"/>`).join('')}</svg>`;
+/* Ein Feuerwerksstern, für den Himmel überm Haus und für Mitternacht */
+const STERN='M0-20v-26M0 20v26M-20 0h-26M20 0h26M-14-14l-19-19M14-14l19-19M-14 14l-19 19M14 14l19 19M-10-58l-3-14M10-58l3-14M-10 58l-3 14M10 58l3 14M-58-10l-14-3M58-10l14-3M-58 10l-14 3M58 10l14 3';
 document.querySelector('.haus').innerHTML=`
 <defs><clipPath id="f-ka"><rect x="331" y="290" width="186" height="174"/></clipPath><clipPath id="f-jo"><rect x="716" y="290" width="195" height="173"/></clipPath><clipPath id="f-ul"><rect x="320" y="732" width="200" height="173"/></clipPath><clipPath id="f-wi"><rect x="708" y="733" width="203" height="172"/></clipPath><clipPath id="u-hu"><polygon points="250 1018 238 1019 222 1026 212 1042 207 1060 210 1077 218 1087 230 1088 237 1081 240 1094 246 1104 238 1110 238 1122 224 1140 216 1162 214 1190 217 1203 232 1206 355 1206 372 1200 398 1194 392 1180 383 1175 393 1160 400 1148 402 1130 401 1110 396 1097 386 1092 374 1094 369 1104 374 1114 372 1128 367 1138 360 1146 346 1126 339 1116 339 1108 329 1104 334 1094 337 1082 346 1085 357 1081 364 1066 364 1050 356 1032 344 1022 330 1018 319 1019 304 1013 285 1010 268 1012"/></clipPath><clipPath id="u-rabe"><polygon points="735 111 726 111 723 107 733 92 755 66 772 50 790 40 803 36 812 25 824 17 838 13 851 18 860 26 872 29 888 39 868 43 856 46 849 53 846 63 838 76 824 87 817 91 818 97 800 98 795 92 775 91 762 96 745 107"/></clipPath><clipPath id="u-gitarre"><polygon points="757 985 760 960 773 949 790 945 800 950 801 964 794 986 783 996 766 1090 778 1097 781 1110 776 1126 769 1140 771 1157 766 1180 752 1195 725 1199 700 1194 683 1181 678 1163 687 1145 700 1130 703 1115 701 1095 708 1078 722 1069 732 1076 736 1072 755 1000"/></clipPath><linearGradient id="himmel" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1190"><stop stop-color="#01343f"/><stop offset=".37" stop-color="#01414e"/><stop offset=".55" stop-color="#096071"/><stop offset=".9" stop-color="#013440"/></linearGradient></defs>
 <path d="M-4000 0H5200V1190H-4000Z" fill="url(#himmel)"/>
@@ -644,15 +674,17 @@ document.querySelector('.haus').innerHTML=`
 <path d="M-250 800h16v22h-16ZM-226 800h16v22h-16ZM-560 880h16v22h-16ZM-536 880h16v22h-16ZM-900 800h16v22h-16ZM1450 830h16v22h-16ZM1474 830h16v22h-16ZM1760 900h16v22h-16ZM1784 900h16v22h-16ZM2140 830h16v22h-16Z" fill="#ffd34a"/>
 <path d="M-4000 1186H5200v90H-4000Z" fill="#33434f"/><path d="M-4000 1188H5200" stroke="${I}" stroke-width="7"/>
 <use href="#bild"/>
-<g id="feuer" fill="none" stroke-width="7" stroke-linecap="round"><g transform="translate(585 62)"><path d="M0-20v-26M0 20v26M-20 0h-26M20 0h26M-14-14l-19-19M14-14l19-19M-14 14l-19 19M14 14l19 19M-10-58l-3-14M10-58l3-14M-10 58l-3 14M10 58l3 14M-58-10l-14-3M58-10l14-3M-58 10l-14 3M58 10l14 3" stroke="#ff8fb6"/></g><g transform="translate(118 338) scale(.8)"><path d="M0-20v-26M0 20v26M-20 0h-26M20 0h26M-14-14l-19-19M14-14l19-19M-14 14l-19 19M14 14l19 19M-10-58l-3-14M10-58l3-14M-10 58l-3 14M10 58l3 14M-58-10l-14-3M58-10l14-3M-58 10l-14 3M58 10l14 3" stroke="#ffe04a"/></g><g transform="translate(1120 330)"><path d="M0-20v-26M0 20v26M-20 0h-26M20 0h26M-14-14l-19-19M14-14l19-19M-14 14l-19 19M14 14l19 19M-10-58l-3-14M10-58l3-14M-10 58l-3 14M10 58l3 14M-58-10l-14-3M58-10l14-3M-58 10l-14 3M58 10l14 3" stroke="#8ccdf2"/></g></g>
+<image id="ohne" x="200" y="1003" width="234" height="212"/>
+<g id="mond"><circle cx="969" cy="90" r="96" fill="#0000"/></g>
+<g id="feuer" fill="none" stroke-width="7" stroke-linecap="round"><g transform="translate(585 62)"><path d="${STERN}" stroke="#ff8fb6"/></g><g transform="translate(118 338) scale(.8)"><path d="${STERN}" stroke="#ffe04a"/></g><g transform="translate(1120 330)"><path d="${STERN}" stroke="#8ccdf2"/></g></g>
 <g id="rabe" role="button" tabindex="0" aria-label="Kolkrabe antippen"><g class="kopie" clip-path="url(#u-rabe)"><use href="#bild"/></g><path d="M714 7h184v130H714Z" fill="#0000"/></g>
 <g class="fenster" clip-path="url(#f-ka)"><g class="o-ka"><use href="#bild" class="kopie"/>${augen}<polygon class="luecke" data-wer="ka" points="340 466 345 445 356 428 369 418 361 405 360 380 363 360 360 330 361 310 365 307 388 322 404 331 430 329 450 331 470 320 492 309 495 314 494 340 490 360 493 380 491 402 483 418 497 434 505 466"/></g></g>
 <g class="fenster" clip-path="url(#f-jo)"><g class="o-jo"><use href="#bild" class="kopie"/><polygon class="luecke" data-wer="jo" points="716 464 716 442 728 425 741 418 736 408 741 400 746 396 746 388 758 384 768 383 766 372 767 362 764 350 762 338 768 330 772 312 784 300 800 294 818 293 838 299 850 310 858 326 866 332 868 348 862 356 865 366 860 380 858 392 911 405 907 425 901 441 907 450 907 464"/></g></g>
 <g class="fenster" clip-path="url(#f-ul)"><g class="o-ul"><use href="#bild" class="kopie"/><polygon class="luecke" data-wer="ul" points="320 906 324 890 332 880 334 868 345 858 360 855 383 843 380 838 372 843 367 836 367 826 361 815 363 810 350 810 362 800 345 782 365 783 355 754 374 766 372 738 390 752 396 732 404 732 416 752 428 732 433 732 438 755 460 739 455 768 476 759 464 780 479 782 460 800 460 815 455 830 476 836 474 848 462 846 450 843 441 852 462 862 478 865 484 875 493 884 499 900 503 906"/></g></g>
 <g class="fenster" clip-path="url(#f-wi)"><g class="o-wi"><use href="#bild" class="kopie"/><polygon class="luecke" data-wer="wi" points="778 906 780 866 795 860 797 852 783 843 777 830 775 815 772 802 768 795 776 792 780 775 795 760 815 755 826 752 828 738 840 733 868 733 880 742 884 756 878 770 888 785 894 803 890 825 878 837 866 840 862 848 872 855 885 862 898 878 908 900 908 906"/></g></g>
 <g id="moos" data-wer="sc" stroke="${I}" stroke-width="7" stroke-linejoin="round"></g>
-<g id="gitarre" role="button" tabindex="0" aria-label="Gitarre von Einvernehmlich Laut antippen"><g class="kopie" clip-path="url(#u-gitarre)"><use href="#bild"/></g><g class="koffer" stroke="${I}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" transform="translate(727 1206) rotate(11.500)"><path d="M-27-276q27-14 54 0l5 128c36 6 46 30 38 60-3 12 6 20 5 40-2 38-34 48-75 48s-73-10-75-48c-1-20 8-28 5-40-8-30 2-54 38-60Z" fill="#3a4a63"/><path d="M-12-262q12-6 24 0l5 126" fill="none" stroke="#8ccdf2" stroke-width="4"/><path d="M-20-225h40M-22-180h44M-73-60h-9M73-60h9" stroke="#ffd34a" stroke-width="9"/><path d="M0-34c-26-17-32-27-26-38s20-6 26 6c6-12 20-17 26-6s0 21-26 38Z" fill="#ff8fb6" stroke-width="6"/></g><path d="M676 940h130v268H676Z" fill="#0000"/></g>
-<g id="hund" role="button" tabindex="0" aria-label="Bakunin streicheln"><g class="kopie" clip-path="url(#u-hu)"><use href="#bild"/></g><polygon class="luecke" data-wer="hu" points="250 1018 238 1019 222 1026 212 1042 207 1060 210 1077 218 1087 230 1088 237 1081 240 1094 246 1104 238 1110 238 1122 224 1140 216 1162 214 1190 217 1203 232 1206 355 1206 372 1200 398 1194 392 1180 383 1175 393 1160 400 1148 402 1130 401 1110 396 1097 386 1092 374 1094 369 1104 374 1114 372 1128 367 1138 360 1146 346 1126 339 1116 339 1108 329 1104 334 1094 337 1082 346 1085 357 1081 364 1066 364 1050 356 1032 344 1022 330 1018 319 1019 304 1013 285 1010 268 1012"/><path d="M200 1000h228v210H200Z" fill="#0000"/></g>`;
+<g id="hund" role="button" tabindex="0" aria-label="Bakunin streicheln"><g class="kopie" clip-path="url(#u-hu)"><use href="#bild"/></g><polygon class="luecke" data-wer="hu" points="250 1018 238 1019 222 1026 212 1042 207 1060 210 1077 218 1087 230 1088 237 1081 240 1094 246 1104 238 1110 238 1122 224 1140 216 1162 214 1190 217 1203 232 1206 355 1206 372 1200 398 1194 392 1180 383 1175 393 1160 400 1148 402 1130 401 1110 396 1097 386 1092 374 1094 369 1104 374 1114 372 1128 367 1138 360 1146 346 1126 339 1116 339 1108 329 1104 334 1094 337 1082 346 1085 357 1081 364 1066 364 1050 356 1032 344 1022 330 1018 319 1019 304 1013 285 1010 268 1012"/><path d="M200 1000h228v210H200Z" fill="#0000"/></g>
+<g id="gitarre" role="button" tabindex="0" aria-label="Gitarre von Einvernehmlich Laut antippen"><g class="kopie" clip-path="url(#u-gitarre)"><use href="#bild"/></g><g class="koffer" stroke="${I}" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" transform="translate(727 1206) rotate(11.500)"><path d="M-27-276q27-14 54 0l5 128c36 6 46 30 38 60-3 12 6 20 5 40-2 38-34 48-75 48s-73-10-75-48c-1-20 8-28 5-40-8-30 2-54 38-60Z" fill="#3a4a63"/><path d="M-12-262q12-6 24 0l5 126" fill="none" stroke="#8ccdf2" stroke-width="4"/><path d="M-20-225h40M-22-180h44M-73-60h-9M73-60h9" stroke="#ffd34a" stroke-width="9"/><path d="M0-34c-26-17-32-27-26-38s20-6 26 6c6-12 20-17 26-6s0 21-26 38Z" fill="#ff8fb6" stroke-width="6"/></g><path d="M676 940h130v268H676Z" fill="#0000"/></g>`;
 /* Steht das Haus, kommen die übrigen Figuren nach, drei auf einmal. Danach braucht das Spiel kein Netz mehr. */
 const rest=Object.keys(F).filter(i=>F[i].b);
 function nachladen(){
@@ -681,7 +713,11 @@ function sagt(wer,text){
 }
 const wackeln=(e,k)=>{e.classList.remove(k);void e.getBBox();e.onanimationend=()=>e.classList.remove(k);requestAnimationFrame(()=>e.classList.add(k))};
 const antippbar=(id,f)=>{$(id).onclick=f;$(id).onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}};
+/* An Silvester hat er andere Sorgen */
+const BANGE=['(zittert)','(sieht dich nicht, also siehst du ihn auch nicht)','(ist gegen Verbote. Außer gegen dieses eine.)','(hält das für eine Räumung)','(fordert Asyl in der Suppenküche)','(ist gar kein Hund, sondern eine Gitarre)'];
+let bang=0;
 antippbar('hund',()=>{
+  if(document.querySelector('.haus.bange')&&!S?.raus?.includes('hu')){ton(760,.35,'sine',.035,430);return sagt($('hund'),BANGE[bang++%BANGE.length])}
   wackeln($('hund'),'wedel');ton(520,.07,'square',.03,760);
   sagt($('hund'),S?.raus?.includes('hu')?'(Hier ist kein Hund. Er wedelt trotzdem.)':wuff<WUFF.length?WUFF[wuff]:WUFF[wuff%4]);wuff++;
 });
@@ -689,6 +725,15 @@ antippbar('hund',()=>{
 const KRAH=['Krah. Alle Bilder sind fertig. Ich bin jetzt arbeitslos.','Westwind, Stärke sieben. Der Stift ist aus Friesland zurück.','Ich hab genau einen Strich gemacht. War der Horizont.','Das Urlaubsprojekt ist fertig. Der Urlaub leider auch bald.','Die Pommes hier heißen „Krieg“. Wir haben Frieden geschlossen, mit Mayo.','Von Dieter gab es eine zweite Skizze. Die Möwe fand ihn zu salzig.','Die Inspiration stand bei Lelystad im Stau. Jetzt ist sie da und will gefüttert werden.','Ich könnte noch was zeichnen. Morgen. Das ist aber eine bürgerliche Kategorie.','Auf dem Gruppenfoto fehle ich. Ich war’s, der es gemacht hat. Krah.'];
 let krah=0;
 antippbar('rabe',()=>{wackeln($('rabe'),'krah');ton(310,.13,'sawtooth',.05,190);setTimeout(()=>ton(290,.16,'sawtooth',.05,170),170);sagt($('rabe'),KRAH[krah++%KRAH.length])});
+/* Dreimal auf den Mond tippen: Generalprobe für Silvester. Noch mal dreimal, und sie ist vorbei. Beim Neuladen auch. */
+let mond=0,mondUhr;
+$('mond').onclick=()=>{
+  clearTimeout(mondUhr);mondUhr=setTimeout(()=>mond=0,1500);
+  if(++mond<3)return;
+  mond=0;probe=!probe;stufig();
+  if(probe){ton(380,.5,'sine',.022,1500);setTimeout(knall,500)}
+  sagt($('mond'),probe?'Generalprobe! Ab jetzt ist Silvester. Fang an zu tagen, der Countdown kommt mit der nächsten Karte.':'Probe vorbei. Wir tun alle so, als wäre nichts gewesen.');
+};
 /* Einvernehmlich Laut: drei Akkorde, aber nur, wenn es okay ist */
 let krachAus,bandUhr,auftritte=0;
 function krach(){

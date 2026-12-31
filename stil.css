@@ -32,11 +32,25 @@ h1,h2,h3,p{margin:0}
 @keyframes nicken{to{transform:scale(1.03,1.09)}}
 .haus.rockt #hund .kopie,.haus.rockt #rabe .kopie{display:none}
 @media (prefers-reduced-motion:reduce){.haus .kopie{display:none!important}}
-.haus.leer .fenster{visibility:hidden}
+.haus.leer .fenster,.haus.leer #ohne{visibility:hidden}
 /* Silvester */
 #feuer{display:none}.haus.feier #feuer{display:block}
 #feuer path{animation:bumm 2.6s ease-out infinite}#feuer g:nth-child(2) path{animation-delay:.9s}#feuer g:nth-child(3) path{animation-delay:1.7s}
 @keyframes bumm{0%{transform:scale(.1);opacity:0}15%{opacity:1}60%{transform:scale(1);opacity:1}100%{transform:scale(1.15);opacity:0}}
+/* Bakunin mag kein Feuerwerk. Er ist größer als die Gitarre, hält das Versteck aber für gut. */
+#ohne{display:none}.haus.bange #ohne{display:block}
+.haus.bange #hund{transform:translate(437px,237px) scale(.8)}
+.haus.bange #hund .kopie,.haus.bange #gitarre .kopie{display:block!important}
+.haus.bange #hund .kopie{animation:zittern .11s linear infinite alternate}
+@keyframes zittern{from{transform:translateX(-2.5px)}to{transform:translateX(2.5px)}}
+/* Mitternacht im Plenum */
+#salve{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#salve div{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%)}
+#salve i{position:absolute;left:50%;top:50%;width:9px;height:44px;margin-left:-4px;border-radius:5px;background:currentColor;border:2px solid var(--ink);animation:steigen .5s cubic-bezier(.2,.6,.5,1) var(--ab) both}
+#salve svg{display:block;width:100%;animation:bumm 1.5s ease-out calc(var(--ab) + .48s) both}
+#salve path{fill:none;stroke:var(--ink);stroke-width:13;stroke-linecap:round}#salve path+path{stroke:currentColor;stroke-width:7}
+@keyframes steigen{0%{transform:translateY(60vh);opacity:0}8%{opacity:1}96%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+@media (prefers-reduced-motion:reduce){#salve{display:none}}
 /* Einvernehmlich Laut fragt vorher */
 #gitarre .koffer{display:none}.zu #gitarre .koffer{display:inline}
 #band{position:absolute;z-index:4;left:50%;top:34%;transform:translate(-50%,-50%) rotate(-1deg);width:min(330px,90%);background:#ffe04a;color:var(--ink);border:4px solid var(--ink);box-shadow:5px 6px 0 #0006;padding:14px 14px 16px;font-size:17px;line-height:1.38}

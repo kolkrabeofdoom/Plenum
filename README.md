@@ -75,6 +75,7 @@ Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermut
 - ein Protokoll zum Kopieren, im Polizeideutsch, falls Micha mitschreibt
 - ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
 - ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Zeit, und die Band fragt, bevor sie spielt
+- an Silvester ein Countdown, der wegen Thorsten bei sieben hängen bleibt. Wer nicht bis Dezember warten will, fragt den Mond. Dreimal.
 - ein eigener [Song](#musik) in Dauerschleife. Der Lautsprecher unten rechts stellt ihn ab.
 - Spielregeln, in die nach ein paar Nächten jemensch reinkritzelt
 

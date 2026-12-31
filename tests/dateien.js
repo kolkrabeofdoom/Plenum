@@ -7,6 +7,7 @@ const {F,E,K}=require('./kern.js')(o);
 const genannt=[...html.matchAll(/(?:src|href)="([^"#:]+)"/g),...stil.matchAll(/url\(([^#)]+)\)/g)].map(m=>m[1]);
 for(const f of genannt)if(!gibt(f.split('?')[0]))fehler.push('Datei fehlt: '+f);
 if(!gibt(spiel.match(/LIED='([^']+)'/)[1]))fehler.push('Der Song fehlt');
+for(const [,f] of spiel.matchAll(/'(bilder\/[\w-]+\.webp)'/g))if(!gibt(f))fehler.push('Bild fehlt: '+f);
 // Jede Figur hat ein Bild und jedes Bild eine Figur
 const bilder=fs.readdirSync(join(o,'bilder/figuren')).map(f=>f.replace('.webp',''));
 for(const i in F)if(i!=='fo'&&(!bilder.includes(i)||F[i].b?.length!==4))fehler.push('Figur ohne Bild: '+i);

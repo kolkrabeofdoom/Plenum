@@ -75,8 +75,18 @@ Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermut
 - ein Protokoll zum Kopieren, im Polizeideutsch, falls Micha mitschreibt
 - ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
 - ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Zeit, und die Band fragt, bevor sie spielt
-- ein eigener Song in Dauerschleife, 4:55 Minuten Ska-Punk mit Verständnisfrage. Der Lautsprecher unten rechts stellt ihn ab.
+- ein eigener [Song](#musik) in Dauerschleife. Der Lautsprecher unten rechts stellt ihn ab.
 - Spielregeln, in die nach ein paar Nächten jemensch reinkritzelt
+
+## Musik
+
+<img src="bilder/cover-das-plenum.jpg" alt="Cover: Kropotkin und der Putzplan vor dem besetzten Haus, der Putzplan brüllt „Wer macht das Klo?“" width="320">
+
+„Das Plenum“ ist von der virtuellen Band **Linksradikaler Verdachtsfall**: 4:55 Minuten Ska-Punk mit Verständnisfrage.
+
+**[Volle Version herunterladen](https://github.com/kolkrabeofdoom/Plenum/raw/main/musik/Linksradikaler-Verdachtsfall-Das-Plenum.mp3)** (MP3, 10 MB, mit Cover und Songtext) oder erst mal [reinhören](https://kolkrabeofdoom.github.io/Plenum/musik/Linksradikaler-Verdachtsfall-Das-Plenum.mp3).
+
+Im Spiel läuft dieselbe Aufnahme in einer kleineren Fassung, damit das Laden auf dem Handy nicht länger dauert als das Plenum. Weitergeben ist erlaubt und erwünscht, Geld damit verdienen nicht. Genaueres steht unter [Lizenz](#lizenz).
 
 ## Datenschutz
 
@@ -90,6 +100,7 @@ Kein Framework, kein Build, keine Abhängigkeiten. Was im Ordner liegt, läuft i
 - `spiel.js`: Regeln und Oberfläche
 - `index.html` und `stil.css`: Seite und Aussehen
 - `bilder/`, `schriften/` und `das-plenum.mp3`: was mensch sieht und hört
+- `musik/`: der Song in voller Qualität zum Mitnehmen. Das Spiel selbst braucht ihn nicht.
 - `tests/`: passt auf, dass alles zusammenpasst
 
 ## Tests
@@ -110,6 +121,6 @@ In [`schriften/`](schriften) liegen [Londrina Solid](https://github.com/marcelom
 
 Das Spiel steht unter der [GNU Affero General Public License, Version 3](LICENSE). Du darfst es nutzen, verändern und weitergeben, auch als Angebot im Netz. Wer eine veränderte Fassung weitergibt oder online anbietet, muss deren Quelltext unter derselben Lizenz offenlegen. Eigentum bleibt also möglich, es muss nur alle reinlassen.
 
-**Musik und Bilder** stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), der [volle Text](lizenzen/CC-BY-NC-SA-4.0.txt) liegt bei. Das betrifft den Song `das-plenum.mp3` und alles in `bilder/`. Du darfst sie weitergeben und verändern, wenn du kolkrabeofdoom und „Plenum: das Spiel“ nennst, auf die Lizenz verweist, Änderungen kenntlich machst, kein Geld damit verdienst und dein Ergebnis unter dieselbe Lizenz stellst. Dr. von Hoheneck ist damit raus.
+**Musik und Bilder** stehen unter [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de), der [volle Text](lizenzen/CC-BY-NC-SA-4.0.txt) liegt bei. Das betrifft den Song in beiden Fassungen (`das-plenum.mp3` und `musik/`) und alles in `bilder/`. Du darfst sie weitergeben und verändern, wenn du beim Song Linksradikaler Verdachtsfall und bei den Bildern kolkrabeofdoom nennst, jeweils mit „Plenum: das Spiel“, auf die Lizenz verweist, Änderungen kenntlich machst, kein Geld damit verdienst und dein Ergebnis unter dieselbe Lizenz stellst. Dr. von Hoheneck ist damit raus.
 
 Die Schriften behalten ihre eigene Lizenz, siehe oben.

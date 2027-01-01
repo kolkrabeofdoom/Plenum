@@ -568,7 +568,7 @@ function ende(){
   $('e-z').textContent=(x[4]?'Räumung überstanden':'Schluss war um '+S.log.at(-1)[0]+' Uhr')+`, Härtegrad ${STUFEN[S.st].n}, nach ${S.zuege===1?'einer Karte':S.zuege+' Karten'}. `+(neuE?'Neues Ende, ':'Kennst du schon, ')+`${M.enden.length} von ${Object.keys(E).length} gefunden.`+(M.enden.length===Object.keys(E).length?' Das waren alle. Unter „Enden ansehen“ liegt deine Urkunde.':'');
   $('liste').replaceChildren(...S.log.map(([t,p,i])=>{const li=document.createElement('li'),a=document.createElement('time'),b=document.createElement('span');a.textContent=t;b.textContent=zeile([t,p,i]);li.append(a,b);return li}));
   $('b-kopie').textContent='Protokoll kopieren';
-  $('brief').hidden=true;$('b-brief').setAttribute('aria-expanded','false');
+  $('brief').hidden=$('teil').hidden=true;for(const b of ['b-brief','b-teil'])$(b).setAttribute('aria-expanded','false');
   const rz=redezeit();
   $('e-r').replaceChildren(...rz.map(({wer,name,anteil})=>{const d=document.createElement('div');d.className=wer==='du'?'du':'';
     d.innerHTML='<dt></dt><dd class="bal" aria-hidden="true"><i></i></dd><dd class="pz"></dd>';d.children[0].textContent=wer==='du'?name:zens(name);d.querySelector('i').style.width=anteil+'%';d.children[2].textContent=anteil+' %';return d}));
@@ -626,6 +626,7 @@ $('b-kopie').onclick=async()=>{
   const x=E[S.aus],t=`Protokoll des Plenums\n\n${S.log.map(l=>l[0]+'  '+zeile(l)).join('\n')}\n\nErgebnis: ${x[0].replace('\u00ad','')}\n${namentlich(zens(x[1]))}`;
   try{await navigator.clipboard.writeText(t);$('b-kopie').textContent='Protokoll kopiert'}catch{$('b-kopie').textContent='Kopieren blockiert, unten markieren'}
 };
+$('b-teil').onclick=()=>{const k=$('teil');k.hidden=!k.hidden;$('b-teil').setAttribute('aria-expanded',String(!k.hidden));if(!k.hidden){const s=S;teilkarte(k,offen=>ergebniskarte(s,STUFEN[s.st].n,offen));k.scrollIntoView({block:'nearest'})}};
 /* Bekennerschreiben zeigen, kopieren, weitergeben */
 ['BEKENNER','SCHREIBEN'].forEach((wort,j)=>{
   const reihe=document.createElement('b');document.querySelector('.schnipsel').append(reihe);

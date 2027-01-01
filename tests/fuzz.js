@@ -42,6 +42,11 @@ for(let g=0;g<N;g++){
     if(T.aus&&!k.skript.includes("S.log.at(-1)[0]+' Uhr'")&&T.log.at(-1)[0]!==k.zeit(T.n-1))f('Endzeit weicht vom Protokoll ab',`${T.log.at(-1)[0]} statt ${k.zeit(T.n-1)} (${vorher.cur})`);
   }
   const S=k.S;if(S.aus){if(!E[S.aus])f('Unbekanntes Ende',S.aus);enden[S.aus]=(enden[S.aus]||0)+1;laengen.push(S.zuege);
+    // Die Karte zum Teilen: passt zu Bluesky, fünf volle Leisten, und verrät das Ende nur auf Wunsch
+    for(const offen of[false,true]){const t=k.ergebniskarte(S,STUFEN[S.st].n,offen),z=t.split('\n'),lang=x=>[...new Intl.Segmenter('de').segment(x)].length;
+      if(lang(t)>300||/undefined|null|NaN|[{}\u00ad]/.test(t)||z.slice(1,6).some(x=>lang(x)!==7))f('Karte kaputt',t);
+      if(t.includes('Ergebnis: '+E[S.aus][0].replaceAll('\u00ad',''))!==offen)f('Karte verrät das Ende',t)}
+
     const t=k.namentlich(k.zens(E[S.aus][1]));if(/[{}]|undefined/.test(t+k.bekenntnis()))f('Platzhalter im Schluss',S.aus);const rz=k.redezeit();if(rz.some(x=>!(x.anteil>=0&&x.anteil<=100))||rz.some(x=>x.wer!=='du'&&x.wer&&!k.REDE[x.wer])||rz.reduce((a,x)=>a+x.anteil,0)<100||rz.reduce((a,x)=>a+x.anteil,0)>103)f('Redezeit',JSON.stringify(rz));for(const w of S.raus)if(NAME[w]&&NAME[w].test(k.bekenntnis()))f('Bekennerschreiben nicht geschwärzt',w);for(const w of S.raus)if(NAME[w]&&NAME[w].test(t))f('Endtext nicht geschwärzt',S.aus+': '+w)}
 }
 console.log(N+' Partien, Züge min/mittel/max',Math.min(...laengen),(laengen.reduce((a,b)=>a+b)/laengen.length).toFixed(1),Math.max(...laengen));

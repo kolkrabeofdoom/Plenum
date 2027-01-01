@@ -7,13 +7,26 @@
 <link rel="icon" href="bilder/symbol.svg">
 <title>Plenum: das Spiel</title>
 <meta name="description" content="Satirisches Wischkarten-Spiel auf Deutsch über eine Nacht im Plenum eines besetzten Hauses. Mensch moderiert, wischt Karten nach links, rechts oder oben (vertagen) und hält Konsens, Kekse, Schlaf, Revolution und die eigene Macht im Griff, bis der Putzplan als Endgegner kommt. Vier Härtegrade, achtzehn Enden, und das Haus erinnert sich an die letzte Nacht. Mit Regelseite und eigenem Song in Dauerschleife. Bunte Flugblatt-Optik mit gezeichneten Figuren. Genre: Entscheidungsspiel, Kartenspiel, Mobile Game, ähnlich wie Reigns.">
+<!-- Vorschau, wenn jemensch den Link teilt -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Plenum">
+<meta property="og:url" content="https://kolkrabeofdoom.github.io/Plenum/">
+<meta property="og:title" content="Plenum: das Spiel">
+<meta property="og:description" content="Um sechs kommt die Räumung. Bis dahin musst du nur noch das Plenum überleben. Achtzehn Enden, und niemensch macht das Klo.">
+<meta property="og:image" content="https://kolkrabeofdoom.github.io/Plenum/bilder/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ein buntes besetztes Haus bei Nacht, davor hängt ein Bettlaken mit der Aufschrift Plenum.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Bilder: kolkrabeofdoom, Song: Linksradikaler Verdachtsfall, beides CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de. Fehlt der Song, läuft das Spiel ohne Musik.
      Die Nummer hinter den Dateinamen ist die Version. Sie sorgt dafür, dass nach einem Update niemensch alte und neue Dateien mischt. -->
 <link rel="preload" as="image" href="bilder/haus.webp" fetchpriority="high">
-<link rel="stylesheet" href="stil.css?v=1.1.0">
-<script src="karten.js?v=1.1.0" defer></script>
-<script src="spiel.js?v=1.1.0" defer></script>
+<link rel="stylesheet" href="stil.css?v=1.2.0">
+<script src="karten.js?v=1.2.0" defer></script>
+<script src="teilen.js?v=1.2.0" defer></script>
+<script src="spiel.js?v=1.2.0" defer></script>
 </head>
 <body>
 
@@ -73,11 +86,13 @@
     <p id="e-z"></p>
     <div class="kn">
       <button type="button" class="go" id="b-neu">Nächstes Plenum</button>
+      <button type="button" class="go alt" id="b-teil" aria-expanded="false" aria-controls="teil">Ergebnis teilen</button>
       <button type="button" class="go alt" id="b-brief" aria-expanded="false" aria-controls="brief">Bekennerschreiben</button>
       <button type="button" class="go alt" id="b-kopie">Protokoll kopieren</button>
       <button type="button" class="go alt" id="b-samml2">Enden ansehen</button>
       <button type="button" class="go alt" id="b-stufe">Härtegrad ändern</button>
     </div>
+    <section id="teil" class="teil" aria-label="Ergebnis teilen" hidden></section>
     <section id="brief" aria-label="Bekennerschreiben" hidden>
       <p class="schnipsel" aria-hidden="true"></p>
       <div id="b-text"></div>
@@ -145,7 +160,7 @@
     <p>Wie eine Nacht ausging, bekommst du in der nächsten zu hören. Manche Entscheidungen auch. Und es lohnt sich, nett zu Frau Wischnewski zu sein. Du kannst jederzeit aufhören und später weiter tagen. Gespeichert wird nur in diesem Browser, eine Akte über dich führen schon andere.</p>
     <p class="rand gelb" data-ab="10">Der Putzplan: WER HAT HIER ALLES REINGESCHMIERT? DAS WISCHT IHR WEG.</p>
     <h3>Und wem gehört das alles?</h3>
-    <p>Allen. Der Code steht unter der AGPL. Musik und Bilder stehen unter CC BY-NC-SA, Geld verdienen darf mensch damit nicht. Es liegt alles auf <a href="https://github.com/kolkrabeofdoom/Plenum" target="_blank" rel="noopener">GitHub</a>. Das hier ist Version 1.1, Änderungsanträge bitte schriftlich.</p>
+    <p>Allen. Der Code steht unter der AGPL. Musik und Bilder stehen unter CC BY-NC-SA, Geld verdienen darf mensch damit nicht. Es liegt alles auf <a href="https://github.com/kolkrabeofdoom/Plenum" target="_blank" rel="noopener">GitHub</a>. Das hier ist Version 1.2, Änderungsanträge bitte schriftlich.</p>
     <p class="fuss1" data-ab="3">1 Zum Begriff „Fußnote“ siehe Fußnote 1. (Jonas)</p>
     <div class="kn"><button type="button" class="go zu-regeln">Zurück</button></div>
   </div>

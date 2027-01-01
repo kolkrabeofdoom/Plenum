@@ -484,6 +484,13 @@ r_frueh:['th','Letztes Mal hatte ich keine Frage. Das tut mir sehr leid. Ich hab
 });
 
 /* ---------- Enden: [titel, text, figur, papier, gewonnen, was aus dem Haus wird] ---------- */
+/* Die Karte zum Teilen. farbe: im Lot, wird eng, Gefahr. karten und raus je einmal für eins und für viele. zu steht da, solange das Ende geheim ist.
+   Mit Adresse muss alles unter 300 Zeichen bleiben, mehr nimmt Bluesky nicht. */
+const KARTE={
+kopf:'PLENUM ✊ {n}, bis {t}',werte:{k:'🤝',e:'🍪',s:'😴',w:'🚩',m:'👑'},farbe:['🟩','🟨','🟥'],leer:'⬜',
+karten:['🗳️ 1 Karte','🗳️ {n} Karten'],vertagt:', davon {n}-mal vertagt',raus:['✂️ 1 Name gestrichen','✂️ {n} Namen gestrichen'],
+ergebnis:'Ergebnis: ',zu:'vertagt',adresse:'https://kolkrabeofdoom.github.io/Plenum/'
+};
 const E={
 niemand:['Niemensch zu sprechen','Behrens will mit der Leitung reden. Es gibt keine. Es gibt nur Leute, die wissen, wo der Lappen hängt, und einen Hund. Dafür hat er kein Formular. Er nimmt den Helm ab und fragt, ob noch Kaffee da ist.','hu','#b6e35a',1,'Haus gerettet, von niemenschen'],
 balkon:['Alle vom Balkon','Die Liste ist zerrissen. Die Gestrichenen standen die ganze Zeit auf dem Balkon und haben geraucht. Um sechs halten alle zusammen die Tür zu, auch Dieter. Er drückt am stärksten, weint ein bisschen und nennt es Taktik.','foto','#ffe04a',1,'Haus gerettet, von allen'],

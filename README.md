@@ -75,6 +75,7 @@ Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermut
 - jede Nacht drei von sechs Geschichten in Fortsetzungen
 - ein Haus, das sich an die letzte Nacht erinnert
 - Besuch aus der Vorgeschichte, falls im selben Browser schon [Verdeckt](https://kolkrabeofdoom.github.io/Verdeckt---ein-Plenum-Game/) gespielt wurde
+- eine Ergebniskarte aus Emojis zum Teilen, das Ende bleibt darauf erst mal geheim
 - ein Protokoll zum Kopieren, im Polizeideutsch, falls Micha mitschreibt
 - ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
 - ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Zeit, und die Band fragt, bevor sie spielt
@@ -102,6 +103,7 @@ Kein Framework, kein Build, keine Abhängigkeiten. Was im Ordner liegt, läuft i
 
 - `karten.js`: Figuren, Karten und Enden. Wer eine Karte schreiben will, braucht nur diese Datei, ganz oben steht, wie es geht.
 - `spiel.js`: Regeln und Oberfläche
+- `teilen.js`: das Ergebnis als kleine Karte aus Emojis, zum Kopieren oder für Bluesky
 - `index.html` und `stil.css`: Seite und Aussehen
 - `bilder/`, `schriften/` und `das-plenum.mp3`: was mensch sieht und hört
 - `musik/`: der Song in voller Qualität zum Mitnehmen. Das Spiel selbst braucht ihn nicht.

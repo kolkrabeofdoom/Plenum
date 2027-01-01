@@ -83,6 +83,10 @@ Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermut
 - ein eigener [Song](#musik) in Dauerschleife. Der Lautsprecher unten rechts stellt ihn ab.
 - Spielregeln, in die nach ein paar Nächten jemensch reinkritzelt
 
+<img src="bilder/flugblatt.webp" alt="Flugblatt Nr. 4: Der Putzplan weint vor Glück, darunter steht groß „Vertagt“, dazu ein Satz aus dem Protokoll und die fünf Werte der Nacht." width="320">
+
+So sieht ein Ergebnis zum Teilen aus. Das Ende steht nur drauf, wenn mensch es verraten will.
+
 ## Musik
 
 <img src="bilder/cover-das-plenum.jpg" alt="Cover: Kropotkin und der Putzplan vor dem besetzten Haus, der Putzplan brüllt „Wer macht das Klo?“" width="320">

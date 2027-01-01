@@ -27,5 +27,7 @@ if(g!=='1200x630'||j.length>600000)fehler.push('Linkvorschau stimmt nicht: '+b+'
 // Zahlen, die in der README stehen. Der Putzplan hat zwei Bilder und zählt trotzdem nur einmal.
 const les=lies('README.md'),soll=[Object.keys(K).length+' Karten',Object.keys(F).length-1+' Figuren',Object.keys(E).length+' Enden'];
 for(const x of soll)if(!les.includes(x))fehler.push('README stimmt nicht mehr, richtig wäre: '+x);
+// Jeder Verweis in der README führt zu einer Datei, die es gibt
+for(const [,a,b] of les.matchAll(/\]\(([^)#:]+)\)|src="([^":]+)"/g))if(!gibt(a||b))fehler.push('README verweist ins Leere: '+(a||b));
 console.log(`${genannt.length} Verweise, ${bilder.length} Figurenbilder, Version ${version}`);
 if(fehler.length){console.log('✗ '+fehler.join('\n  '));process.exitCode=1}else console.log('Alles da');

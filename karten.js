@@ -489,9 +489,10 @@ r_frueh:['th','Letztes Mal hatte ich keine Frage. Das tut mir sehr leid. Ich hab
 const KARTE={
 kopf:'PLENUM ✊ {n}, bis {t}',werte:{k:'🤝',e:'🍪',s:'😴',w:'🚩',m:'👑'},farbe:['🟩','🟨','🟥'],leer:'⬜',
 karten:['🗳️ 1 Karte','🗳️ {n} Karten'],vertagt:', davon {n}-mal vertagt',raus:['✂️ 1 Name gestrichen','✂️ {n} Namen gestrichen'],
-ergebnis:'Ergebnis: ',zu:'vertagt',adresse:'https://kolkrabeofdoom.github.io/Plenum/',
-/* Dasselbe als Flugblatt. zu und spaeter stehen da, solange das Ende geheim ist. statt: wer bei Enden mit Gruppenfoto auf das Blatt kommt */
-blatt:{nr:'Flugblatt Nr. {n}',zu:'Vertagt',spaeter:'Das Ergebnis wird nachgereicht',satz:'Aus dem Protokoll, {t} Uhr:',info:'Härtegrad {g}, getagt bis {t} Uhr',
+ergebnis:'Ergebnis: ',zu:'bleibt unter uns 🤫',adresse:'https://kolkrabeofdoom.github.io/Plenum/',
+/* Dasselbe als Flugblatt. zu und spaeter stehen da, solange das Ende geheim ist. Sie dürfen nicht klingen wie eins der Enden. */
+/* statt: wer bei Enden mit Gruppenfoto auf das Blatt kommt */
+blatt:{nr:'Flugblatt Nr. {n}',zu:'Bleibt unter uns',spaeter:'Wie es ausging, wird nicht verraten',satz:'Aus dem Protokoll, {t} Uhr:',info:'Härtegrad {g}, getagt bis {t} Uhr',
 werte:{k:'Konsens',e:'Kekse',s:'Schlaf',w:'Revolution',m:'Macht'},statt:{balkon:['th','jo','ma','ul','di'],liste:['di'],rein:['sp']}}
 };
 const E={

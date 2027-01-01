@@ -83,7 +83,7 @@ Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermut
 - ein eigener [Song](#musik) in Dauerschleife. Der Lautsprecher unten rechts stellt ihn ab.
 - Spielregeln, in die nach ein paar Nächten jemensch reinkritzelt
 
-<img src="bilder/flugblatt.webp" alt="Flugblatt Nr. 4: Der Putzplan weint vor Glück, darunter steht groß „Vertagt“, dazu ein Satz aus dem Protokoll und die fünf Werte der Nacht." width="320">
+<img src="bilder/flugblatt.webp" alt="Flugblatt Nr. 4: Der Putzplan vergießt eine Träne, darunter steht groß „Bleibt unter uns“, dazu ein Satz aus dem Protokoll und die fünf Werte der Nacht." width="320">
 
 So sieht ein Ergebnis zum Teilen aus. Das Ende steht nur drauf, wenn mensch es verraten will.
 

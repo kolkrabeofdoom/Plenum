@@ -1,6 +1,6 @@
 {
   "name": "plenum-das-spiel",
-  "version": "1.0.2",
+  "version": "1.1.0",
   "private": true,
   "license": "AGPL-3.0-only AND CC-BY-NC-SA-4.0 AND OFL-1.1",
   "description": "Satirisches Wischkartenspiel über eine Nacht im Plenum eines besetzten Hauses",

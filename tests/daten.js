@@ -7,14 +7,14 @@ const dop=Object.entries(ids).filter(([,v])=>v.length>1);
 console.log('Karten im Quelltext',Object.values(ids).flat().length,'| im Spiel',Object.keys(K).length,'| im Stapel',POOL.length);
 console.log('Doppelte IDs:',JSON.stringify(dop,null,1));
 // Erreichbarkeit: Stapel, feste Warteschlange, Ketten
-const start=new Set([...POOL,'a1','a1b','a2','macht','mi1','wi1','in1','sc1','us1','an1','b1','b2','b2l','b3','b3m','b3r','silv','neuj','g1','g2','g3','g4','b4','b5','b6','f1','r_strom','kruemel','spaet','weg','weg2','l_0','l_d',...k.LISTE.map(x=>'l_'+x)]);
+const start=new Set([...POOL,'a1','a1b','a2','macht','mi1','wi1','in1','sc1','us1','an1','b1','b2','b2l','b3','b3m','b3r','silv','neuj','g1','g2','g3','g4','b4','b5','b6','f1','r_strom','v_bleib','v_befoerdert','kruemel','spaet','weg','weg2','l_0','l_d',...k.LISTE.map(x=>'l_'+x)]);
 for(const e in E){const r={nachbarn:'r_sieg',tagt:'r_sieg'}[e]||'r_'+e;if(K[r])start.add(r);else console.log('FEHLT Erinnerung für',e)}
 if(roh.includes("S.cur='suppe'"))start.add('suppe');if(roh.includes("S.cur='rettung'"))start.add('rettung');
 let n;do{n=start.size;for(const i of [...start])for(const d of[2,3]){const x=K[i]?.[d]?.[3];if(x?.dann)start.add(x.dann)}}while(n!==start.size);
 console.log('Nie erreichbar:',Object.keys(K).filter(i=>!start.has(i)));
 console.log('Verweise ins Leere:',[...start].filter(i=>!K[i]));
 // Struktur
-const erl=new Set(['dann','in','setz','lass','nett','blind','gleit','zurueck','haus','raus','rang','riss','sonst']),p=[];
+const erl=new Set(['dann','in','setz','lass','nett','blind','gleit','zurueck','haus','raus','rang','riss','sonst','merke']),p=[];
 for(const [i,c] of Object.entries(K)){
   if(!F[c[0]])p.push(i+': Figur '+c[0]);if(c[4]&&c[4]!=='foto'&&!F[c[4]])p.push(i+': Bild');
   if(c.length<4||c.length>5)p.push(i+': Länge '+c.length);

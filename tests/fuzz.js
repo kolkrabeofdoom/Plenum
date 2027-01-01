@@ -8,7 +8,12 @@ const enden={},gesehen={},laengen=[];
 for(let g=0;g<N;g++){
   k.saat(g+1);std=g%5===0?3:20;tag=g%9===0?[2026,11,31]:g%9===1?[2027,0,1]:[2026,11,28];const st=Object.keys(STUFEN)[g%4];
   const alle=Object.keys(E);k.M.runden=g%7?3:0;k.M.letzt=g%7?alle[g%alle.length]:null;k.M.haus={strom:g%3===0,laminiert:g%4===1};k.M.gesehen={};
-  k.neu(st);let zuege=0;
+  // Jede zweite Partie hat eine Vorgeschichte aus „Verdeckt“, auch mal eine kaputte
+  const vor=['{"enden":["raus","bleib"]}','{"letzt":"befoerdert","enden":["bleib"]}','{"letzt":"constructor"}','{"letzt":["bleib"],"enden":7}','kaputt','null'][g%12]??null;
+  k.ctx.localStorage.getItem=i=>i==='verdeckt-1'?vor:null;k.M.besuch=undefined;
+  k.neu(st);
+  const soll={0:'v_bleib',1:'v_befoerdert'}[g%12],q=k.S.q.filter(x=>x.id.startsWith('v_')).map(x=>x.id);
+  if(!k.S.fl.glatt&&q.join()!==(soll||''))f('Falscher Besuch aus der Vorgeschichte',vor+' → '+q);if(soll&&k.S.q.some(x=>x.id==='mi1'))f('Micha kommt doppelt',vor);let zuege=0;
   while(true){
     const S=k.S;
     if(S.aus)break;

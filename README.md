@@ -10,6 +10,8 @@ Poststrukturalismus, Postanarchismus und Kekse. Für das Handy gemacht, läuft a
 
 > **Zu den Grafiken:** Die Platzhalter sind ausgezogen. Das Haus und alle Figuren haben jetzt richtige Bilder. Der Kolkrabe ist vom IJsselmeer zurück und seitdem arbeitslos.
 
+**Vorgeschichte:** In [Verdeckt: ein Plenum-Game](https://github.com/kolkrabeofdoom/Verdeckt---ein-Plenum-Game) bist du Micha, und zwar in den zehn Tagen davor. Beide Spiele gehen auch allein. Wer beide im selben Browser spielt, dem merkt das eine an, wie das andere ausging.
+
 ## Spielen
 
 Am einfachsten [online](https://kolkrabeofdoom.github.io/Plenum/). Oder beim [aktuellen Release](https://github.com/kolkrabeofdoom/Plenum/releases/latest) „Source code (zip)“ herunterladen, entpacken und `index.html` im Browser öffnen. Das geht ohne Installation und ohne Netz.
@@ -68,10 +70,11 @@ Alle Figuren sind erfunden. Falls dir jemensch bekannt vorkommt, warst du vermut
 
 ## Was drinsteckt
 
-- 193 Karten, 25 Figuren und 18 Enden. Sechs Enden sind sogar schön, eins davon ist verdächtig schön.
+- 195 Karten, 25 Figuren und 18 Enden. Sechs Enden sind sogar schön, eins davon ist verdächtig schön.
 - vier Härtegrade: Lesekreis, Plenum, Kronstadt und Dieters Liste
 - jede Nacht drei von sechs Geschichten in Fortsetzungen
 - ein Haus, das sich an die letzte Nacht erinnert
+- Besuch aus der Vorgeschichte, falls im selben Browser schon [Verdeckt](https://kolkrabeofdoom.github.io/Verdeckt---ein-Plenum-Game/) gespielt wurde
 - ein Protokoll zum Kopieren, im Polizeideutsch, falls Micha mitschreibt
 - ein Bekennerschreiben für jede Nacht, dazu die Redezeiten. Thorsten liegt vorn.
 - ein Startbild zum Antippen: Der Hund freut sich, der Kolkrabe hat Zeit, und die Band fragt, bevor sie spielt
@@ -91,7 +94,7 @@ Im Spiel läuft dieselbe Aufnahme in einer kleineren Fassung, damit das Laden au
 
 ## Datenschutz
 
-Keine Cookies, keine Statistik, kein Konto. Die Seite lädt nur ihre eigenen Dateien und verbietet sich per Content Security Policy jede Verbindung nach draußen. Sie liegt bei GitHub Pages, und GitHub sieht wie jeder Server die IP-Adressen, die vorbeikommen. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Dieter fragt für seine Liste nach deinem Namen. Der bleibt ebenfalls im Browser, und wer schweigt, steht als „verweigert die Aussage“ drauf. Vertrauen ist gut, sagt Dieter und holt den Stift.
+Keine Cookies, keine Statistik, kein Konto. Die Seite lädt nur ihre eigenen Dateien und verbietet sich per Content Security Policy jede Verbindung nach draußen. Sie liegt bei GitHub Pages, und GitHub sieht wie jeder Server die IP-Adressen, die vorbeikommen. Gespeicherte Spielstände werden beim Laden geprüft, auch wenn sie aus dem eigenen Browser kommen. Von „Verdeckt“, das auf derselben Adresse liegt, liest das Spiel nur, wie es zuletzt ausging. Auch das bleibt im Browser. Dieter fragt für seine Liste nach deinem Namen. Der bleibt ebenfalls im Browser, und wer schweigt, steht als „verweigert die Aussage“ drauf. Vertrauen ist gut, sagt Dieter und holt den Stift.
 
 ## Aufbau
 

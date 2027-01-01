@@ -39,6 +39,7 @@ pz:{n:'Der Putzplan',s:'hängt hier seit 1997',c:'#fff',b:[25.8,10,148.3,157]}
             setz, lass    Merker für diese Nacht setzen oder löschen
             nett          Frau Wischnewski merkt sich das (Suppe)
             haus          Merker für die nächste Nacht
+            merke         wie es mit Micha ausging, liest „Verdeckt: ein Plenum-Game“
             blind, gleit  so viele Karten lang fehlen die Antworten oder verrutschen die Namen der Anzeigen
             zurueck       Uhr läuft so viele Runden rückwärts
             raus, rang    Dieters Liste: Person verschwindet, du rückst vor
@@ -65,7 +66,7 @@ mi1:['mi','Hi, ich bin Micha, ganz normaler Aktivist. Ich führ gern Protokoll. 
 mi2:['mi','Ich hab mal das Bad geputzt, den Müll getrennt und das Altglas weggebracht. Für die, äh, Bewegung.',
   ['Der ist von der Polizei',{w:8,k:-9},'Verdacht gegen Micha. Gegenargument: Das Bad ist sauber.',{dann:'mi3',in:4}],['Der ist ein Engel',{k:10,w:-7},'Szenenapplaus für Micha. Er bekommt einen eigenen Schlüssel.',{dann:'mi3',in:4}]],
 mi3:['mi','Okay. Ich bin Polizist. Aber ich bin auch der Einzige, der hier je das Klo geputzt hat. Darf ich bleiben?',
-  ['Raus!',{w:9,k:-8},'Micha enttarnt und rausgeworfen. Mit ihm ging der gute Lappen.',{lass:'schreibt'}],['Kündige und bleib',{k:8,w:6,s:-4},'Micha kündigt per SMS. Erste gelungene Resozialisierung des Staates.',{setz:'micha',lass:'schreibt'}]],
+  ['Raus!',{w:9,k:-8},'Micha enttarnt und rausgeworfen. Mit ihm ging der gute Lappen.',{lass:'schreibt',merke:'raus'}],['Kündige und bleib',{k:8,w:6,s:-4},'Micha kündigt per SMS. Erste gelungene Resozialisierung des Staates.',{setz:'micha',lass:'schreibt',merke:'bleibt'}]],
 wi1:['wi','Kinder, ihr seid laut. Ich hab Käsekuchen dabei. Und eine Frage: Gehört das Haus jetzt euch oder allen?',
   ['Allen!',{w:9,e:7},'Frau Wischnewski nickt und holt ihre Möbel.',{dann:'wi2',in:5,nett:1}],['Erst mal uns',{e:8,w:-10},'Eigentum wieder eingeführt. Die Utopie hielt bis nach dem Kuchen.',{dann:'wi2',in:5}]],
 wi2:['wi','Ich hab 1972 den Mietstreik in der Weststraße organisiert. Mit Wählscheibe. Soll ich eben die Nachbarschaft wecken?',
@@ -317,6 +318,11 @@ r_schimmel:['sc','Seit eurem Sieg stehen wir unter Denkmalschutz. Ihr müsstet b
   ['Flacher atmen',{w:7,s:-9},'Alle atmen flach. Jonas nennt es Allianz der Arten.'],['Wir waren zuerst da',{k:-7,s:6},'„Wir waren zuerst da“ steht jetzt im Protokoll. Ulla kratzt es nachts wieder raus.']],
 r_niemand:['be','ACHTUNG. Es gibt jetzt ein Formular für Gruppen ohne Leitung. Unterschreiben muss die Leitung.',
   ['Alle unterschreiben',{k:8,s:-8,m:-6},'Alle haben unterschrieben, auch der Hund. Behrens hat gelocht.'],['Du unterschreibst',{w:8,k:-6},'Behrens hat unterschrieben. Er leitet jetzt ein besetztes Haus. Er sagt es noch niemenschen.']],
+/* Besuch aus der Vorgeschichte: kommt, wenn „Verdeckt: ein Plenum-Game“ im selben Browser so ausgegangen ist (v_ und das Ende dort) */
+v_bleib:['mi','Ich bin’s, Micha. Letztes Mal habt ihr drei Stunden über mich abgestimmt. Ich setz mich heute einfach dazu, ja? Den guten Lappen hab ich dabei.',
+  ['Rutsch rüber, Micha',{k:8,s:4},'Micha sitzt mit am Tisch. Er schreibt nichts mit und weiß nicht, wohin mit den Händen.',{setz:'micha',merke:'bleibt'}],['Erst der Abwasch',{s:7,k:-5},'Micha spült und summt. Er sagt, an der Spüle habe er seine besten Gespräche gehabt.',{setz:'micha',merke:'bleibt'}]],
+v_befoerdert:['ma','Das Protokoll ist schon ausgefüllt, bis sechs Uhr früh. Sehr ordentliche Handschrift. Dabei ist Micha doch ausgezogen, ins Büro mit Fenster.',
+  ['Weiterschreiben lassen',{s:7,k:-6},'Das Protokoll führt sich ab jetzt selbst. Von wem, steht nicht drin.',{setz:'schreibt'}],['Ins Katzenklo damit',{w:8,s:-5},'Protokoll im Katzenklo entsorgt. Foucault hat es zu den anderen gelegt.']],
 r_strom:['in','Ihre Nebenkostenabrechnung ist da. Position vier: Nutzung der Utopie, anteilig.',
   ['Zahlen',{s:8,w:-10},'Bezahlt. Die Utopie wird ab jetzt monatlich abgebucht.'],['Papierflieger',{w:8,s:-6},'Abrechnung fliegt. Sie fliegt sehr gut. Sie landet mit Mahngebühr.']]
 });

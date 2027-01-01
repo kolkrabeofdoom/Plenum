@@ -41,7 +41,7 @@ const bild=(x,raus)=>x==='foto'?foto(raus):svg(x,raus?.includes(x)?'class="weg"'
 
 const FEST=['mi1','wi1','in1','sc1','us1','an1'];
 /* Diese Karten kommen nur über Auslöser, nie aus dem Stapel. Das $ am Ende ist wichtig: „spaet“ darf nicht auch „spaeter“ treffen. */
-const AUSLOESER=/^(a1|a1b|a2|th[23]|mi\d|wi\d|in\d|sc\d|us\d|do\d|an\d|ar\d|silv|neuj|g\d|st2|macht|kruemel|rettung|spaet|weg2?|l_\w+|r_\w+|b\d[lmr]?|f1)$/;
+const AUSLOESER=/^(a1|a1b|a2|th[23]|mi\d|wi\d|in\d|sc\d|us\d|do\d|an\d|ar\d|silv|neuj|g\d|st2|macht|kruemel|rettung|spaet|weg2?|l_\w+|r_\w+|v_\w+|b\d[lmr]?|f1)$/;
 const POOL=Object.keys(K).filter(i=>!AUSLOESER.test(i));
 const NACHT=24, VMAX=8;
 /* Kekse wiegen schwerer als der Rest, und dreimal pro Nacht verschwinden welche */
@@ -62,6 +62,14 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 let S=null,view='start',zurueck='start';
 const M={enden:[],leise:false}; /* überdauert die Nacht: Enden, Härtegrad, was das Haus sich merkt */
 const KEY='plenum-spiel-1';
+/* „Verdeckt: ein Plenum-Game“ erzählt, was vorher war. Liegt es auf derselben Adresse und wurde im selben Browser gespielt, steht hier, wie es zuletzt ausging.
+   Gelesen wird nur dieses eine Wort, und es zählt nur, wenn es dazu eine Karte gibt. */
+function vorgeschichte(){
+  try{
+    const r=JSON.parse(localStorage.getItem('verdeckt-1')),e=r.letzt??r.enden?.at(-1);
+    return typeof e==='string'&&Object.hasOwn(K,'v_'+e)?'v_'+e:null;
+  }catch{return null}
+}
 let gespeichert=null; /* was nach dem letzten Lesen oder Schreiben dieses Tabs im Speicher stand */
 const lies=()=>{gespeichert=localStorage.getItem(KEY)};
 const merk=()=>{try{localStorage.setItem(KEY,JSON.stringify({...M,lauf:S&&!S.aus?S:null}))}catch{}try{lies()}catch{}}; /* nachlesen, falls das Schreiben scheitert */
@@ -77,9 +85,12 @@ function neu(st=gewaehlt()){
   const r=M.letzt&&(RUECK[M.letzt]||'r_'+M.letzt);
   if(K[r])q.push({id:r,at:2});
   if(h.strom)q.push({id:'r_strom',at:8});
+  /* Einmal kommt der Besuch aus der Vorgeschichte sicher, danach nur noch ab und zu. Der Micha von dort stellt sich dann nicht noch mal als Neuer vor. */
+  const v=vorgeschichte(),besuch=!!v&&(M.besuch!==v||Math.random()<.2);
+  if(besuch)q.push({id:v,at:3});
   /* Geschichten und Karten, die selten dran waren, kommen zuerst */
   const g=M.gesehen||={},selten=l=>misch(l).sort((a,b)=>(g[a]||0)-(g[b]||0));
-  selten(FEST).slice(0,3).forEach((id,i)=>q.push({id,at:4+i*2}));
+  selten(besuch?FEST.filter(i=>i!=='mi1'):FEST).slice(0,3).forEach((id,i)=>q.push({id,at:4+i*2}));
   const li=STUFEN[st].liste;
   if(li){
     q[0].id='l_0';const a=q.findIndex(x=>x.id==='a2');if(a>0)q.splice(a,1);
@@ -105,7 +116,7 @@ const gezeigt=()=>{M.gesehen[S.cur]=(M.gesehen[S.cur]||0)+1};
 function zieh(){
   if(S.n>=NACHT){S.cur=finale()[S.boss++]||'f1';return}
   const i=S.q.findIndex(x=>x.at<=S.n);
-  if(i>=0){S.cur=S.q.splice(i,1)[0].id;if(FEST.includes(S.cur))gezeigt();return}
+  if(i>=0){S.cur=S.q.splice(i,1)[0].id;if(FEST.includes(S.cur))gezeigt();if(S.cur.startsWith('v_'))M.besuch=S.cur;return}
   const h=new Date().getHours();
   if(h>=1&&h<5&&S.n>2&&!S.fl.spaet&&bleibt('spaet')){S.fl.spaet=1;S.cur='spaet';return}
   S.cur=S.deck.pop()||S.q.shift()?.id||'nick';
@@ -149,6 +160,7 @@ function entscheide(id,dir,t){
   if(x.lass)delete S.fl[x.lass];
   if(x.nett)S.fl.nett=1;
   if(x.haus)S.haus[x.haus]=1;
+  if(x.merke)M.micha=x.merke;
   if(x.rang)S.folge.platz=--S.rang;
   if(x.raus)streiche(x.raus);
   const klappt=!x.riss||zerreisse();
@@ -254,7 +266,7 @@ function heil(l){
     l={...l,v:2,st:'plenum',m:20};
     if(l.boss){const i=['b1','b2','b3','b4','b6','b5','f1'].indexOf(l.cur==='b3m'?'b3':l.cur);l.n=NACHT+Math.max(0,i)}
   }
-  const cur=l.cur==='suppe'&&l.fl?.suppe?'rettung':l.cur; /* hieß in einer früheren Fassung so */
+  const cur=l.cur;
   if(!gibt(K,cur)||!gibt(STUFEN,l.st)||![...'nkeswm'].every(a=>Number.isFinite(l[a])))return null;
   const n=ganz(l.n,0,NACHT+6),f=l.folge&&typeof l.folge==='object'?l.folge:{},folge=auswahl(f,i=>gibt(N,i),x=>zahl(x,-99,99,0));
   if(Number.isInteger(f.platz))folge.platz=clamp(f.platz,1,5);
@@ -273,7 +285,7 @@ function heil(l){
 /* Alles, was die Nacht überdauert */
 function gedaechtnis(r,laeuftWas){
   const enden=[...new Set(feld(r.enden))].filter(i=>gibt(E,i)),alt=r.runden==null; /* alt: erste Fassung, da gab es noch keinen Zähler */
-  return{enden,name:nurName(r.name)||undefined,leise:r.leise===true,stufe:gibt(STUFEN,r.stufe)?r.stufe:laeuftWas?.st,runden:alt?enden.length:ganz(r.runden,0,1e6),letzt:alt?enden.at(-1):gibt(E,r.letzt)?r.letzt:undefined,
+  return{enden,name:nurName(r.name)||undefined,micha:['raus','bleibt'].includes(r.micha)?r.micha:undefined,besuch:gibt(K,r.besuch)?r.besuch:undefined,leise:r.leise===true,stufe:gibt(STUFEN,r.stufe)?r.stufe:laeuftWas?.st,runden:alt?enden.length:ganz(r.runden,0,1e6),letzt:alt?enden.at(-1):gibt(E,r.letzt)?r.letzt:undefined,
     haus:hausOrdnung(r.haus),gesehen:alt&&(enden.length||laeuftWas)?Object.fromEntries(ALT.map(i=>[i,1])):auswahl(r.gesehen,i=>gibt(K,i),x=>ganz(x,0,1e6)),
     schimmel:r.schimmel==null?+enden.includes('schimmel'):ganz(r.schimmel,0,99),erkl:auswahl(r.erkl,i=>i==='aus'||gibt(FRAGEN,i),()=>1)};
 }

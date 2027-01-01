@@ -626,7 +626,9 @@ $('b-kopie').onclick=async()=>{
   const x=E[S.aus],t=`Protokoll des Plenums\n\n${S.log.map(l=>l[0]+'  '+zeile(l)).join('\n')}\n\nErgebnis: ${x[0].replace('\u00ad','')}\n${namentlich(zens(x[1]))}`;
   try{await navigator.clipboard.writeText(t);$('b-kopie').textContent='Protokoll kopiert'}catch{$('b-kopie').textContent='Kopieren blockiert, unten markieren'}
 };
-$('b-teil').onclick=()=>{const k=$('teil');k.hidden=!k.hidden;$('b-teil').setAttribute('aria-expanded',String(!k.hidden));if(!k.hidden){const s=S;teilkarte(k,offen=>ergebniskarte(s,STUFEN[s.st].n,offen));k.scrollIntoView({block:'nearest'})}};
+/* Der Satz fürs Flugblatt: der späteste, der lang genug ist, um komisch zu sein. Die letzte Zeile verriete das Ende. */
+const satz=s=>{const l=s.log.slice(0,-1).map(l=>[l[0],zeile(l)]).filter(([,t])=>!/vertagt/.test(t));const gut=l.filter(([,t])=>t.length>45&&t.length<150);return gut.at(-1)||l.at(-1)||null};
+$('b-teil').onclick=()=>{const k=$('teil');k.hidden=!k.hidden;$('b-teil').setAttribute('aria-expanded',String(!k.hidden));if(!k.hidden){const s=S,nacht={nr:M.runden,grad:STUFEN[s.st].n,satz:satz(s)};teilkarte(k,offen=>ergebniskarte(s,nacht.grad,offen),offen=>ergebnisbild(s,offen,nacht),'Plenum-Flugblatt');k.scrollIntoView({block:'nearest'})}};
 /* Bekennerschreiben zeigen, kopieren, weitergeben */
 ['BEKENNER','SCHREIBEN'].forEach((wort,j)=>{
   const reihe=document.createElement('b');document.querySelector('.schnipsel').append(reihe);

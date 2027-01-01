@@ -174,7 +174,7 @@ h1,h2,h3,p{margin:0}
 #ende,#samml,#regeln{--fokus:var(--ink)}
 #ende .inh,#regeln .inh{-webkit-user-select:text;user-select:text}
 /* Bekennerschreiben: ausgeschnittene Buchstaben, wie es sich gehört */
-.teil{background:#fff;border:4px solid var(--ink);box-shadow:5px 6px 0 #17131a40;padding:14px 16px 18px;margin-top:20px}.teil .karte{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.5;margin:0}.teil .kn{margin-top:14px}.teil .go.alt{box-shadow:inset 0 0 0 3px var(--ink)}.teil a.go{display:inline-flex;align-items:center;text-decoration:none}
+.teil{background:#fff;border:4px solid var(--ink);box-shadow:5px 6px 0 #17131a40;padding:14px 16px 18px;margin-top:20px}.teil .karte{white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.5;margin:0}.teil .kn{margin-top:14px}.teil canvas{display:block;width:100%;max-width:420px;height:auto;margin-top:18px;border:3px solid var(--ink)}.teil .klein{font-size:15px;margin:10px 0 0}.teil .go.alt{box-shadow:inset 0 0 0 3px var(--ink)}.teil a.go{display:inline-flex;align-items:center;text-decoration:none}
 #brief{background:#fff;border:4px solid var(--ink);padding:18px 16px 20px;margin-top:22px;transform:rotate(.5deg);box-shadow:5px 6px 0 #17131a40}
 #brief .schnipsel,#brief .schnipsel b{display:flex;flex-wrap:wrap;gap:3px 4px;margin:0 0 4px}#brief .schnipsel b{flex-wrap:nowrap}
 #brief .schnipsel span{padding:3px 5px 1px;font-size:clamp(20px,6.2vw,32px);line-height:1.05;border:1px solid #17131a33}

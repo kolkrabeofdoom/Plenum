@@ -489,7 +489,10 @@ r_frueh:['th','Letztes Mal hatte ich keine Frage. Das tut mir sehr leid. Ich hab
 const KARTE={
 kopf:'PLENUM ✊ {n}, bis {t}',werte:{k:'🤝',e:'🍪',s:'😴',w:'🚩',m:'👑'},farbe:['🟩','🟨','🟥'],leer:'⬜',
 karten:['🗳️ 1 Karte','🗳️ {n} Karten'],vertagt:', davon {n}-mal vertagt',raus:['✂️ 1 Name gestrichen','✂️ {n} Namen gestrichen'],
-ergebnis:'Ergebnis: ',zu:'vertagt',adresse:'https://kolkrabeofdoom.github.io/Plenum/'
+ergebnis:'Ergebnis: ',zu:'vertagt',adresse:'https://kolkrabeofdoom.github.io/Plenum/',
+/* Dasselbe als Flugblatt. zu und spaeter stehen da, solange das Ende geheim ist. statt: wer bei Enden mit Gruppenfoto auf das Blatt kommt */
+blatt:{nr:'Flugblatt Nr. {n}',zu:'Vertagt',spaeter:'Das Ergebnis wird nachgereicht',satz:'Aus dem Protokoll, {t} Uhr:',info:'Härtegrad {g}, getagt bis {t} Uhr',
+werte:{k:'Konsens',e:'Kekse',s:'Schlaf',w:'Revolution',m:'Macht'},statt:{balkon:['th','jo','ma','ul','di'],liste:['di'],rein:['sp']}}
 };
 const E={
 niemand:['Niemensch zu sprechen','Behrens will mit der Leitung reden. Es gibt keine. Es gibt nur Leute, die wissen, wo der Lappen hängt, und einen Hund. Dafür hat er kein Formular. Er nimmt den Helm ab und fragt, ob noch Kaffee da ist.','hu','#b6e35a',1,'Haus gerettet, von niemenschen'],

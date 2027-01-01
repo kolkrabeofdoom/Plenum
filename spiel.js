@@ -396,14 +396,19 @@ $('werte').onclick=e=>{
 };
 $('info').onclick=infoZu;
 addEventListener('keydown',e=>{if(e.key==='Escape')infoZu()});
+/* Ein Doppeltipp darf nicht schon den Knopf treffen, der gerade erst unter dem Finger aufgetaucht ist. Tastatur und Screenreader (detail 0) warten nicht. */
+let frisch=-1e9;
+const neuesBild=()=>{frisch=performance.now()};
+addEventListener('click',e=>{if(e.detail&&performance.now()-frisch<300){e.preventDefault();e.stopPropagation()}},true);
 function zeig(v,fokus=true){
-  view=v;if(v==='start')tagt=false;else if(v==='spiel'||v==='ende')tagt=true;
+  view=v;neuesBild();if(v==='start')tagt=false;else if(v==='spiel'||v==='ende')tagt=true;
   infoZu();bandZu();musik();for(const i of ['start','spiel','ende','samml','regeln'])$(i).classList.toggle('on',i===v);
   if(v==='start')stufig();
   if(fokus)$(v).focus({preventScroll:true});
 }
 const karte=$('karte');
-function mal(frisch=true,gezogen=false){
+function mal(neu=true,gezogen=false){
+  if(neu)neuesBild();
   const c=karteJetzt(),f=F[c[0]],zwi=S.zwi,liste=!!c[4]&&c[0]==='di',rettung=!zwi&&S.cur==='rettung',v=!zwi&&S.vt[S.cur],glatt=!!S.fl.glatt,fest=S.n>=NACHT||rettung||!!zwi||glatt;
   /* Dekonstruierte Antworten gibt es nie dort, wo sich etwas nicht zurücknehmen lässt */
   const verdeckt=S.blind>0&&!fest&&!liste;
@@ -437,7 +442,7 @@ function mal(frisch=true,gezogen=false){
   const d=KNOEPFE.findIndex(i=>!$(i).disabled&&(zeiger==='mouse'&&$(i).matches(':hover')||$(i).matches(':focus-visible')));
   vorschau(d<0?null:d,true);
   zoeger();
-  if(frisch){karte.classList.remove('neu');void karte.offsetWidth;karte.classList.add('neu')}
+  if(neu){karte.classList.remove('neu');void karte.offsetWidth;karte.classList.add('neu')}
 }
 const KNOEPFE=['b-links','b-rechts','b-oben']; /* Reihenfolge wie dir in tu */
 let zeiger=''; /* womit zuletzt gezeigt wurde: mouse, touch oder pen */
@@ -589,7 +594,8 @@ const start=()=>{M.stufe=gewaehlt();knallt=0;neu();proben();merk();zeig('spiel')
 const laeuft=()=>S&&!S.aus&&S.st===gewaehlt();
 /* Generalprobe für Silvester, siehe Mond. Dann kommt der Countdown gleich mit der nächsten Karte. */
 let probe=false;
-const proben=()=>{if(probe&&S.cur!=='silv'&&S.n+1<NACHT)S.q.unshift({id:'silv',at:0})};
+let geprobt=null; /* die Nacht, in der es schon so weit war */
+const proben=()=>{if(!probe||geprobt===S||S.cur==='silv'||S.n+1>=NACHT)return;geprobt=S;S.q=[{id:'silv',at:0},...S.q.filter(x=>x.id!=='silv')]};
 /* Über dem Haus knallt es, und Bakunin versteckt sich hinter der Gitarre. Das Bild vom Haus ohne ihn wird nur geholt, wenn es gebraucht wird. */
 function schmuecken(an){
   const h=document.querySelector('.haus'),o=$('ohne'),bange=ja=>{h.classList.toggle('bange',ja);$('hund').lastElementChild.setAttribute('d',ja?'M120 1000h308v210H120Z':'M200 1000h228v210H200Z')};
@@ -611,7 +617,7 @@ function stufig(){
   $('b-los').textContent=laeuft()?'Weiter tagen':'Plenum eröffnen';
 }
 const vorn=document.createElement('button');vorn.id='b-vorn';
-vorn.onclick=()=>{if(vorn.dataset.sicher)start();else{vorn.dataset.sicher=1;vorn.textContent='Wirklich? Dann noch mal tippen.'}};
+vorn.onclick=()=>{if(vorn.dataset.sicher)start();else{vorn.dataset.sicher=1;vorn.textContent='Wirklich? Dann noch mal tippen.';neuesBild()}};
 $('stufe').innerHTML=Object.keys(STUFEN).map(i=>`<button type="button" data-s="${i}">${STUFEN[i].n}</button>`).join('');
 $('stufe').onclick=e=>{const b=e.target.closest('button');if(b){M.stufe=b.dataset.s;merk();stufig()}};
 $('b-name').oninput=e=>{M.name=nurName(e.target.value)||undefined;merk()};
@@ -769,7 +775,7 @@ function krach(){
   }catch{}
 }
 function band(text,ja,nein){
-  $('band-t').textContent=text;$('band').hidden=false;$('band').classList.toggle('live',!ja);$('blase').hidden=true;
+  neuesBild();$('band-t').textContent=text;$('band').hidden=false;$('band').classList.toggle('live',!ja);$('blase').hidden=true;
   [ja,nein].forEach((x,i)=>{const b=$('band-'+(i+1));b.hidden=!x;if(x){b.textContent=x[0];b.onclick=x[1]}});
   if(ja&&zeiger!=='touch')$('band-1').focus({preventScroll:true});
 }
